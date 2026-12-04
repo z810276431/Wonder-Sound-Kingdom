@@ -1,0 +1,19 @@
+name: Validate source and offline assets
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Run core regression tests
+        shell: pwsh
+        run: ./Tools/Test-Core.ps1
+      - name: Validate offline assets and input mappings
+        shell: pwsh
+        run: python ./Tools/validate_assets.py

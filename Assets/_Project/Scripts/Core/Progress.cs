@@ -1,0 +1,82 @@
+using System;
+using System.Collections.Generic;
+
+namespace WonderSound.Core
+{
+    public enum SoundMode { Headphones, Speakers, Mono }
+
+    [Serializable]
+    public sealed class AccessibilitySettings
+    {
+        public int schemaVersion = 1;
+        public bool blindMode = true;
+        public bool highContrast;
+        public bool largeText = true;
+        public bool directionalAudio = true;
+        public SoundMode soundMode = SoundMode.Speakers;
+        public float voiceVolume = 1f;
+        public float effectsVolume = 0.8f;
+        public float musicVolume = 0.25f;
+        public float voiceSpeed = 1f;
+        public float brightness = 1f;
+        public string voiceId = "xiaoxiao";
+        public string bindingOverrides = "";
+        public void Normalize()
+        {
+            // Speech remains audible; silent navigation is unsafe for the default audience.
+            voiceVolume = Clamp(voiceVolume, 0.2f, 1f, 1f);
+            effectsVolume = Clamp(effectsVolume, 0, 1f, 0.8f);
+            musicVolume = Clamp(musicVolume, 0, 1f, 0.25f);
+            voiceSpeed = Clamp(voiceSpeed, 0.75f, 1.25f, 1f);
+            brightness = Clamp(brightness, 0.65f, 1.15f, 1f);
+            if (!Enum.IsDefined(typeof(SoundMode), soundMode)) soundMode = SoundMode.Speakers;
+            if (bindingOverrides == null) bindingOverrides = "";
+            if (voiceId != "xiaoxiao" && voiceId != "xiaoyi" && voiceId != "yunxi" && voiceId != "huihui" && voiceId != "doubao") voiceId = "xiaoxiao";
+        }
+        private static float Clamp(float value, float min, float max, float fallback)
+        {
+            if (float.IsNaN(value) || float.IsInfinity(value)) return fallback;
+            return Math.Max(min, Math.Min(max, value));
+        }
+    }
+
+    [Serializable]
+    public sealed class PlayerSaveData
+    {
+        public int schemaVersion = 1;
+        public int stars;
+        public List<string> completed = new List<string>();
+        public string selectedPet = "rabbit";
+        public string activeGame = "";
+        public int activeLevel;
+        public int playerX;
+        public int playerY;
+        public int moves;
+        public int animalRound;
+        public int concertRound;
+        public bool tutorialComplete;
+        public bool storyCompleted;
+        public bool Award(string id)
+        {
+            if (string.IsNullOrEmpty(id) || completed.Contains(id)) return false;
+            completed.Add(id);
+            stars = completed.Count * 3;
+            return true;
+        }
+        public void Normalize()
+        {
+            if (completed == null) completed = new List<string>();
+            var valid = new List<string>();
+            foreach (string id in completed)
+                if ((id == "animal" || id == "concert" || id == "forest-1" || id == "forest-2" || id == "forest-3" || id == "forest-4" || id == "forest-5") && !valid.Contains(id)) valid.Add(id);
+            completed = valid;
+            stars = completed.Count * 3;
+            if (selectedPet != "rabbit" && (selectedPet != "owl" || stars < 9)) selectedPet = "rabbit";
+            if (activeGame != "forest" && activeGame != "animal" && activeGame != "concert") activeGame = "";
+            activeLevel = Math.Max(0, Math.Min(4, activeLevel));
+            animalRound = Math.Max(0, Math.Min(2, animalRound));
+            concertRound = Math.Max(0, Math.Min(2, concertRound));
+            moves = Math.Max(0, moves);
+        }
+    }
+}

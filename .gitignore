@@ -1,0 +1,27 @@
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Bb]uilds/
+[Tt]est[Rr]esults/
+.vs/
+.idea/
+*.csproj
+*.sln
+*.suo
+*.user
+*.pidb
+*.pdb
+*.mdb
+.DS_Store
+
+# Credentials and local generation state
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+Tools/voice-generation-cache.json
+*.part
+Releases/

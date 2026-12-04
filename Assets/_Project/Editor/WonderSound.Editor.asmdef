@@ -1,0 +1,12 @@
+{
+  "name": "WonderSound.Editor",
+  "references": [
+    "WonderSound.Core",
+    "WonderSound.Runtime",
+    "Unity.InputSystem",
+    "Unity.TextMeshPro"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ]
+}

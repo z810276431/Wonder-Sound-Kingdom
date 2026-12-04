@@ -1,0 +1,13 @@
+{
+  "name": "WonderSound.Tests",
+  "references": [
+    "WonderSound.Core",
+    "WonderSound.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

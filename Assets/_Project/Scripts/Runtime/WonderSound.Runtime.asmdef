@@ -1,0 +1,10 @@
+{
+  "name": "WonderSound.Runtime",
+  "rootNamespace": "WonderSound",
+  "references": [
+    "WonderSound.Core",
+    "Unity.InputSystem",
+    "Unity.TextMeshPro",
+    "UnityEngine.UI"
+  ]
+}

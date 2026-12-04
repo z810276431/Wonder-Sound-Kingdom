@@ -1,0 +1,829 @@
+{
+  "name": "WonderSound",
+  "maps": [
+    {
+      "name": "Shared",
+      "id": "934c8c78-9a4e-4a70-8baa-ede31f5016b8",
+      "actions": [
+        {
+          "name": "Navigate",
+          "type": "Value",
+          "id": "0d53242e-e364-46ab-9514-28ef61600799",
+          "expectedControlType": "Vector2",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Confirm",
+          "type": "Button",
+          "id": "c647b91f-c924-4b8f-a469-3f2b76102641",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Cancel",
+          "type": "Button",
+          "id": "c3421de3-57e5-405e-8b49-0833a5f69941",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Pause",
+          "type": "Button",
+          "id": "ca01ecb4-7451-44b8-a086-8c59c579dd62",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Interact",
+          "type": "Button",
+          "id": "3ccb6c87-21f5-4d52-8ce0-bc18394b5378",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Listen",
+          "type": "Button",
+          "id": "bbd55f4f-bb1e-4855-968f-a6c0dc04888e",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Repeat",
+          "type": "Button",
+          "id": "a9625fd7-0fd2-4ff6-a91f-8b876d044eb2",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Help",
+          "type": "Button",
+          "id": "a02f21bd-b459-40a5-bcc2-7e3aed39f163",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Up",
+          "type": "Button",
+          "id": "d5fd6b45-6103-4220-9683-249ed21e85a3",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Down",
+          "type": "Button",
+          "id": "0545605c-96dc-493c-80f5-deca64bedf73",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Left",
+          "type": "Button",
+          "id": "3b43a524-91a9-42c1-8412-973227dab423",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Right",
+          "type": "Button",
+          "id": "e9902c40-99c1-474e-b521-0e9ecac65dcf",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        }
+      ],
+      "bindings": [
+        {
+          "name": "Music support",
+          "id": "0d2b7236-9bd8-4270-acd9-e0509ffb84be",
+          "path": "<Gamepad>/select",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Repeat",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "Music support",
+          "id": "3609ff17-07ba-4d53-a8da-99fb9c20856d",
+          "path": "<Gamepad>/rightStickPress",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Help",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "Music support",
+          "id": "036e3961-773a-402c-b0f2-f896ddabe20b",
+          "path": "<Gamepad>/leftStickPress",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Listen",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "Keyboard",
+          "id": "25b970d0-e96f-4458-a768-8e3c4d683b5f",
+          "path": "2DVector",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Navigate",
+          "isComposite": true,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "up",
+          "id": "4bc69bb3-8212-4392-8593-c2206093680c",
+          "path": "<Keyboard>/upArrow",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Navigate",
+          "isComposite": false,
+          "isPartOfComposite": true
+        },
+        {
+          "name": "down",
+          "id": "1d1ea9a4-2a00-49c0-90c3-d1c4814bb39b",
+          "path": "<Keyboard>/downArrow",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Navigate",
+          "isComposite": false,
+          "isPartOfComposite": true
+        },
+        {
+          "name": "left",
+          "id": "0e9f2af5-e2a6-4c15-9e7c-fc7fcdffa0c6",
+          "path": "<Keyboard>/leftArrow",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Navigate",
+          "isComposite": false,
+          "isPartOfComposite": true
+        },
+        {
+          "name": "right",
+          "id": "d475e4aa-2ce0-4a76-839f-75ad3706e562",
+          "path": "<Keyboard>/rightArrow",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Navigate",
+          "isComposite": false,
+          "isPartOfComposite": true
+        },
+        {
+          "name": "",
+          "id": "bfae909d-742f-48c3-b28d-819845519bfd",
+          "path": "<Gamepad>/dpad",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Navigate",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "Stick",
+          "id": "f51f0b66-76f5-442d-8dbe-77a65b70d716",
+          "path": "<Gamepad>/leftStick",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Navigate",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "8b7ef9f1-63b4-4fa4-bbd0-0d362ef20706",
+          "path": "<Keyboard>/enter",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Confirm",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "dcf2addd-8f0b-4291-9c1e-c196181ff1a3",
+          "path": "<Gamepad>/buttonSouth",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Confirm",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "26a5c47d-e117-4553-8ed2-bcf7a21487a8",
+          "path": "<Keyboard>/escape",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Cancel",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "7efc4059-7158-4ecf-be5b-d5da2977679e",
+          "path": "<Gamepad>/buttonEast",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Cancel",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "d7b2f189-18a4-4d7e-96f2-8009116392c5",
+          "path": "<Gamepad>/start",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Pause",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "cf4f385f-ff39-43ea-b2b1-571b85e42dd7",
+          "path": "<Keyboard>/space",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Interact",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "f0aac4d8-f9ba-4f00-a3c7-089d745461f8",
+          "path": "<Keyboard>/l",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Listen",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "36cd9a31-53d7-4212-8045-5816c09d9e43",
+          "path": "<Gamepad>/leftShoulder",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Listen",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "4ab34173-76b1-49a1-91e7-47ab8c3c86f5",
+          "path": "<Keyboard>/r",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Repeat",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "4bd393fc-b29d-4d38-a722-c8f7b2b44322",
+          "path": "<Gamepad>/buttonWest",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Repeat",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "57a407dc-2c6c-4f5a-ad3d-6f3483f5ccb3",
+          "path": "<Keyboard>/h",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Help",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "6aaa8c2c-a7ac-49da-b971-429d4b7f051c",
+          "path": "<Gamepad>/buttonNorth",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Help",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "Custom",
+          "id": "1622ee35-84c4-4e83-a545-a8050bff4466",
+          "path": "",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Listen",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "Custom",
+          "id": "97f77510-a278-449b-bce2-ba41978c6c40",
+          "path": "",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Help",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "Custom",
+          "id": "5d11b51e-1bc7-4812-8a2c-6f476b164fcf",
+          "path": "",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Repeat",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "Custom",
+          "id": "b3b042c8-832a-4f6f-9991-2cae5004d03a",
+          "path": "",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Interact",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "Custom",
+          "id": "9105829c-6608-4d21-ae99-1ce523d76cc8",
+          "path": "",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Up",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "Custom",
+          "id": "3278bfa8-66a4-4cf9-be1e-90e5c212a4ec",
+          "path": "",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Down",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "Custom",
+          "id": "3c09c7ec-f281-495a-9700-02ecb7658061",
+          "path": "",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Left",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "Custom",
+          "id": "5d0cc174-7f63-4523-9738-da82f43ef8ed",
+          "path": "",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Right",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "Custom",
+          "id": "1578170c-2066-4960-8156-91f8219ab728",
+          "path": "",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Confirm",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "Custom",
+          "id": "f191b27e-c7d6-48dc-ab66-e71d2236838a",
+          "path": "",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Cancel",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "Custom",
+          "id": "c495250b-56b6-49d6-b228-af70b9087be1",
+          "path": "",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Pause",
+          "isComposite": false,
+          "isPartOfComposite": false
+        }
+      ]
+    },
+    {
+      "name": "Music",
+      "id": "5eaf2469-6967-4138-9f6b-33bdfccef0d7",
+      "actions": [
+        {
+          "name": "Note1",
+          "type": "Button",
+          "id": "b0151d52-60f5-426d-9471-cf456d6ad356",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Note2",
+          "type": "Button",
+          "id": "30a17ea3-f8f8-4e66-afae-550aa875502f",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Note3",
+          "type": "Button",
+          "id": "e044daf7-d4a9-40b2-892f-fa900be09685",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Note4",
+          "type": "Button",
+          "id": "521d9523-b491-4682-aa90-a548e032f893",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Note5",
+          "type": "Button",
+          "id": "5114a0b0-3ca0-4e07-879c-73b196127959",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Note6",
+          "type": "Button",
+          "id": "591458e8-d12e-4ef5-8bee-20c285f73c85",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Note7",
+          "type": "Button",
+          "id": "1893909a-95e3-45db-a101-e35a092341b8",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Note8",
+          "type": "Button",
+          "id": "9d723670-c4c7-48d1-bf2c-a679110fc568",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        }
+      ],
+      "bindings": [
+        {
+          "name": "",
+          "id": "c7b663aa-6b47-46a3-ba00-045dd862d01a",
+          "path": "<Keyboard>/1",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Note1",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "b3a0066b-2325-405b-94eb-10f44a6fe068",
+          "path": "<Keyboard>/numpad1",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Note1",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "4ab60ca4-b372-4078-b98f-315c0fbea0e3",
+          "path": "<Gamepad>/buttonSouth",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Note1",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "fb5f108a-0df7-473c-9cc7-2068d9ce7128",
+          "path": "<Keyboard>/2",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Note2",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "c02cd29d-e511-4bd6-871e-9ee8fbd01adf",
+          "path": "<Keyboard>/numpad2",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Note2",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "fb40cfc2-3949-405e-b2b7-ff920163d19c",
+          "path": "<Gamepad>/buttonEast",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Note2",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "b181c9d6-6340-4f10-b3ab-1e848cc17f70",
+          "path": "<Keyboard>/3",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Note3",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "70be61fa-5b60-4f5a-8367-ff046302fbc5",
+          "path": "<Keyboard>/numpad3",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Note3",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "e4d14dac-af7d-4015-b436-4057d47c103e",
+          "path": "<Gamepad>/buttonWest",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Note3",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "ad9dfc9d-da27-4fc4-a492-5c7d4ffad3e5",
+          "path": "<Keyboard>/4",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Note4",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "29d3bbd1-d329-4be0-b068-117b75f08fde",
+          "path": "<Keyboard>/numpad4",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Note4",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "e61b784e-620e-4063-8f2c-fb655b62adc4",
+          "path": "<Gamepad>/buttonNorth",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Note4",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "4d4728ef-4e9b-40b0-90b2-f43f5e8c420d",
+          "path": "<Keyboard>/5",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Note5",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "b067ec8e-23ce-4f01-8ee1-4e3594c3b6be",
+          "path": "<Keyboard>/numpad5",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Note5",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "5ca863a9-db48-411c-a88a-602ac0682f27",
+          "path": "<Gamepad>/leftShoulder",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Note5",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "79b98199-234c-43c7-921f-a880a8d68b08",
+          "path": "<Keyboard>/6",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Note6",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "0fbdc6f1-86e2-4ad0-bb70-1c557c78ca8b",
+          "path": "<Keyboard>/numpad6",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Note6",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "32eec83a-82af-4d5e-a82a-e559634b7f52",
+          "path": "<Gamepad>/rightShoulder",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Note6",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "7a842cc6-3cab-473c-8e2f-28e3e65467c9",
+          "path": "<Keyboard>/7",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Note7",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "e0ca6794-faaa-4f33-9128-c320490e20c3",
+          "path": "<Keyboard>/numpad7",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Note7",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "088bcb13-06fd-41c5-a789-dd9c6505ed61",
+          "path": "<Gamepad>/leftTrigger",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Note7",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "0b679030-eb53-4ad1-8948-4a8477273eef",
+          "path": "<Keyboard>/8",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Note8",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "238e87c8-ecf6-4445-b3d3-d8a897c369ac",
+          "path": "<Keyboard>/numpad8",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Note8",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "683895c3-f7a8-4e08-bb53-02e0c32fa938",
+          "path": "<Gamepad>/rightTrigger",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Note8",
+          "isComposite": false,
+          "isPartOfComposite": false
+        }
+      ]
+    }
+  ],
+  "controlSchemes": []
+}

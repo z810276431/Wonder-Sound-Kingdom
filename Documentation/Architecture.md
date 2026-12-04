@@ -1,0 +1,34 @@
+# 工程架构
+
+`GameBootstrap` 只在 `00_Bootstrap` 场景初始化常驻根对象，按存档 → 音频 → 语音 → 输入 → 界面 → 更新服务 → 流程的顺序创建服务。进入 Play 或玩家启动时自动启动，不需要 Inspector 引用连接。
+
+本期使用一个启动场景和逻辑页面，避免多个轻量菜单场景重复创建服务。森林、动物辨声、音乐会都通过同一流程协调器接入公共能力；后续可在不改核心玩法的前提下拆场景。
+
+程序集依赖：`WonderSound.Runtime → WonderSound.Core`；`WonderSound.Editor → Runtime / Core`；测试依赖二者。Core 禁止 Unity 引用，服务不直接依赖小游戏会话。
+
+| 模块 | 当前契约 |
+| --- | --- |
+| `InputService` | 统一 Navigate / GameCommand，设备事件与 BindingChanged；独占设备读取 |
+| `AudioService` | 音效池、单独方向/旋律音源、背景音乐；Voice/Effects/Music Mixer 分组，语音时压低音乐 |
+| `VoiceService` | Say / SayThen / Enqueue，Repeat，Pause / Resume，ClearScene；字幕及完成事件；唯一语音音源 |
+| `SaveService` | Progress / Settings，实际 JSON 序列化；SaveProgress / SaveSettings 返回成功状态；SaveFailed 事件 |
+| `AtomicStore<T>` | 编码器注入，原子替换、备份验证和恢复；无 Unity 依赖 |
+| `ForestSession` | 网格位置、受状态约束的移动、聆听、暂停、恢复与一次性领奖 |
+| `MusicSession` | 示范/演奏状态，顺序匹配、出错重试、分段保存 |
+| `AnimalSession` | 当前问题、正确答案、重试与完成状态 |
+| `GameView` | 仅界面绘制、焦点和指针事件，不读键盘/手柄，不写存档 |
+| `GameFlowManager` | 接收统一行为，调用玩法和服务，决定何时存档/切页/播放提示 |
+
+控制器与服务在销毁时解除所有订阅。进入菜单会取消旧方向/旋律协程、清理旧语音，避免旧完成回调改变新页面。恢复寻宝将暂停/聆听统一回到 Playing；恢复音乐会重新播放本段。
+
+语音按短语 ID 组织于 `VoiceCatalog.json`，中文数字、坐标和百分比采用短语拼接。源音频均位于 Resources，运行不依赖系统 TTS。音频不存在时日志明确报错；资源验证和 Unity 编辑器内容验证负责提前发现缺失。
+
+存档 schemaVersion=1。奖励账本是星星数量的唯一依据，恢复时去重并丢弃未知奖励。寻宝保存每次有效移动，动物/音乐会保存已完成的轮次；未完成的当前音乐段从头继续。退出、暂停及设备切换不改变已完成奖励。
+
+修改公共接口时同步 `GameFlowManager`、`GameBootstrap`、测试和本文。当前没有工程外调用方。
+
+0.2.0 接口：InputService 增加 Note(int) 和 SetMusicMode(bool)；GameView 增加 NotePointer 和故事/八音琴键页面。Bootstrap 与所有测试调用已同步。GameFlowManager 接收 UpdateService，更新只由玩家主动请求，离开页面取消。
+
+Settings 新增 voiceId，Progress 新增 storyCompleted；保留 schemaVersion=1，缺失字段使用默认值，奖励和进行中冒险保留。VoiceService 根据 voiceId 从 VoicePacks 加载完整音色，缺失单条时退回 Huihui 以保持可听导航。豆包仅在存在完整包清单时显示可用。
+
+UpdatePolicy 限制稳定版本格式和仓库地址，UpdateService 负责超时、取消、HTTP 与 JSON 处理；游戏没有 GitHub token。发布脚本使用维护者自己的 GitHub CLI 会话。

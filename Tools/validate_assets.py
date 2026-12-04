@@ -1,0 +1,88 @@
+"""Validate authored content and shipped assets without requiring the Unity editor."""
+from pathlib import Path
+import json,re,wave,struct,sys
+ROOT=Path(__file__).resolve().parents[1]
+RES=ROOT/'Assets/_Project/Resources'
+errors=[]
+checks=0
+def check(condition,message):
+ global checks
+ checks+=1
+ if not condition:errors.append(message)
+def load(path):return json.loads(path.read_text(encoding='utf-8-sig'))
+catalog=load(RES/'VoiceCatalog.json')['entries']
+ids=[entry['id'] for entry in catalog]
+check(len(ids)==len(set(ids)),'Duplicate voice IDs')
+check(all(entry['text'].strip() for entry in catalog),'Empty speech text')
+for entry in catalog:check((RES/'Voice'/f"{entry['id']}.wav").is_file(),f"Missing recorded speech: {entry['id']}")
+for n in range(101):
+ check('n'+str(n) in ids,'Missing number '+str(n))
+ check('volume_'+str(n) in ids,'Missing percentage '+str(n))
+for action in ['up','down','left','right','confirm','cancel','pause','interact','listen','repeat','help']:
+ check('control_'+action in ids,'Missing control speech: '+action)
+for sound in ['focus','confirm','step','blocked','reward','near','correct','retry','left','right','up','down','bird','frog','owl','forest_music']+['note_'+str(n) for n in range(8)]:
+ check((RES/'Sounds'/f'{sound}.wav').is_file(),'Missing sound '+sound)
+seconds=0
+for path in RES.rglob('*.wav'):
+ with wave.open(str(path),'rb') as stream:
+  check(stream.getnchannels()==1 and stream.getsampwidth()==2 and stream.getframerate()==24000,'Invalid audio format '+path.name)
+  check(stream.getnframes()>100,'Empty audio '+path.name)
+  seconds+=stream.getnframes()/stream.getframerate()
+  frames=stream.readframes(stream.getnframes())
+  samples=struct.unpack('<'+'h'*(len(frames)//2),frames)
+  check(max(abs(n) for n in samples)<32767,'Clipped audio '+path.name)
+  check(any(n!=0 for n in samples),'Silent asset '+path.name)
+asset=(RES/'GameContent.asset').read_text(encoding='utf-8')
+content=load(RES/'Content.json')
+check(len(content['forestLevels'])==5,'Expected five forest levels')
+# Compare the serialized ScriptableObject against the exact maps used by the standalone tests.
+for level in content['forestLevels']:
+ match=re.search(r'^  - id: '+re.escape(level['id'])+r'\n(.*?)(?=^  - id:|^  animalAnswers:)',asset,re.M|re.S)
+ check(match is not None,'Missing serialized level '+level['id'])
+ if match:
+  block=match.group(1)
+  for name in ['width','height']:check(f"    {name}: {level[name]}\n" in block,'Serialized dimension mismatch '+level['id'])
+  for name in ['start','treasure']:check(f"    {name}: {{x: {level[name]['x']}, y: {level[name]['y']}}}" in block,'Serialized coordinate mismatch '+level['id'])
+  obstacles=re.findall(r'^    - \{x: (-?\d+), y: (-?\d+)\}',block,re.M)
+  check([(int(x),int(y)) for x,y in obstacles]==[(p['x'],p['y']) for p in level['obstacles']],'Serialized obstacle mismatch '+level['id'])
+for sequence in content['melodies']:
+ check('  - notes: '+''.join(n.to_bytes(4,'little').hex() for n in sequence['notes']) in asset,'Melody differs between JSON and ScriptableObject')
+actions=load(RES/'WonderSound.inputactions')['maps'][0]
+names=[a['name'] for a in actions['actions']]
+check(len(names)==len(set(names)),'Duplicate action names')
+bindings=actions['bindings']
+for b in bindings:check(b['action'] in names,'Binding references missing action '+b['action'])
+for name in ['Up','Down','Left','Right','Confirm','Cancel','Pause','Interact','Listen','Repeat','Help']:
+ check(sum(b['action']==name and b['name']=='Custom' for b in bindings)==1,'Missing or duplicated custom slot '+name)
+for name,path in [('Confirm','<Keyboard>/enter'),('Confirm','<Gamepad>/buttonSouth'),('Cancel','<Keyboard>/escape'),('Cancel','<Gamepad>/buttonEast'),('Repeat','<Keyboard>/r'),('Repeat','<Gamepad>/buttonWest'),('Help','<Keyboard>/h'),('Help','<Gamepad>/buttonNorth'),('Listen','<Keyboard>/l'),('Listen','<Gamepad>/leftShoulder'),('Navigate','<Gamepad>/dpad'),('Navigate','<Gamepad>/leftStick')]:
+ check(any(b['action']==name and b['path']==path for b in bindings),'Missing default input '+path)
+music=next(m for m in load(RES/'WonderSound.inputactions')['maps'] if m['name']=='Music')
+for i in range(1,9):
+ for path in ['<Keyboard>/'+str(i),'<Keyboard>/numpad'+str(i)]:
+  check(any(b['action']=='Note'+str(i) and b['path']==path for b in music['bindings']),'Missing numeric note '+path)
+check(not any('Arrow' in b['path'] or '/dpad' in b['path'] for b in music['bindings']),'Arrow/dpad input must not play music notes')
+for voice in ['xiaoxiao','xiaoyi','yunxi']:
+ for entry in catalog:
+  path=RES/'VoicePacks'/voice/(entry['id']+'.mp3')
+  check(path.is_file() and path.stat().st_size>100,'Missing neural voice '+voice+'/'+entry['id'])
+guids={}
+for path in (ROOT/'Assets').rglob('*'):
+ if path.suffix=='.meta':continue
+ meta=Path(str(path)+'.meta')
+ check(meta.is_file(),'Missing metadata '+str(path.relative_to(ROOT)))
+ if meta.is_file():
+  g=re.search(r'^guid: ([a-f0-9]{32})$',meta.read_text(encoding='utf-8'),re.M)
+  check(g is not None,'Invalid metadata GUID '+str(meta))
+  if g:
+   check(g.group(1) not in guids,'Duplicate GUID '+g.group(1));guids[g.group(1)]=path
+content_script=re.search(r'm_Script: \{fileID: 11500000, guid: ([a-f0-9]{32})',asset).group(1)
+check(content_script in guids and guids[content_script].name=='GameContent.cs','ScriptableObject script reference is broken')
+font=RES/'Fonts/NotoSansSC-Regular.otf'
+check(font.is_file() and font.stat().st_size>1000000,'Chinese font missing or truncated')
+check((RES/'Fonts/OFL.txt').is_file(),'Font license missing')
+for definition in (ROOT/'Assets').rglob('*.asmdef'):load(definition)
+print(f'Checked {checks} content/asset constraints; {len(catalog)} Chinese voice clips; {len(list(RES.rglob("*.wav")))} total audio files; {seconds:.1f}s recorded audio.')
+if errors:
+ for error in errors:print('FAIL',error)
+ print(f'RESULT: {len(errors)} errors');sys.exit(1)
+print('RESULT: all content and asset checks passed.')

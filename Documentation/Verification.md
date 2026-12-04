@@ -1,0 +1,75 @@
+# 验证记录
+
+更新日期：2026-12-04（Asia/Shanghai）；首轮离线检查于 2026-12-03 完成。工作目录：`E:/personal_file/study/Wonder-Sound-Kingdom`。
+
+## 0.2.0 功能更新验证（2026-12-04）
+
+- 首次启动王国背景故事，四段推进、重听、跳过，完成状态持久化，主菜单可再次播放。
+- 奇妙森林与音乐村庄区域入口；音乐村庄使用 1—8 和小键盘 1—8 对应完整八音阶，方向键不演奏。
+- 晓晓、晓伊、云希三套自然语音，各 385 段，共 1155 段 MP3；保留 385 段慧慧 WAV。自然音色实际来源是 Microsoft，不冒充抖音/豆包。
+- 手动检查 GitHub 正式版本，可信仓库地址校验、版本比较、超时与取消；私有仓库提示浏览器登录。
+
+| 检查 | 实际结果 |
+| --- | --- |
+| 独立核心回归 | 27 通过，0 失败 |
+| 资源与输入配置检查 | 8515 条约束通过，含三套语音完整性及 16 个数字键绑定 |
+| Unity EditMode | 28 通过，0 失败；包括八音、旧存档兼容、音色完整性、更新版本/来源校验 |
+| Unity PlayMode | 6 通过，0 失败；故事保存、键盘暂停、手柄通关、主键盘/小键盘八音、手柄音符不触发菜单、自然语音播放与持久化 |
+| Windows 0.2.0 构建 | 成功，完整输出在 Builds/Windows-0.2.0 |
+| 脚本语法 | Python 工具和全部 PowerShell 脚本通过解析检查 |
+| 源码发布前检查 | 没有发现嵌入的 GitHub token 或私钥；Library/Builds/日志/个人设置/生成缓存未暂存 |
+
+首次验证被过期的 Unity 登录阻塞，重新登录并激活后完成实际测试。手柄扳机测试使用真实的 analog trigger 字段，不把扳机错误写入按钮 bitmask；断言保持原要求。
+
+当前 0.2.0 没有执行完整真人设备和视觉验收；既有旧版仍在运行，未替用户关闭其游戏进程。豆包官方生成工具已依据接口文档实现，但没有账户凭证，未调用该服务、未验证其端到端结果。GitHub Release 资产发布需要维护者完成 GitHub CLI 登录；源码推送使用已有 SSH 授权。
+
+源码差异的空白检查：自行编写的 C#/Python/PowerShell 与本次说明通过；首次纳入的 Unity 原生 YAML/.meta 和 TMP 原包保留其生成格式，包含原生行尾空白，不将这些重新格式化为无关改动。
+
+---
+
+## Unity 安装与实际验证（2026-12-04）
+
+- Unity Hub 4.0.2 已安装，其实际程序位置是 `D:/WindowsApps/UnityTechnologies.UnityHub_4.0.2.65535_x64__2vrhnee42bhxm/`。Windows 显示的 C 盘应用路径是指向该目录的系统连接。
+- Unity 6000.0.62f1（f99f05b3e950）位于 `D:/Unity/Editors/6000.0.62f1/Editor/Unity.exe`。已在 Hub 注册并设为默认，项目也已登记；下载缓存保留在 `D:/Unity/Downloads/`。
+- 官方编辑器安装包 MD5 与发布元数据一致，Windows 发布者签名有效。`unity editors verify 6000.0.62f1` 返回通过。Windows x64 Mono 构建支持随编辑器安装并已经实际构建验证。
+- 编辑器启动成功，识别到 Unity Personal 许可证。无需额外安装 .NET SDK 即可运行本工程的 Unity 构建流程。
+
+| 实际检查 | 结果 | 证据 |
+| --- | --- | --- |
+| `Tools/Unity.ps1 -Mode Prepare` | 通过，退出码 0 | `TestResults/prepare.log`；全部工程程序集实际编译，语音、字体、Mixer 和 TMP Essential Resources 导入完成 |
+| Unity EditMode 测试 | **21 通过，0 失败** | `TestResults/EditMode.xml`；核心规则、全部地图、真实语音资源及 JSON 存档 |
+| Unity PlayMode 测试 | **2 通过，0 失败** | `TestResults/PlayMode.xml`；虚拟键盘启动/暂停/恢复、虚拟手柄第一关完整通关及奖励持久化 |
+| `Tools/Unity.ps1 -Mode Build` | 通过，退出码 0 | `TestResults/build-windows.log`；生成 `Builds/Windows/WonderSoundKingdom.exe` 及其运行数据 |
+| Windows 独立程序启动 | 通过启动检查并正常退出，日志无运行异常 | `TestResults/player-smoke.log`；后台启动，只证明程序初始化，不等于视觉或真实设备验收 |
+
+首次实际导入发现并修复了不存在的 `com.unity.modules.textrendering` 包声明，测试框架声明同步为该编辑器内置的 1.6.0，并保留生成的依赖锁文件。运行时代码中遮蔽旧 `Component.audio` 成员的字段已改名，调用点同步。
+
+首次 PlayMode 检查中虚拟手柄测试通过、键盘测试失败。原因是后台测试没有获得 Game View 键盘焦点；测试环境现使用与 Input System 官方测试辅助类相同的输入路由，并在销毁时恢复原设置。补齐测试场景 AudioListener 后重新执行，两项均通过；没有修改游戏期望或跳过测试。
+
+## 首轮离线检查（2026-12-03）
+
+| 检查 | 结果 | 范围 |
+| --- | --- | --- |
+| `Tools/Test-Core.ps1` | **23 通过，0 失败** | Windows .NET Framework C# 编译器、警告视为错误；18 项核心回归及 5 张实际配置地图的全可走格可达性和完整通关 |
+| `python Tools/validate_assets.py` | **3362 条约束通过** | 344 段中文语音、20 段原型音效、WAV 格式/非空/无数字削波、所有数字和音量播报、默认绑定与自定义槽、ScriptableObject 与测试数据一致、资源 GUID 引用与字体许可证 |
+| `Tools/Test-References.ps1 -ReferenceRoot E:/personal_file/study/.wonder-sound-validation` | **通过，零编译警告** | 全部 13 个 Core / Runtime C# 文件针对 Unity 6 API 参考程序集补充编译，未定义 UNITY_EDITOR，不包含 Editor 脚本和 Unity 测试 |
+| PowerShell 解析检查 | **4 个脚本通过** | Generate-Voice / Test-Core / Test-References / Unity 启动辅助脚本的语法 |
+| 官方源码接口核对 | 已核对并修正 | Unity Input System 1.17 重绑定 API、uGUI 6000.0 的实际程序集名与 TMP API、Unity 6000.0 AudioImporter 接口、TMP Essential Resources 包内位置 |
+
+核心测试原始输出保存在 `TestResults/core-tests.txt`。此目录为本地生成产物，已加入忽略列表。
+
+参考程序集编译使用 NuGet `Digitalroot.References.Unity 6000.0.75` 的参考 DLL 和 `NETStandard.Library.Ref 2.1.0`，只用来额外发现语法/类型/API 接口问题。这些是公开成员处理后的第三方参考程序集，不是本工程固定的 Unity 6000.0.62f1 编辑器，也不验证原始成员可见性；没有把它们放进游戏或作为项目依赖。因而这项检查**不能替代 Unity 编译、导入或运行**。所使用的公共 API 另行对照 Unity 官方源码核查。
+
+## 仍待验收
+
+- 实际键盘/手柄完整体验、热插拔、真实声卡设备切换、左右声像及单声道可懂度未实测。PlayMode 使用虚拟设备，不能替代真实设备测试。
+- 窗口缩放、高 DPI、高对比度视觉效果以及字幕/菜单布局未进行完整视觉验收。后台窗口截图未能捕获有效图像，因此不将其作为视觉通过证据。
+- 儿童试玩、真人角色录音、正式动物录音、听觉舒适度和屏幕阅读器互操作尚未完成。
+
+## 接口与范围
+
+当前目录最初为空，因此没有历史调用方。新增 Bootstrap、流程管理、共享服务、三种玩法与测试的调用已经同步。Core 与 Runtime 采用单向依赖；地图、输入、音频与文案都随工程提供。
+
+工程为首期森林原型：三个小游戏、五关寻宝、无障碍设置、奖励和存档。文档中后续四个区域、完整故事与装饰系统未实现。本次没有把原方案里的 AI 协作建议当作调用其他代理或创建聊天的授权。
+
+编辑器导入、自动化测试与 Windows 构建已完成。后续按 `Documentation/Acceptance.md` 继续实际设备、视觉及儿童试玩验收，才能确认达到方案的最终验收目标。
