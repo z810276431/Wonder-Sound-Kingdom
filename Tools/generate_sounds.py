@@ -37,4 +37,18 @@ for duration in [.45,.7]:
 write('owl',owl)
 # Loop starts and ends in silence; no sudden transients.
 write('forest_music',melody([261.63,329.63,392,329.63,293.66,392,329.63,261.63],1.4)+silence(2))
+# Distinct, gentle regional teaching sounds. Names are also spoken during play.
+write('conch',melody([220,330,440],.4))
+write('bubble',melody([600,900,1200,800],.09))
+write('bell',tone(1046.5,1.2,.20))
+write('drum',tone(110,.4,.25)+silence(.12)+tone(140,.3,.22))
+write('footsteps',melody([190,165,190,165],.16))
+rng=random.Random(37)
+write('rain',[rng.uniform(-.1,.1)*min(1,i/500)*min(1,(24000-i)/500) for i in range(24000)])
+write('shaker',[rng.uniform(-.12,.12)*math.sin(math.pi*i/6000)**2 for i in range(18000)])
+write('turtle',melody([330,392,330],.3))
+write('shell_pickup',melody([660,880],.16))
+write('board',tone(180,.35,.22))
+write('celebration',melody([523.25,659.25,783.99,1046.5,783.99,1046.5],.26))
+write('clock',melody([392,523.25,659.25],.5))
 print('Generated',len(list(OUT.glob('*.wav'))),'original sound assets.')

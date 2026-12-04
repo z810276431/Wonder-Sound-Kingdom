@@ -1,5 +1,12 @@
 {
   "name": "WonderSound.PlayModeTests",
-  "references": ["WonderSound.Core", "WonderSound.Runtime", "Unity.InputSystem"],
-  "optionalUnityReferences": ["TestAssemblies"]
+  "references": [
+    "WonderSound.Core",
+    "WonderSound.Runtime",
+    "Unity.InputSystem",
+    "Unity.TextMeshPro"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
 }

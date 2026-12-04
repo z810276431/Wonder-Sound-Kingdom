@@ -39,6 +39,8 @@ namespace WonderSound.Editor
                 foreach (var level in content.forestLevels) level.Validate();
                 AssetDatabase.CreateAsset(content, "Assets/_Project/Resources/GameContent.asset");
             }
+            JsonUtility.FromJsonOverwrite(File.ReadAllText("Assets/_Project/Resources/Content.json"), content);
+            EditorUtility.SetDirty(content);
             if (!File.Exists(ScenePath))
             {
                 Directory.CreateDirectory("Assets/_Project/Scenes");
@@ -69,6 +71,8 @@ namespace WonderSound.Editor
             var content = Resources.Load<GameContent>("GameContent");
             if (content == null || content.forestLevels == null || content.forestLevels.Length != 5) throw new InvalidOperationException("Five forest levels are required.");
             foreach (var level in content.forestLevels) level.Validate();
+            if (content.regions == null || content.regions.Length != 3) throw new InvalidOperationException("Three new regions are required.");
+            foreach (var region in content.regions) region.Validate();
             var catalog = JsonUtility.FromJson<VoiceCatalog>(Resources.Load<TextAsset>("VoiceCatalog").text);
             foreach (var entry in catalog.entries)
                 if (Resources.Load<AudioClip>("Voice/" + entry.id) == null) throw new InvalidOperationException("Missing voice asset: " + entry.id);

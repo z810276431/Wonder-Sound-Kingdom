@@ -10,7 +10,7 @@ using WonderSound.Core;
 
 namespace WonderSound.Tests
 {
-    public sealed class NavigationTests
+    public sealed partial class NavigationTests
     {
         private GameObject root;
         private Keyboard keyboard;

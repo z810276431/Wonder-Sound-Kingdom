@@ -43,7 +43,7 @@ namespace WonderSound.Core
     [Serializable]
     public sealed class PlayerSaveData
     {
-        public int schemaVersion = 1;
+        public int schemaVersion = 2;
         public int stars;
         public List<string> completed = new List<string>();
         public string selectedPet = "rabbit";
@@ -56,27 +56,71 @@ namespace WonderSound.Core
         public int concertRound;
         public bool tutorialComplete;
         public bool storyCompleted;
+        public bool forestInProgress;
+        public bool animalInProgress;
+        public bool concertInProgress;
+        public bool endingSeen;
+        public RegionProgress ocean = new RegionProgress();
+        public RegionProgress castle = new RegionProgress();
+        public RegionProgress friendship = new RegionProgress();
+        public static bool IsRegion(string id) { return id == "ocean" || id == "castle" || id == "friendship"; }
+        public static bool ValidReward(string id)
+        {
+            if (id == "animal" || id == "concert") return true;
+            foreach (string prefix in new[] { "forest", "ocean", "castle", "friendship" })
+                for (int i = 1; i <= 5; i++) if (id == prefix + "-" + i) return true;
+            return false;
+        }
+        public RegionProgress Region(string id)
+        {
+            if (id == "ocean") return ocean;
+            if (id == "castle") return castle;
+            if (id == "friendship") return friendship;
+            throw new ArgumentException("Unknown region.");
+        }
+        public bool RegionComplete(string id)
+        {
+            if (id == "concert") return completed.Contains("concert");
+            for (int i = 1; i <= 5; i++) if (!completed.Contains(id + "-" + i)) return false;
+            return id != "forest" || completed.Contains("animal");
+        }
+        public bool KingdomComplete { get { return RegionComplete("forest") && RegionComplete("concert") && RegionComplete("ocean") && RegionComplete("castle") && RegionComplete("friendship"); } }
         public bool Award(string id)
         {
-            if (string.IsNullOrEmpty(id) || completed.Contains(id)) return false;
+            if (!ValidReward(id) || completed.Contains(id)) return false;
             completed.Add(id);
             stars = completed.Count * 3;
             return true;
         }
         public void Normalize()
         {
+            if (schemaVersion == 1)
+            {
+                forestInProgress = activeGame == "forest";
+                animalInProgress = activeGame == "animal";
+                concertInProgress = activeGame == "concert";
+            }
             if (completed == null) completed = new List<string>();
             var valid = new List<string>();
             foreach (string id in completed)
-                if ((id == "animal" || id == "concert" || id == "forest-1" || id == "forest-2" || id == "forest-3" || id == "forest-4" || id == "forest-5") && !valid.Contains(id)) valid.Add(id);
+                if (ValidReward(id) && !valid.Contains(id)) valid.Add(id);
             completed = valid;
             stars = completed.Count * 3;
             if (selectedPet != "rabbit" && (selectedPet != "owl" || stars < 9)) selectedPet = "rabbit";
-            if (activeGame != "forest" && activeGame != "animal" && activeGame != "concert") activeGame = "";
+            if (activeGame != "forest" && activeGame != "animal" && activeGame != "concert" && !IsRegion(activeGame)) activeGame = "";
             activeLevel = Math.Max(0, Math.Min(4, activeLevel));
             animalRound = Math.Max(0, Math.Min(2, animalRound));
             concertRound = Math.Max(0, Math.Min(2, concertRound));
             moves = Math.Max(0, moves);
+            if (ocean == null) ocean = new RegionProgress();
+            if (castle == null) castle = new RegionProgress();
+            if (friendship == null) friendship = new RegionProgress();
+            foreach (string region in new[] { "ocean", "castle", "friendship" })
+            {
+                RegionProgress progress = Region(region); progress.Normalize();
+                if (progress.level > 0 && !completed.Contains(region + "-" + progress.level)) { progress.level = -1; progress.checkpoint = null; }
+                if (activeGame == region && progress.level < 0) activeGame = "";
+            }
         }
     }
 }

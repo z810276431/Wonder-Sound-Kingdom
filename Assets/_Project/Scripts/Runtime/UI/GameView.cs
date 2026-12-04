@@ -20,7 +20,7 @@ namespace WonderSound
         { this.label = label; this.speech = speech; this.activate = activate; this.adjust = adjust; this.disabled = disabled; }
     }
 
-    public sealed class GameView : MonoBehaviour
+    public sealed partial class GameView : MonoBehaviour
     {
         private RectTransform root;
         private RectTransform content;
@@ -80,7 +80,7 @@ namespace WonderSound
             muted = settings.highContrast ? Hex("D6E4EE") : Hex("527064");
             paper *= settings.brightness; paper.a = 1;
         }
-        public void Page(string title, string description, int stars, string badge = "奇妙声音王国  /  奇妙森林")
+        public void Page(string title, string description, int stars, string badge = "奇妙声音王国  /  王国冒险")
         {
             Palette();
             if (content != null) { content.gameObject.SetActive(false); Destroy(content.gameObject); }
@@ -102,7 +102,7 @@ namespace WonderSound
         public void ShowMenu(List<MenuEntry> entries, int focus)
         {
             ClearChildren(menu); rows.Clear(); rowLabels.Clear();
-            float height = Mathf.Min(78, 510f / Mathf.Max(1, entries.Count));
+            float height = 72;
             for (int i = 0; i < entries.Count; i++)
             {
                 int index = i;
@@ -114,13 +114,32 @@ namespace WonderSound
                 button.targetGraphic = row; button.navigation = new Navigation { mode = Navigation.Mode.None };
                 button.onClick.AddListener(() => { if (MenuPointer != null) MenuPointer(index, true); });
             }
+            if (entries.Count > 6)
+            {
+                MenuPageButton("上一页", 0, -1);
+                MenuPageButton("下一页", 330, 1);
+            }
             Focus(focus);
+        }
+        private void MenuPageButton(string text, float x, int direction)
+        {
+            var box = Box(menu, x, 446, 300, 62, accent);
+            Label(box.rectTransform, text, 10, 4, 280, 52, 27, settings.highContrast ? Color.black : ink, true, TextAlignmentOptions.Center);
+            var button = box.gameObject.AddComponent<Button>(); button.navigation = new Navigation { mode = Navigation.Mode.None };
+            button.onClick.AddListener(() => {
+                int pages = (rows.Count + 5) / 6;
+                int page = (lastFocus / 6 + direction + pages) % pages;
+                if (MenuPointer != null) MenuPointer(page * 6, false);
+            });
         }
         public void Focus(int focus)
         {
             lastFocus = focus;
             for (int i = 0; i < rows.Count; i++)
             {
+                int first = focus / 6 * 6;
+                rows[i].gameObject.SetActive(i >= first && i < first + 6);
+                rows[i].rectTransform.anchoredPosition = new Vector2(0, -(i - first) * 72);
                 bool selected = i == focus;
                 rows[i].color = selected ? accent : panel;
                 rowLabels[i].color = selected && settings.highContrast ? Color.black : ink;
@@ -163,6 +182,7 @@ namespace WonderSound
         }
         public void Hero(string kind, string pet = "rabbit")
         {
+            if (PlayerSaveData.IsRegion(kind)) { RegionalHero(kind); return; }
             ClearChildren(board);
             Box(board, 0, 0, 768, 526, settings.highContrast ? Hex("1C3039") : Hex("DDE9D2"));
             Box(board, 45, 40, 678, 352, settings.highContrast ? Hex("263C43") : Hex("E9F0DF"));
@@ -181,11 +201,11 @@ namespace WonderSound
             Label(board, "声音树的邀请  ·  " + (chapter + 1) + " / " + total, 32, 30, 704, 56, 34, ink, true);
             Label(board, text, 32, 112, 704, 330, settings.largeText ? 36 : 31, ink);
         }
-        public void Concert(MusicSession session, int activeNote = -1)
+        public void Concert(MusicSession session, int activeNote = -1, bool celebration = false)
         {
             footer.text = "数字 1—8 演奏    L 重听旋律    R 重听语音    H 帮助    Esc / Start 暂停";
             ClearChildren(menu); ClearChildren(board);
-            Label(menu, "八个琴键，唤醒音乐村庄", 0, 10, 635, 60, 34, ink, true);
+            Label(menu, celebration ? "八个琴键，奏响朋友的庆典" : "八个琴键，唤醒音乐村庄", 0, 10, 635, 60, 34, ink, true);
             Label(menu, "1 哆 · 2 瑞 · 3 咪 · 4 发\n5 嗦 · 6 啦 · 7 西 · 8 高音哆\n按数字演奏，不用赶速度。", 0, 95, 630, 150, 31, muted);
             Label(menu, "第 " + (session.Round + 1) + " 段旋律    " + session.NoteIndex + " / " + session.Sequence.Length + " 个音", 0, 264, 630, 60, 31, ink);
             CommandButton(menu, "重听旋律  L", 0, 362, 300, GameCommand.Listen);

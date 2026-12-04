@@ -6,7 +6,7 @@ using WonderSound.Tests;
 
 public static class CoreTestRunner
 {
-    public sealed class ContentFile { public ForestLevelData[] forestLevels; }
+    public sealed class ContentFile { public ForestLevelData[] forestLevels; public RegionDefinition[] regions; }
     public static int Main(string[] args)
     {
         int passed = 0, failed = 0;
@@ -20,6 +20,13 @@ public static class CoreTestRunner
             using (var stream = File.OpenRead(args[0]))
             {
                 var content = (ContentFile)new DataContractJsonSerializer(typeof(ContentFile)).ReadObject(stream);
+                foreach (var region in content.regions)
+                {
+                    region.Validate();
+                    foreach (var level in region.levels) { RegionScenarios.Complete(level); Console.WriteLine("PASS new region full completion and recovery " + level.id); passed++; }
+                }
+                RegionScenarios.InterruptedAndCorruptStates(content.regions); passed++; Console.WriteLine("PASS all region pause guards and corrupt recovery");
+                RegionScenarios.RewardAndRegionIsolation(content.regions); passed++; Console.WriteLine("PASS 66 stars, five-region ending and independent progress");
                 foreach (var level in content.forestLevels)
                 {
                     level.Validate();

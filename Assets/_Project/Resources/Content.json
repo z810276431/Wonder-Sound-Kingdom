@@ -236,5 +236,520 @@
         7
       ]
     }
+  ],
+  "regions": [
+    {
+      "id": "ocean",
+      "title": "ocean_title",
+      "intro": "ocean_intro",
+      "leaf": "ocean_leaf",
+      "medal": "ocean_medal",
+      "levels": [
+        {
+          "id": "ocean-1",
+          "title": "ocean_1_title",
+          "goal": "ocean_1_goal",
+          "task": 0,
+          "material": "",
+          "targets": [
+            {
+              "x": 2,
+              "y": 2
+            }
+          ],
+          "sounds": [
+            "sound_conch"
+          ],
+          "sequences": [],
+          "cards": [],
+          "questions": [],
+          "options": [],
+          "clues": [],
+          "answer": 0,
+          "map": {
+            "id": "ocean-map-1",
+            "title": "浅滩信标",
+            "width": 3,
+            "height": 3,
+            "start": {
+              "x": 0,
+              "y": 0
+            },
+            "treasure": {
+              "x": 2,
+              "y": 2
+            },
+            "obstacles": []
+          }
+        },
+        {
+          "id": "ocean-2",
+          "title": "ocean_2_title",
+          "goal": "ocean_2_goal",
+          "task": 0,
+          "material": "",
+          "targets": [
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 4,
+              "y": 4
+            }
+          ],
+          "sounds": [
+            "sound_bubble",
+            "sound_conch"
+          ],
+          "sequences": [],
+          "cards": [],
+          "questions": [],
+          "options": [],
+          "clues": [],
+          "answer": 0,
+          "map": {
+            "id": "ocean-map-2",
+            "title": "珊瑚岔路",
+            "width": 5,
+            "height": 5,
+            "start": {
+              "x": 0,
+              "y": 0
+            },
+            "treasure": {
+              "x": 4,
+              "y": 4
+            },
+            "obstacles": [
+              {
+                "x": 1,
+                "y": 0
+              },
+              {
+                "x": 1,
+                "y": 1
+              },
+              {
+                "x": 3,
+                "y": 2
+              },
+              {
+                "x": 3,
+                "y": 3
+              }
+            ]
+          }
+        },
+        {
+          "id": "ocean-3",
+          "title": "ocean_3_title",
+          "goal": "ocean_3_goal",
+          "task": 0,
+          "material": "",
+          "targets": [
+            {
+              "x": 0,
+              "y": 4
+            },
+            {
+              "x": 4,
+              "y": 4
+            },
+            {
+              "x": 4,
+              "y": 0
+            },
+            {
+              "x": 2,
+              "y": 0
+            }
+          ],
+          "sounds": [
+            "sound_rain",
+            "sound_bell",
+            "sound_drum",
+            "sound_turtle"
+          ],
+          "sequences": [],
+          "cards": [],
+          "questions": [],
+          "options": [],
+          "clues": [],
+          "answer": 0,
+          "map": {
+            "id": "ocean-map-3",
+            "title": "贝壳收藏站",
+            "width": 5,
+            "height": 5,
+            "start": {
+              "x": 0,
+              "y": 2
+            },
+            "treasure": {
+              "x": 2,
+              "y": 0
+            },
+            "obstacles": [
+              {
+                "x": 2,
+                "y": 1
+              },
+              {
+                "x": 2,
+                "y": 2
+              },
+              {
+                "x": 2,
+                "y": 3
+              }
+            ]
+          }
+        },
+        {
+          "id": "ocean-4",
+          "title": "ocean_4_title",
+          "goal": "ocean_4_goal",
+          "task": 1,
+          "material": "",
+          "targets": [],
+          "sounds": [
+            "sound_conch",
+            "sound_bubble",
+            "sound_drum"
+          ],
+          "sequences": [
+            {
+              "values": [
+                0,
+                1
+              ]
+            },
+            {
+              "values": [
+                1,
+                2,
+                0
+              ]
+            }
+          ],
+          "cards": [],
+          "questions": [],
+          "options": [
+            "sound_conch",
+            "sound_bubble",
+            "sound_drum"
+          ],
+          "clues": [],
+          "answer": 0,
+          "map": null
+        },
+        {
+          "id": "ocean-5",
+          "title": "ocean_5_title",
+          "goal": "ocean_5_goal",
+          "task": 1,
+          "material": "",
+          "targets": [],
+          "sounds": [
+            "sound_conch",
+            "sound_bubble",
+            "sound_drum"
+          ],
+          "sequences": [
+            {
+              "values": [
+                2,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "cards": [],
+          "questions": [],
+          "options": [
+            "sound_conch",
+            "sound_bubble",
+            "sound_drum"
+          ],
+          "clues": [],
+          "answer": 0,
+          "map": null
+        }
+      ]
+    },
+    {
+      "id": "castle",
+      "title": "castle_title",
+      "intro": "castle_intro",
+      "leaf": "castle_leaf",
+      "medal": "castle_medal",
+      "levels": [
+        {
+          "id": "castle-1",
+          "title": "castle_1_title",
+          "goal": "castle_1_goal",
+          "task": 2,
+          "material": "",
+          "targets": [],
+          "sounds": [],
+          "sequences": [],
+          "cards": [
+            "sound_rain",
+            "sound_bell",
+            "sound_rain",
+            "sound_bell"
+          ],
+          "questions": [],
+          "options": [],
+          "clues": [],
+          "answer": 0,
+          "map": null
+        },
+        {
+          "id": "castle-2",
+          "title": "castle_2_title",
+          "goal": "castle_2_goal",
+          "task": 2,
+          "material": "",
+          "targets": [],
+          "sounds": [],
+          "sequences": [],
+          "cards": [
+            "sound_rain",
+            "sound_bell",
+            "sound_footsteps",
+            "sound_bell",
+            "sound_rain",
+            "sound_footsteps"
+          ],
+          "questions": [],
+          "options": [],
+          "clues": [],
+          "answer": 0,
+          "map": null
+        },
+        {
+          "id": "castle-3",
+          "title": "castle_3_title",
+          "goal": "castle_3_goal",
+          "task": 3,
+          "material": "castle_rain_story",
+          "targets": [],
+          "sounds": [],
+          "sequences": [],
+          "cards": [],
+          "questions": [
+            {
+              "prompt": "castle_q1",
+              "options": [
+                "castle_q1_choice_0",
+                "castle_q1_choice_1",
+                "castle_q1_choice_2"
+              ],
+              "answer": 0,
+              "feedback": "castle_q1_feedback"
+            },
+            {
+              "prompt": "castle_q2",
+              "options": [
+                "castle_q2_choice_0",
+                "castle_q2_choice_1",
+                "castle_q2_choice_2"
+              ],
+              "answer": 1,
+              "feedback": "castle_q2_feedback"
+            }
+          ],
+          "options": [],
+          "clues": [],
+          "answer": 0,
+          "map": null
+        },
+        {
+          "id": "castle-4",
+          "title": "castle_4_title",
+          "goal": "castle_4_goal",
+          "task": 4,
+          "material": "castle_order_story",
+          "targets": [],
+          "sounds": [],
+          "sequences": [
+            {
+              "values": [
+                1,
+                2,
+                0
+              ]
+            }
+          ],
+          "cards": [],
+          "questions": [],
+          "options": [
+            "castle_event_0",
+            "castle_event_1",
+            "castle_event_2"
+          ],
+          "clues": [],
+          "answer": 0,
+          "map": null
+        },
+        {
+          "id": "castle-5",
+          "title": "castle_5_title",
+          "goal": "castle_5_goal",
+          "task": 5,
+          "material": "",
+          "targets": [],
+          "sounds": [],
+          "sequences": [],
+          "cards": [],
+          "questions": [],
+          "options": [
+            "castle_box_0",
+            "castle_box_1",
+            "castle_box_2"
+          ],
+          "clues": [
+            "castle_clue_0",
+            "castle_clue_1"
+          ],
+          "answer": 1,
+          "map": null
+        }
+      ]
+    },
+    {
+      "id": "friendship",
+      "title": "friendship_title",
+      "intro": "friendship_intro",
+      "leaf": "friendship_leaf",
+      "medal": "friendship_medal",
+      "levels": [
+        {
+          "id": "friendship-1",
+          "title": "friendship_1_title",
+          "goal": "friendship_1_goal",
+          "task": 6,
+          "material": "",
+          "targets": [],
+          "sounds": [],
+          "sequences": [],
+          "cards": [],
+          "questions": [],
+          "options": [
+            "friendship_greet_0",
+            "friendship_greet_1",
+            "friendship_greet_2"
+          ],
+          "clues": [],
+          "answer": 0,
+          "map": null
+        },
+        {
+          "id": "friendship-2",
+          "title": "friendship_2_title",
+          "goal": "friendship_2_goal",
+          "task": 7,
+          "material": "",
+          "targets": [],
+          "sounds": [],
+          "sequences": [],
+          "cards": [],
+          "questions": [],
+          "options": [
+            "friendship_share_0",
+            "friendship_share_1"
+          ],
+          "clues": [],
+          "answer": 0,
+          "map": null
+        },
+        {
+          "id": "friendship-3",
+          "title": "friendship_3_title",
+          "goal": "friendship_3_goal",
+          "task": 8,
+          "material": "",
+          "targets": [],
+          "sounds": [],
+          "sequences": [],
+          "cards": [],
+          "questions": [],
+          "options": [
+            "friendship_first_0",
+            "friendship_first_1",
+            "friendship_first_2"
+          ],
+          "clues": [],
+          "answer": 0,
+          "map": null
+        },
+        {
+          "id": "friendship-4",
+          "title": "friendship_4_title",
+          "goal": "friendship_4_goal",
+          "task": 9,
+          "material": "",
+          "targets": [],
+          "sounds": [],
+          "sequences": [],
+          "cards": [],
+          "questions": [],
+          "options": [
+            "friendship_bridge_0",
+            "friendship_bridge_1",
+            "friendship_bridge_2"
+          ],
+          "clues": [],
+          "answer": 0,
+          "map": null
+        },
+        {
+          "id": "friendship-5",
+          "title": "friendship_5_title",
+          "goal": "friendship_5_goal",
+          "task": 10,
+          "material": "",
+          "targets": [],
+          "sounds": [],
+          "sequences": [
+            {
+              "values": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "values": [
+                3,
+                4,
+                5
+              ]
+            },
+            {
+              "values": [
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          ],
+          "cards": [],
+          "questions": [],
+          "options": [
+            "friendship_song_0",
+            "friendship_song_1",
+            "friendship_song_2"
+          ],
+          "clues": [],
+          "answer": 0,
+          "map": null
+        }
+      ]
+    }
   ]
 }

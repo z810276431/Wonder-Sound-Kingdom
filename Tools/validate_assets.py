@@ -37,16 +37,48 @@ content=load(RES/'Content.json')
 check(len(content['forestLevels'])==5,'Expected five forest levels')
 # Compare the serialized ScriptableObject against the exact maps used by the standalone tests.
 for level in content['forestLevels']:
- match=re.search(r'^  - id: '+re.escape(level['id'])+r'\n(.*?)(?=^  - id:|^  animalAnswers:)',asset,re.M|re.S)
+ match=re.search(r'^  - id: '+re.escape(level['id'])+r'\n(.*?)(?=^  - id:|^  (?:animalAnswers|regions):)',asset,re.M|re.S)
  check(match is not None,'Missing serialized level '+level['id'])
  if match:
   block=match.group(1)
   for name in ['width','height']:check(f"    {name}: {level[name]}\n" in block,'Serialized dimension mismatch '+level['id'])
-  for name in ['start','treasure']:check(f"    {name}: {{x: {level[name]['x']}, y: {level[name]['y']}}}" in block,'Serialized coordinate mismatch '+level['id'])
-  obstacles=re.findall(r'^    - \{x: (-?\d+), y: (-?\d+)\}',block,re.M)
+  for name in ['start','treasure']:
+   compact=f"    {name}: {{x: {level[name]['x']}, y: {level[name]['y']}}}"
+   expanded=f"    {name}:\n      x: {level[name]['x']}\n      y: {level[name]['y']}"
+   check(compact in block or expanded in block,'Serialized coordinate mismatch '+level['id'])
+  obstacles=re.findall(r'^    - \{x: (-?\d+), y: (-?\d+)\}',block,re.M)+re.findall(r'^    - x: (-?\d+)\n      y: (-?\d+)',block,re.M)
   check([(int(x),int(y)) for x,y in obstacles]==[(p['x'],p['y']) for p in level['obstacles']],'Serialized obstacle mismatch '+level['id'])
 for sequence in content['melodies']:
  check('  - notes: '+''.join(n.to_bytes(4,'little').hex() for n in sequence['notes']) in asset,'Melody differs between JSON and ScriptableObject')
+# Region data and all spoken references are release assets, not design-only fixtures.
+regions=content.get('regions',[])
+check([r['id'] for r in regions]==['ocean','castle','friendship'],'Expected the three playable regions')
+region_ids=[]
+for region in regions:
+ check(len(region['levels'])==5,'Region must have five levels: '+region['id'])
+ for key in ['title','intro','leaf','medal']:check(region[key] in ids,'Unknown regional speech '+region[key])
+ for index,level in enumerate(region['levels'],1):
+  region_ids.append(level['id'])
+  check(level['id']==region['id']+'-'+str(index),'Regional reward order mismatch')
+  for key in ['title','goal']:check(level[key] in ids,'Unknown level speech '+level[key])
+  if level['material']:check(level['material'] in ids,'Missing story recording '+level['material'])
+  for field in ['options','clues','cards','sounds']:
+   for key in level[field]:
+    check(key in ids,'Missing option recording '+key)
+    if key.startswith('sound_'):check((RES/'Sounds'/(key[6:]+'.wav')).is_file(),'Missing demonstration sound '+key)
+  for question in level['questions']:
+   check(0<=question['answer']<len(question['options']),'Invalid story answer')
+   for key in [question['prompt'],question['feedback']]+question['options']:check(key in ids,'Missing question audio '+key)
+  for seq in level['sequences']:
+   check(bool(seq['values']) and all(0<=n<(8 if level['task']==10 else len(level['options'])) for n in seq['values']),'Invalid regional sequence')
+  if level['task']==2:
+   from collections import Counter
+   check(all(n==2 for n in Counter(level['cards']).values()),'Unpaired memory cards')
+check(len(region_ids)==len(set(region_ids))==15,'Expected 15 distinct regional rewards')
+for path in (ROOT/'Assets/_Project/Scripts/Runtime').rglob('*.cs'):
+ for key in re.findall(r'"((?:reg_|ocean_|castle_|friendship_|sound_)[a-z0-9_]+)"',path.read_text(encoding='utf-8-sig')):
+  if key.endswith('_'):continue
+  check(key in ids,'Unknown authored regional speech '+key+' in '+path.name)
 actions=load(RES/'WonderSound.inputactions')['maps'][0]
 names=[a['name'] for a in actions['actions']]
 check(len(names)==len(set(names)),'Duplicate action names')

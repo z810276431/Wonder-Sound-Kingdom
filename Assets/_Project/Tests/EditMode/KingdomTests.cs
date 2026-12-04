@@ -13,6 +13,15 @@ namespace WonderSound.Tests
         [TestCaseSource(nameof(Scenarios))]
         public void CoreRules(Action scenario) { scenario(); }
         [Test]
+        public void AllNewRegionsFinishRestoreAndKeepIndependentRewards()
+        {
+            var content = Resources.Load<GameContent>("GameContent");
+            Assert.That(content.regions.Length, Is.EqualTo(3));
+            foreach (var region in content.regions) { region.Validate(); foreach (var level in region.levels) RegionScenarios.Complete(level); }
+            RegionScenarios.InterruptedAndCorruptStates(content.regions);
+            RegionScenarios.RewardAndRegionIsolation(content.regions);
+        }
+        [Test]
         public void EveryConfiguredForestTileHasAPathToItsTreasure()
         {
             var content = Resources.Load<GameContent>("GameContent"); Assert.That(content, Is.Not.Null);

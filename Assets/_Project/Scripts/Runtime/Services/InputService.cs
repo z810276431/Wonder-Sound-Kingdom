@@ -89,6 +89,7 @@ namespace WonderSound
         }
         public void SetMusicMode(bool enabled)
         {
+            if (MusicMode == enabled) return;
             MusicMode = enabled;
             if (music == null) return;
             if (enabled) music.Enable(); else music.Disable();

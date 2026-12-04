@@ -12,20 +12,60 @@ namespace WonderSound
         public PlayerSaveData Progress { get; private set; }
         public AccessibilitySettings Settings { get; private set; }
         public bool Recovered { get; private set; }
+        public bool ProgressReadOnly { get; private set; }
+        public bool Migrated { get; private set; }
+        public bool StartupSaveFailed { get; private set; }
         public event Action SaveFailed;
         public SaveService(string directory)
         {
-            progressStore = new AtomicStore<PlayerSaveData>(Path.Combine(directory, "save.json"), value => JsonUtility.ToJson(value, true), DecodeProgress, value => value.Normalize());
+            string path = Path.Combine(directory, "save.json");
+            progressStore = new AtomicStore<PlayerSaveData>(path, value => JsonUtility.ToJson(value, true), DecodeProgress, value => value.Normalize());
             settingsStore = new AtomicStore<AccessibilitySettings>(Path.Combine(directory, "settings.json"), value => JsonUtility.ToJson(value, true), DecodeSettings, value => value.Normalize());
-            Progress = progressStore.Load();
+            try { Progress = progressStore.Load(); }
+            catch (UnsupportedSaveVersionException) { Progress = new PlayerSaveData(); ProgressReadOnly = true; }
             Settings = settingsStore.Load();
             Recovered = progressStore.Recovered || settingsStore.Recovered;
+            if (Progress.schemaVersion == 1 && !ProgressReadOnly)
+            {
+                try
+                {
+                    PreserveLegacy(path); PreserveLegacy(path + ".bak");
+                    Progress.schemaVersion = 2;
+                    Migrated = SaveProgress(); StartupSaveFailed = !Migrated;
+                }
+                catch (Exception ex)
+                {
+                    if (!(ex is IOException) && !(ex is UnauthorizedAccessException)) throw;
+                    ProgressReadOnly = true; StartupSaveFailed = true;
+                    Debug.LogWarning("Original save backup could not be created: " + ex.Message);
+                }
+            }
+        }
+        private static void PreserveLegacy(string path)
+        {
+            if (!File.Exists(path)) return;
+            string json = File.ReadAllText(path);
+            PlayerSaveData old;
+            try { old = DecodeProgress(json); }
+            catch (FormatException) { return; }
+            catch (UnsupportedSaveVersionException) { throw new IOException("A newer backup must be preserved by its original game version."); }
+            if (old.schemaVersion != 1) return;
+            string backup = path + ".v1.original";
+            if (File.Exists(backup))
+            {
+                if (File.ReadAllText(backup) == json) return;
+                backup += "." + Guid.NewGuid().ToString("N");
+            }
+            File.Copy(path, backup, false);
         }
         private static PlayerSaveData DecodeProgress(string json)
         {
             if (!json.Contains("\"schemaVersion\"") || !json.Contains("\"completed\"")) throw new FormatException("Invalid progress file.");
-            var value = JsonUtility.FromJson<PlayerSaveData>(json);
-            if (value == null || value.schemaVersion != 1) throw new FormatException("Unsupported save version.");
+            PlayerSaveData value;
+            try { value = JsonUtility.FromJson<PlayerSaveData>(json); }
+            catch (ArgumentException ex) { throw new FormatException("Invalid progress JSON.", ex); }
+            if (value != null && value.schemaVersion > 2) throw new UnsupportedSaveVersionException();
+            if (value == null || (value.schemaVersion != 1 && value.schemaVersion != 2)) throw new FormatException("Unsupported save version.");
             return value;
         }
         private static AccessibilitySettings DecodeSettings(string json)
@@ -35,7 +75,11 @@ namespace WonderSound
             if (value == null || value.schemaVersion != 1) throw new FormatException("Unsupported settings version.");
             return value;
         }
-        public bool SaveProgress() { return TrySave(() => progressStore.Save(Progress)); }
+        public bool SaveProgress()
+        {
+            if (ProgressReadOnly) { if (SaveFailed != null) SaveFailed(); return false; }
+            return TrySave(() => progressStore.Save(Progress));
+        }
         public bool SaveSettings() { return TrySave(() => settingsStore.Save(Settings)); }
         private bool TrySave(Action action)
         {

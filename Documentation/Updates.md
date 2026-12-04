@@ -25,3 +25,9 @@
 .github/workflows/validate.yml 在 main 推送和 PR 上运行核心回归与资源检查。此 CI 不冒充 Unity 构建；完整 Unity 检查由本机发布脚本完成。
 
 源码、资源、元数据、配置和文档进入 Git；Library、Builds、TestResults、Releases、凭证、个人设置、语音生成缓存不进入 Git。
+
+## 0.2.0 升级到 0.3.0
+
+首次读入旧存档会在原存档旁保留 save.json.v1.original（必要时还会保存备用档原始副本），再转换到 schemaVersion=2。星星、伙伴、设置、故事状态与原玩法进度保留。新版识别到将来的更高版本存档时禁止覆盖并提示。
+
+0.2.0 不支持 v2 存档。升级后继续使用新版；如需回退，先另存新版进度，再用原始副本，不能直接让旧程序覆盖新存档。

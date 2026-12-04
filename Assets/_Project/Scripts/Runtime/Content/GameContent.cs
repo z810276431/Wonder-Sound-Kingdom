@@ -8,6 +8,7 @@ namespace WonderSound
     public sealed class GameContent : ScriptableObject
     {
         public ForestLevelData[] forestLevels;
+        public RegionDefinition[] regions;
         public string[] animalAnswers;
         public Melody[] melodies;
     }

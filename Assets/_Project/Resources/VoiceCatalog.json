@@ -1539,6 +1539,642 @@
     {
       "id": "voice_yunxi",
       "text": "云希，解说男声。"
+    },
+    {
+      "id": "reg_ready",
+      "text": "我准备好了，开始这一关。"
+    },
+    {
+      "id": "reg_practice",
+      "text": "先听示范和规则。"
+    },
+    {
+      "id": "reg_help",
+      "text": "上下选择，确认执行一步。随时可以重听、听提示或暂停。没有倒计时，使用提示也有完整奖励。"
+    },
+    {
+      "id": "reg_hint",
+      "text": "提示下一步。"
+    },
+    {
+      "id": "reg_assist",
+      "text": "请伙伴带着做。"
+    },
+    {
+      "id": "reg_resume",
+      "text": "继续这一关。已经完成的步骤保留，未提交的答案从本段开头再来。"
+    },
+    {
+      "id": "reg_progress",
+      "text": "已经完成的阶段数量："
+    },
+    {
+      "id": "reg_complete",
+      "text": "这一关完成啦！"
+    },
+    {
+      "id": "reg_locked",
+      "text": "先完成上一关，就可以进入这里。"
+    },
+    {
+      "id": "reg_done",
+      "text": "已经收藏。"
+    },
+    {
+      "id": "reg_card",
+      "text": "声音卡片，编号"
+    },
+    {
+      "id": "reg_cover",
+      "text": "确认盖回这两张，再试一次。"
+    },
+    {
+      "id": "reg_pair_first",
+      "text": "先选一张还没有配好的卡片。"
+    },
+    {
+      "id": "reg_pair_hint",
+      "text": "和第一张相同的卡片编号是"
+    },
+    {
+      "id": "reg_check",
+      "text": "检查答案。"
+    },
+    {
+      "id": "reg_undo",
+      "text": "撤回上一项。"
+    },
+    {
+      "id": "reg_reset",
+      "text": "重新输入本段。"
+    },
+    {
+      "id": "reg_input",
+      "text": "当前输入："
+    },
+    {
+      "id": "reg_short",
+      "text": "还没有输入完整。请继续选择声音或事件。"
+    },
+    {
+      "id": "reg_full",
+      "text": "本段已经填满，可以检查答案。"
+    },
+    {
+      "id": "reg_retry",
+      "text": "我们再听一遍这一段，慢慢试。"
+    },
+    {
+      "id": "reg_next_stage",
+      "text": "这一步完成啦，接着听下一步。"
+    },
+    {
+      "id": "reg_listen",
+      "text": "再听当前线索或故事。"
+    },
+    {
+      "id": "reg_story",
+      "text": "重听本区故事。"
+    },
+    {
+      "id": "reg_back",
+      "text": "返回本区关卡。"
+    },
+    {
+      "id": "reg_intro_skip",
+      "text": "跳过介绍，进入本区。"
+    },
+    {
+      "id": "reg_next",
+      "text": "进入下一关。"
+    },
+    {
+      "id": "reg_leaf",
+      "text": "你找回了一片声音树叶！"
+    },
+    {
+      "id": "reg_medal",
+      "text": "本区纪念章已经收藏。"
+    },
+    {
+      "id": "reg_ending",
+      "text": "声音树重新歌唱。五片树叶都回来了！自然的声音、旋律、方向、故事和朋友们的声音，在树下汇成一首歌。米米说，谢谢你，愿意听，也愿意一次一次尝试。王国随时欢迎你回来。"
+    },
+    {
+      "id": "reg_ending_menu",
+      "text": "重听声音树的完整结局。"
+    },
+    {
+      "id": "reg_ending_finish",
+      "text": "回到王国。"
+    },
+    {
+      "id": "reg_saved",
+      "text": "本次发现已经保存。"
+    },
+    {
+      "id": "reg_readonly",
+      "text": "这个存档需要更新版本，或者原始存档无法备份。为保护已有发现，本次不会覆盖存档。可以暂时游玩，之后使用合适的版本继续。"
+    },
+    {
+      "id": "reg_migrated",
+      "text": "原来的发现已经保留，旧存档也已经备份。欢迎探索三个新区域。"
+    },
+    {
+      "id": "reg_map_help",
+      "text": "方向键或十字键移动。确认或空格查询位置，聆听按钮读出可走路线。走到当前目标会自动收集。"
+    },
+    {
+      "id": "reg_sequence_help",
+      "text": "上下选择声音并确认加入答案。可以撤回、清空，最后选择检查答案。序号只是选项顺序，不用数字键输入密码。"
+    },
+    {
+      "id": "reg_pairs_help",
+      "text": "上下选择卡片，确认翻开。找出声音相同的两张。如果不同，确认盖回。没有时间限制，卡片号不会改变。"
+    },
+    {
+      "id": "reg_target",
+      "text": "当前目标："
+    },
+    {
+      "id": "reg_practice_map",
+      "text": "先练习听方向和查询位置。准备好以后再开始移动。"
+    },
+    {
+      "id": "reg_missing_clues",
+      "text": "先听完两条线索，再选择盒子。"
+    },
+    {
+      "id": "reg_clue_one",
+      "text": "听第一条线索。"
+    },
+    {
+      "id": "reg_clue_two",
+      "text": "听第二条线索。"
+    },
+    {
+      "id": "reg_light",
+      "text": "确认点亮潮汐灯塔。"
+    },
+    {
+      "id": "reg_clock",
+      "text": "确认启动故事钟。"
+    },
+    {
+      "id": "reg_accept",
+      "text": "我准备好了，继续。"
+    },
+    {
+      "id": "reg_turn",
+      "text": "确认开始这一位的回合。"
+    },
+    {
+      "id": "reg_celebrate",
+      "text": "确认听朋友们的庆典收尾。"
+    },
+    {
+      "id": "reg_party",
+      "text": "米米接上旋律，波波轻轻摇起沙锤，咕咕敲响小鼓。谢谢每个人等候和配合，声音庆典开始啦！"
+    },
+    {
+      "id": "reg_music_help",
+      "text": "用数字一到八演奏哆瑞咪发嗦啦西高音哆，方向键不弹琴。先听示范，再按相同顺序弹奏，不用跟节拍。手柄开始键暂停，按下左摇杆重听，按下右摇杆听帮助。"
+    },
+    {
+      "id": "reg_music_assist",
+      "text": "伙伴会逐音带着你弹。听清当前音后按对应琴键。"
+    },
+    {
+      "id": "reg_cards_reset",
+      "text": "配好的卡片已经保留，没配好的卡片盖回了。"
+    },
+    {
+      "id": "reg_region_finished",
+      "text": "本区五关已经全部完成。"
+    },
+    {
+      "id": "reg_forest_leaf",
+      "text": "自然之叶。森林的宝藏和动物朋友都已经找到。"
+    },
+    {
+      "id": "reg_music_leaf",
+      "text": "旋律之叶。八个音符回到了音乐村庄。"
+    },
+    {
+      "id": "reg_try_option",
+      "text": "先听这个选项，再确认试一试。"
+    },
+    {
+      "id": "reg_wait_board",
+      "text": "需要先拿木板，再扶稳支架，最后才能放好木板。"
+    },
+    {
+      "id": "reg_hint_answer",
+      "text": "下一步可以选择："
+    },
+    {
+      "id": "reg_heard",
+      "text": "这条线索已经记下。"
+    },
+    {
+      "id": "reg_selected",
+      "text": "已经选择："
+    },
+    {
+      "id": "sound_bubble",
+      "text": "气泡。"
+    },
+    {
+      "id": "sound_conch",
+      "text": "海螺。"
+    },
+    {
+      "id": "sound_drum",
+      "text": "小鼓。"
+    },
+    {
+      "id": "sound_rain",
+      "text": "雨点。"
+    },
+    {
+      "id": "sound_bell",
+      "text": "铃铛。"
+    },
+    {
+      "id": "sound_footsteps",
+      "text": "脚步。"
+    },
+    {
+      "id": "sound_turtle",
+      "text": "海龟波波。"
+    },
+    {
+      "id": "sound_shaker",
+      "text": "沙锤。"
+    },
+    {
+      "id": "sound_board",
+      "text": "木板。"
+    },
+    {
+      "id": "ocean_title",
+      "text": "区域三，神秘海洋。"
+    },
+    {
+      "id": "ocean_intro",
+      "text": "欢迎来到神秘海洋，我是海龟波波。灯塔的声音藏到海里啦。我们先听一听，再一步一步往前走。这里没有浪追着你，随时都能停下来。"
+    },
+    {
+      "id": "ocean_leaf",
+      "text": "方向之叶。潮汐灯塔重新指引朋友们回家。"
+    },
+    {
+      "id": "ocean_medal",
+      "text": "潮汐灯塔纪念章。你的耐心点亮了回家的路。"
+    },
+    {
+      "id": "castle_title",
+      "text": "区域四，记忆城堡。"
+    },
+    {
+      "id": "castle_intro",
+      "text": "我是咕咕。城堡里的故事有一点乱，我们一起把它们找回来吧。记不住也没关系，卡片和故事都可以反复听。"
+    },
+    {
+      "id": "castle_leaf",
+      "text": "故事之叶。城堡里的故事钟又能讲故事啦。"
+    },
+    {
+      "id": "castle_medal",
+      "text": "会讲故事的钟纪念章。每段故事都可以再听一次。"
+    },
+    {
+      "id": "friendship_title",
+      "text": "区域五，友谊乐园。"
+    },
+    {
+      "id": "friendship_intro",
+      "text": "庆典快开始啦！你可以告诉我们想怎么玩，也可以先听听规则。我们会等你准备好，每个人的想法都能被听见。"
+    },
+    {
+      "id": "friendship_leaf",
+      "text": "友谊之叶。每个人的声音都能被听见。"
+    },
+    {
+      "id": "friendship_medal",
+      "text": "朋友的花环纪念章。庆典里有你的一份声音。"
+    },
+    {
+      "id": "ocean_1_title",
+      "text": "第1关，浅滩信标。"
+    },
+    {
+      "id": "ocean_1_goal",
+      "text": "先练习查询位置和聆听路线。走到海螺信标，就完成这一关。"
+    },
+    {
+      "id": "ocean_2_title",
+      "text": "第2关，珊瑚岔路。"
+    },
+    {
+      "id": "ocean_2_goal",
+      "text": "绕过珊瑚，先去气泡站，再去海螺站。聆听会告诉你当前目标的安全路线。"
+    },
+    {
+      "id": "ocean_3_title",
+      "text": "第3关，贝壳收藏站。"
+    },
+    {
+      "id": "ocean_3_goal",
+      "text": "依次找雨点、铃铛和小鼓贝壳，再送到波波身边。走到当前目标就会自动收集。"
+    },
+    {
+      "id": "ocean_4_title",
+      "text": "第4关，海螺密码门。"
+    },
+    {
+      "id": "ocean_4_goal",
+      "text": "先认识海螺、气泡和小鼓。听密码示范，按顺序选择相同的声音。这一关有两段密码。"
+    },
+    {
+      "id": "ocean_5_title",
+      "text": "第5关，潮汐灯塔。"
+    },
+    {
+      "id": "ocean_5_goal",
+      "text": "最后一段密码有四个声音。听示范，输入密码，再确认点亮灯塔。"
+    },
+    {
+      "id": "castle_1_title",
+      "text": "第1关，会说话的抽屉。"
+    },
+    {
+      "id": "castle_1_goal",
+      "text": "四张卡片里藏着雨点和铃铛。翻开两张，找到声音相同的一对，共找到两对。"
+    },
+    {
+      "id": "castle_2_title",
+      "text": "第2关，六张声音卡。"
+    },
+    {
+      "id": "castle_2_goal",
+      "text": "六张卡片里藏着雨点、铃铛和脚步。找到三对相同声音的卡片。可以随时重听和听提示。"
+    },
+    {
+      "id": "castle_rain_story",
+      "text": "早上开始下雨。米米拿了一把伞去看波波。见面后，他们一起听雨点敲窗。"
+    },
+    {
+      "id": "castle_q1",
+      "text": "米米带了什么？"
+    },
+    {
+      "id": "castle_q1_choice_0",
+      "text": "雨伞"
+    },
+    {
+      "id": "castle_q1_choice_1",
+      "text": "小鼓"
+    },
+    {
+      "id": "castle_q1_choice_2",
+      "text": "风铃"
+    },
+    {
+      "id": "castle_q1_feedback",
+      "text": "米米拿了一把伞。"
+    },
+    {
+      "id": "castle_q2",
+      "text": "米米去看谁？"
+    },
+    {
+      "id": "castle_q2_choice_0",
+      "text": "咕咕"
+    },
+    {
+      "id": "castle_q2_choice_1",
+      "text": "波波"
+    },
+    {
+      "id": "castle_q2_choice_2",
+      "text": "米米自己"
+    },
+    {
+      "id": "castle_q2_feedback",
+      "text": "米米去看波波。"
+    },
+    {
+      "id": "castle_3_title",
+      "text": "第3关，米米的雨天。"
+    },
+    {
+      "id": "castle_3_goal",
+      "text": "先听米米的雨天故事，再回答两个问题。可以反复听故事，答错只重试当前问题。"
+    },
+    {
+      "id": "castle_order_story",
+      "text": "米米先拿起水壶，然后给花浇水，最后把水壶放回架子。"
+    },
+    {
+      "id": "castle_event_0",
+      "text": "放回水壶"
+    },
+    {
+      "id": "castle_event_1",
+      "text": "拿起水壶"
+    },
+    {
+      "id": "castle_event_2",
+      "text": "给花浇水"
+    },
+    {
+      "id": "castle_4_title",
+      "text": "第4关，故事楼梯。"
+    },
+    {
+      "id": "castle_4_goal",
+      "text": "先听故事，把三件事按先后顺序选出来。每件事选一次，最后检查答案。"
+    },
+    {
+      "id": "castle_box_0",
+      "text": "雨点盒，有一枚门牌。"
+    },
+    {
+      "id": "castle_box_1",
+      "text": "铃铛盒，有两枚门牌。"
+    },
+    {
+      "id": "castle_box_2",
+      "text": "小鼓盒，有两枚门牌。"
+    },
+    {
+      "id": "castle_clue_0",
+      "text": "钥匙在有两枚门牌的盒子里。"
+    },
+    {
+      "id": "castle_clue_1",
+      "text": "这个盒子会发出铃铛声。"
+    },
+    {
+      "id": "castle_5_title",
+      "text": "第5关，故事钟的钥匙。"
+    },
+    {
+      "id": "castle_5_goal",
+      "text": "先听两条线索，再选有钥匙的盒子。找到钥匙后，确认启动故事钟。"
+    },
+    {
+      "id": "friendship_greet_0",
+      "text": "你好，我们一起玩。"
+    },
+    {
+      "id": "friendship_greet_1",
+      "text": "先告诉我怎么玩，好吗？"
+    },
+    {
+      "id": "friendship_greet_2",
+      "text": "我想先听一会儿。"
+    },
+    {
+      "id": "friendship_1_title",
+      "text": "第1关，初次见面。"
+    },
+    {
+      "id": "friendship_1_goal",
+      "text": "米米邀请你参加庆典。你可以打招呼、先问规则，或者先听一会儿。每种选择都可以继续。"
+    },
+    {
+      "id": "friendship_share_0",
+      "text": "下一轮可以借给我吗？"
+    },
+    {
+      "id": "friendship_share_1",
+      "text": "我先玩小鼓。"
+    },
+    {
+      "id": "friendship_2_title",
+      "text": "第2关，借一把沙锤。"
+    },
+    {
+      "id": "friendship_2_goal",
+      "text": "波波正在用沙锤。可以商量下一轮借用，也可以先用小鼓。选择你喜欢的安排。"
+    },
+    {
+      "id": "friendship_first_0",
+      "text": "我先开始。"
+    },
+    {
+      "id": "friendship_first_1",
+      "text": "米米先开始。"
+    },
+    {
+      "id": "friendship_first_2",
+      "text": "波波先开始。"
+    },
+    {
+      "id": "friendship_3_title",
+      "text": "第3关，轮到谁演奏。"
+    },
+    {
+      "id": "friendship_3_goal",
+      "text": "你、米米和波波轮流敲鼓。先选谁开始，每个人的回合都等你确认。没有节拍要求。"
+    },
+    {
+      "id": "friendship_bridge_0",
+      "text": "请米米拿木板。"
+    },
+    {
+      "id": "friendship_bridge_1",
+      "text": "请波波扶支架。"
+    },
+    {
+      "id": "friendship_bridge_2",
+      "text": "放好木板。"
+    },
+    {
+      "id": "friendship_4_title",
+      "text": "第4关，合作搭声桥。"
+    },
+    {
+      "id": "friendship_4_goal",
+      "text": "搭好两段通往舞台的桥。每一段先请米米拿木板，再请波波扶支架，最后由你放好木板。"
+    },
+    {
+      "id": "friendship_song_0",
+      "text": "哆瑞咪，数字一二三。"
+    },
+    {
+      "id": "friendship_song_1",
+      "text": "发嗦啦，数字四五六。"
+    },
+    {
+      "id": "friendship_song_2",
+      "text": "嗦啦西高音哆，数字五六七八。"
+    },
+    {
+      "id": "friendship_5_title",
+      "text": "第5关，我们的声音庆典。"
+    },
+    {
+      "id": "friendship_5_goal",
+      "text": "选一段你喜欢的旋律。先听示范，再用数字一到八弹奏。完成后，朋友们会加入庆典。"
+    },
+    {
+      "id": "friendship_greet_reply_0",
+      "text": "米米说，欢迎你！我们会轮流演奏，准备好以后确认开始。"
+    },
+    {
+      "id": "friendship_greet_reply_1",
+      "text": "米米说，用上下选择，确认说出自己的想法。活动没有时间限制，你可以随时重听和暂停。准备好以后确认开始。"
+    },
+    {
+      "id": "friendship_greet_reply_2",
+      "text": "米米先敲一小段鼓。你可以再听一次，准备好以后确认加入。"
+    },
+    {
+      "id": "friendship_share_reply_0",
+      "text": "波波说，可以呀。请听完我这一小段，准备好就确认接过沙锤。"
+    },
+    {
+      "id": "friendship_share_reply_1",
+      "text": "波波说，小鼓现在可以用。准备好就确认拿起小鼓。"
+    },
+    {
+      "id": "friendship_turn_0",
+      "text": "轮到你了。确认敲一下鼓，大家会等你。"
+    },
+    {
+      "id": "friendship_turn_1",
+      "text": "轮到米米了。确认后，听米米敲鼓。"
+    },
+    {
+      "id": "friendship_turn_2",
+      "text": "轮到波波了。确认后，听波波敲鼓。"
+    },
+    {
+      "id": "friendship_bridge_done_0",
+      "text": "米米把木板拿来了。"
+    },
+    {
+      "id": "friendship_bridge_done_1",
+      "text": "波波扶稳了支架。"
+    },
+    {
+      "id": "friendship_bridge_done_2",
+      "text": "木板放好了，大家配合得真好。"
+    },
+    {
+      "id": "reg_continue_forest",
+      "text": "继续未完成的森林寻宝。"
+    },
+    {
+      "id": "reg_continue_animal",
+      "text": "继续未完成的动物辨声。"
+    },
+    {
+      "id": "reg_continue_concert",
+      "text": "继续未完成的八音旋律挑战。"
     }
   ]
 }

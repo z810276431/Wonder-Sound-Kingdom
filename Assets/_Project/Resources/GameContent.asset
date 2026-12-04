@@ -11,75 +11,621 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5efa11247cdd57eab6a9cfe517effef7, type: 3}
   m_Name: GameContent
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   forestLevels:
   - id: forest-1
-    title: "第一关 · 林间初遇"
+    title: "\u7B2C\u4E00\u5173 \xB7 \u6797\u95F4\u521D\u9047"
     width: 3
     height: 3
-    start: {x: 0, y: 0}
-    treasure: {x: 2, y: 2}
+    start:
+      x: 0
+      y: 0
+    treasure:
+      x: 2
+      y: 2
     obstacles: []
   - id: forest-2
-    title: "第二关 · 蘑菇小径"
+    title: "\u7B2C\u4E8C\u5173 \xB7 \u8611\u83C7\u5C0F\u5F84"
     width: 5
     height: 5
-    start: {x: 0, y: 0}
-    treasure: {x: 4, y: 4}
+    start:
+      x: 0
+      y: 0
+    treasure:
+      x: 4
+      y: 4
     obstacles:
-    - {x: 1, y: 0}
-    - {x: 1, y: 1}
-    - {x: 3, y: 2}
-    - {x: 3, y: 3}
+    - x: 1
+      y: 0
+    - x: 1
+      y: 1
+    - x: 3
+      y: 2
+    - x: 3
+      y: 3
   - id: forest-3
-    title: "第三关 · 溪水回声"
+    title: "\u7B2C\u4E09\u5173 \xB7 \u6EAA\u6C34\u56DE\u58F0"
     width: 5
     height: 5
-    start: {x: 0, y: 2}
-    treasure: {x: 4, y: 2}
+    start:
+      x: 0
+      y: 2
+    treasure:
+      x: 4
+      y: 2
     obstacles:
-    - {x: 2, y: 1}
-    - {x: 2, y: 2}
-    - {x: 2, y: 3}
-    - {x: 4, y: 4}
+    - x: 2
+      y: 1
+    - x: 2
+      y: 2
+    - x: 2
+      y: 3
+    - x: 4
+      y: 4
   - id: forest-4
-    title: "第四关 · 风铃山谷"
+    title: "\u7B2C\u56DB\u5173 \xB7 \u98CE\u94C3\u5C71\u8C37"
     width: 7
     height: 7
-    start: {x: 0, y: 0}
-    treasure: {x: 6, y: 6}
+    start:
+      x: 0
+      y: 0
+    treasure:
+      x: 6
+      y: 6
     obstacles:
-    - {x: 2, y: 0}
-    - {x: 2, y: 1}
-    - {x: 2, y: 2}
-    - {x: 2, y: 3}
-    - {x: 2, y: 4}
-    - {x: 4, y: 2}
-    - {x: 4, y: 3}
-    - {x: 4, y: 4}
-    - {x: 4, y: 5}
-    - {x: 4, y: 6}
-    - {x: 0, y: 4}
+    - x: 2
+      y: 0
+    - x: 2
+      y: 1
+    - x: 2
+      y: 2
+    - x: 2
+      y: 3
+    - x: 2
+      y: 4
+    - x: 4
+      y: 2
+    - x: 4
+      y: 3
+    - x: 4
+      y: 4
+    - x: 4
+      y: 5
+    - x: 4
+      y: 6
+    - x: 0
+      y: 4
   - id: forest-5
-    title: "第五关 · 森林的礼物"
+    title: "\u7B2C\u4E94\u5173 \xB7 \u68EE\u6797\u7684\u793C\u7269"
     width: 7
     height: 7
-    start: {x: 0, y: 3}
-    treasure: {x: 6, y: 3}
+    start:
+      x: 0
+      y: 3
+    treasure:
+      x: 6
+      y: 3
     obstacles:
-    - {x: 2, y: 1}
-    - {x: 2, y: 2}
-    - {x: 2, y: 3}
-    - {x: 2, y: 4}
-    - {x: 2, y: 5}
-    - {x: 2, y: 6}
-    - {x: 4, y: 0}
-    - {x: 4, y: 1}
-    - {x: 4, y: 2}
-    - {x: 4, y: 3}
-    - {x: 4, y: 4}
-    - {x: 6, y: 1}
-    - {x: 0, y: 5}
+    - x: 2
+      y: 1
+    - x: 2
+      y: 2
+    - x: 2
+      y: 3
+    - x: 2
+      y: 4
+    - x: 2
+      y: 5
+    - x: 2
+      y: 6
+    - x: 4
+      y: 0
+    - x: 4
+      y: 1
+    - x: 4
+      y: 2
+    - x: 4
+      y: 3
+    - x: 4
+      y: 4
+    - x: 6
+      y: 1
+    - x: 0
+      y: 5
+  regions:
+  - id: ocean
+    title: ocean_title
+    intro: ocean_intro
+    leaf: ocean_leaf
+    medal: ocean_medal
+    levels:
+    - id: ocean-1
+      title: ocean_1_title
+      goal: ocean_1_goal
+      material: 
+      task: 0
+      map:
+        id: ocean-map-1
+        title: "\u6D45\u6EE9\u4FE1\u6807"
+        width: 3
+        height: 3
+        start:
+          x: 0
+          y: 0
+        treasure:
+          x: 2
+          y: 2
+        obstacles: []
+      targets:
+      - x: 2
+        y: 2
+      sounds:
+      - sound_conch
+      sequences: []
+      cards: []
+      questions: []
+      options: []
+      clues: []
+      answer: 0
+    - id: ocean-2
+      title: ocean_2_title
+      goal: ocean_2_goal
+      material: 
+      task: 0
+      map:
+        id: ocean-map-2
+        title: "\u73CA\u745A\u5C94\u8DEF"
+        width: 5
+        height: 5
+        start:
+          x: 0
+          y: 0
+        treasure:
+          x: 4
+          y: 4
+        obstacles:
+        - x: 1
+          y: 0
+        - x: 1
+          y: 1
+        - x: 3
+          y: 2
+        - x: 3
+          y: 3
+      targets:
+      - x: 2
+        y: 1
+      - x: 4
+        y: 4
+      sounds:
+      - sound_bubble
+      - sound_conch
+      sequences: []
+      cards: []
+      questions: []
+      options: []
+      clues: []
+      answer: 0
+    - id: ocean-3
+      title: ocean_3_title
+      goal: ocean_3_goal
+      material: 
+      task: 0
+      map:
+        id: ocean-map-3
+        title: "\u8D1D\u58F3\u6536\u85CF\u7AD9"
+        width: 5
+        height: 5
+        start:
+          x: 0
+          y: 2
+        treasure:
+          x: 2
+          y: 0
+        obstacles:
+        - x: 2
+          y: 1
+        - x: 2
+          y: 2
+        - x: 2
+          y: 3
+      targets:
+      - x: 0
+        y: 4
+      - x: 4
+        y: 4
+      - x: 4
+        y: 0
+      - x: 2
+        y: 0
+      sounds:
+      - sound_rain
+      - sound_bell
+      - sound_drum
+      - sound_turtle
+      sequences: []
+      cards: []
+      questions: []
+      options: []
+      clues: []
+      answer: 0
+    - id: ocean-4
+      title: ocean_4_title
+      goal: ocean_4_goal
+      material: 
+      task: 1
+      map:
+        id: 
+        title: 
+        width: 0
+        height: 0
+        start:
+          x: 0
+          y: 0
+        treasure:
+          x: 0
+          y: 0
+        obstacles: []
+      targets: []
+      sounds:
+      - sound_conch
+      - sound_bubble
+      - sound_drum
+      sequences:
+      - values: 0000000001000000
+      - values: 010000000200000000000000
+      cards: []
+      questions: []
+      options:
+      - sound_conch
+      - sound_bubble
+      - sound_drum
+      clues: []
+      answer: 0
+    - id: ocean-5
+      title: ocean_5_title
+      goal: ocean_5_goal
+      material: 
+      task: 1
+      map:
+        id: 
+        title: 
+        width: 0
+        height: 0
+        start:
+          x: 0
+          y: 0
+        treasure:
+          x: 0
+          y: 0
+        obstacles: []
+      targets: []
+      sounds:
+      - sound_conch
+      - sound_bubble
+      - sound_drum
+      sequences:
+      - values: 02000000000000000100000000000000
+      cards: []
+      questions: []
+      options:
+      - sound_conch
+      - sound_bubble
+      - sound_drum
+      clues: []
+      answer: 0
+  - id: castle
+    title: castle_title
+    intro: castle_intro
+    leaf: castle_leaf
+    medal: castle_medal
+    levels:
+    - id: castle-1
+      title: castle_1_title
+      goal: castle_1_goal
+      material: 
+      task: 2
+      map:
+        id: 
+        title: 
+        width: 0
+        height: 0
+        start:
+          x: 0
+          y: 0
+        treasure:
+          x: 0
+          y: 0
+        obstacles: []
+      targets: []
+      sounds: []
+      sequences: []
+      cards:
+      - sound_rain
+      - sound_bell
+      - sound_rain
+      - sound_bell
+      questions: []
+      options: []
+      clues: []
+      answer: 0
+    - id: castle-2
+      title: castle_2_title
+      goal: castle_2_goal
+      material: 
+      task: 2
+      map:
+        id: 
+        title: 
+        width: 0
+        height: 0
+        start:
+          x: 0
+          y: 0
+        treasure:
+          x: 0
+          y: 0
+        obstacles: []
+      targets: []
+      sounds: []
+      sequences: []
+      cards:
+      - sound_rain
+      - sound_bell
+      - sound_footsteps
+      - sound_bell
+      - sound_rain
+      - sound_footsteps
+      questions: []
+      options: []
+      clues: []
+      answer: 0
+    - id: castle-3
+      title: castle_3_title
+      goal: castle_3_goal
+      material: castle_rain_story
+      task: 3
+      map:
+        id: 
+        title: 
+        width: 0
+        height: 0
+        start:
+          x: 0
+          y: 0
+        treasure:
+          x: 0
+          y: 0
+        obstacles: []
+      targets: []
+      sounds: []
+      sequences: []
+      cards: []
+      questions:
+      - prompt: castle_q1
+        options:
+        - castle_q1_choice_0
+        - castle_q1_choice_1
+        - castle_q1_choice_2
+        answer: 0
+        feedback: castle_q1_feedback
+      - prompt: castle_q2
+        options:
+        - castle_q2_choice_0
+        - castle_q2_choice_1
+        - castle_q2_choice_2
+        answer: 1
+        feedback: castle_q2_feedback
+      options: []
+      clues: []
+      answer: 0
+    - id: castle-4
+      title: castle_4_title
+      goal: castle_4_goal
+      material: castle_order_story
+      task: 4
+      map:
+        id: 
+        title: 
+        width: 0
+        height: 0
+        start:
+          x: 0
+          y: 0
+        treasure:
+          x: 0
+          y: 0
+        obstacles: []
+      targets: []
+      sounds: []
+      sequences:
+      - values: 010000000200000000000000
+      cards: []
+      questions: []
+      options:
+      - castle_event_0
+      - castle_event_1
+      - castle_event_2
+      clues: []
+      answer: 0
+    - id: castle-5
+      title: castle_5_title
+      goal: castle_5_goal
+      material: 
+      task: 5
+      map:
+        id: 
+        title: 
+        width: 0
+        height: 0
+        start:
+          x: 0
+          y: 0
+        treasure:
+          x: 0
+          y: 0
+        obstacles: []
+      targets: []
+      sounds: []
+      sequences: []
+      cards: []
+      questions: []
+      options:
+      - castle_box_0
+      - castle_box_1
+      - castle_box_2
+      clues:
+      - castle_clue_0
+      - castle_clue_1
+      answer: 1
+  - id: friendship
+    title: friendship_title
+    intro: friendship_intro
+    leaf: friendship_leaf
+    medal: friendship_medal
+    levels:
+    - id: friendship-1
+      title: friendship_1_title
+      goal: friendship_1_goal
+      material: 
+      task: 6
+      map:
+        id: 
+        title: 
+        width: 0
+        height: 0
+        start:
+          x: 0
+          y: 0
+        treasure:
+          x: 0
+          y: 0
+        obstacles: []
+      targets: []
+      sounds: []
+      sequences: []
+      cards: []
+      questions: []
+      options:
+      - friendship_greet_0
+      - friendship_greet_1
+      - friendship_greet_2
+      clues: []
+      answer: 0
+    - id: friendship-2
+      title: friendship_2_title
+      goal: friendship_2_goal
+      material: 
+      task: 7
+      map:
+        id: 
+        title: 
+        width: 0
+        height: 0
+        start:
+          x: 0
+          y: 0
+        treasure:
+          x: 0
+          y: 0
+        obstacles: []
+      targets: []
+      sounds: []
+      sequences: []
+      cards: []
+      questions: []
+      options:
+      - friendship_share_0
+      - friendship_share_1
+      clues: []
+      answer: 0
+    - id: friendship-3
+      title: friendship_3_title
+      goal: friendship_3_goal
+      material: 
+      task: 8
+      map:
+        id: 
+        title: 
+        width: 0
+        height: 0
+        start:
+          x: 0
+          y: 0
+        treasure:
+          x: 0
+          y: 0
+        obstacles: []
+      targets: []
+      sounds: []
+      sequences: []
+      cards: []
+      questions: []
+      options:
+      - friendship_first_0
+      - friendship_first_1
+      - friendship_first_2
+      clues: []
+      answer: 0
+    - id: friendship-4
+      title: friendship_4_title
+      goal: friendship_4_goal
+      material: 
+      task: 9
+      map:
+        id: 
+        title: 
+        width: 0
+        height: 0
+        start:
+          x: 0
+          y: 0
+        treasure:
+          x: 0
+          y: 0
+        obstacles: []
+      targets: []
+      sounds: []
+      sequences: []
+      cards: []
+      questions: []
+      options:
+      - friendship_bridge_0
+      - friendship_bridge_1
+      - friendship_bridge_2
+      clues: []
+      answer: 0
+    - id: friendship-5
+      title: friendship_5_title
+      goal: friendship_5_goal
+      material: 
+      task: 10
+      map:
+        id: 
+        title: 
+        width: 0
+        height: 0
+        start:
+          x: 0
+          y: 0
+        treasure:
+          x: 0
+          y: 0
+        obstacles: []
+      targets: []
+      sounds: []
+      sequences:
+      - values: 000000000100000002000000
+      - values: 030000000400000005000000
+      - values: 04000000050000000600000007000000
+      cards: []
+      questions: []
+      options:
+      - friendship_song_0
+      - friendship_song_1
+      - friendship_song_2
+      clues: []
+      answer: 0
   animalAnswers:
   - bird
   - frog

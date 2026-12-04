@@ -4,6 +4,8 @@ using System.Text;
 
 namespace WonderSound.Core
 {
+    public sealed class UnsupportedSaveVersionException : Exception { public UnsupportedSaveVersionException() : base("This save requires a newer game.") { } }
+
     // Serialization belongs to the host. This storage policy is also tested outside Unity.
     public sealed class AtomicStore<T> where T : class, new()
     {
@@ -38,7 +40,7 @@ namespace WonderSound.Core
             }
             catch (Exception ex)
             {
-                if (ex is OutOfMemoryException) throw;
+                if (ex is OutOfMemoryException || ex is UnsupportedSaveVersionException) throw;
                 return false;
             }
         }
