@@ -1,0 +1,995 @@
+{
+  "status": "pending-human-listening-review",
+  "entries": [
+    {
+      "id": "teach_part_a",
+      "text": "啊。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_part_o",
+      "text": "喔。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_part_e",
+      "text": "鹅。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_part_i",
+      "text": "衣。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_part_u",
+      "text": "乌。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_part_v",
+      "text": "迂。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_part_m",
+      "text": "摸。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_part_b",
+      "text": "玻。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_part_p",
+      "text": "坡。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_part_n",
+      "text": "讷。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_part_l",
+      "text": "勒。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_part_d",
+      "text": "得。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_part_t",
+      "text": "特。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_part_g",
+      "text": "哥。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_part_k",
+      "text": "科。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_part_h",
+      "text": "喝。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_part_j",
+      "text": "鸡。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_part_q",
+      "text": "七。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_part_x",
+      "text": "西。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_part_s",
+      "text": "丝。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_part_sh",
+      "text": "诗。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_part_ch",
+      "text": "吃。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_part_zh",
+      "text": "知。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_part_r",
+      "text": "日。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_part_y",
+      "text": "衣。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_part_w",
+      "text": "乌。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_ma1",
+      "text": "妈。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_ma2",
+      "text": "麻。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_ma3",
+      "text": "马。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_ma4",
+      "text": "骂。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_bo1",
+      "text": "波。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_po1",
+      "text": "坡。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_mi3",
+      "text": "米。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_ba1",
+      "text": "八。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_ni3",
+      "text": "你。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_wo3",
+      "text": "我。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_shu1",
+      "text": "书。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_shu4",
+      "text": "树。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_shi2",
+      "text": "十。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_shi4",
+      "text": "是。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_yu3",
+      "text": "雨。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_nv3",
+      "text": "女。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_lv4",
+      "text": "绿。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_xue3",
+      "text": "雪。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_qu4",
+      "text": "去。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_ju1",
+      "text": "居。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_he2",
+      "text": "河。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_xiao3",
+      "text": "小。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_niao3",
+      "text": "鸟。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_shui3",
+      "text": "水。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_hua1",
+      "text": "花。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_mao1",
+      "text": "猫。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_tian1",
+      "text": "天。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_shan1",
+      "text": "山。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_yun2",
+      "text": "云。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_feng1",
+      "text": "风。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_lai2",
+      "text": "来。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_wan2",
+      "text": "玩。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_ming2",
+      "text": "明。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_yang2",
+      "text": "羊。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_ri4",
+      "text": "日。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_yue4",
+      "text": "月。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_xing1",
+      "text": "星。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_huan1",
+      "text": "欢。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_ying2",
+      "text": "迎。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_you3",
+      "text": "友。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_qing3",
+      "text": "请。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_xi1",
+      "text": "西。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_an1",
+      "text": "安。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_niu2",
+      "text": "牛。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_ma5",
+      "text": "妈妈。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_le5",
+      "text": "好了。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_b1734670076e",
+      "text": "是。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_ce76ec8011fe",
+      "text": "时。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_8c052ffccee9",
+      "text": "石。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_da2d70ddb4af",
+      "text": "十。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_cf0b88720309",
+      "text": "妈。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_06521a1216c2",
+      "text": "马。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_fe822baee2b3",
+      "text": "吗。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_bccd5ee7d4c4",
+      "text": "树。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_8371f0bfac3c",
+      "text": "书。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_b6a061479c67",
+      "text": "数。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_6eb184b0a9ed",
+      "text": "你。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_163105cd806a",
+      "text": "泥。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_0fa3aad7ff9d",
+      "text": "我。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_b1470d7ed206",
+      "text": "欢。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_19e28d8b62ff",
+      "text": "还。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_c9fd487b1e3f",
+      "text": "迎。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_5dd45b7ce191",
+      "text": "鹰。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_2a31862fc64d",
+      "text": "来。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_af277dd3d484",
+      "text": "玩。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_7a91e4b4c627",
+      "text": "晚。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_b0ab891125ae",
+      "text": "花。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_3f5d170a8be8",
+      "text": "画。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_0873cd97dc57",
+      "text": "小。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_9da0105fb75e",
+      "text": "笑。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_d1b876cee60f",
+      "text": "鸟。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_2f73615ef9be",
+      "text": "雨。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_c35866c81f8b",
+      "text": "鱼。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_0cbd0b360ac5",
+      "text": "水。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_d0d1a8ca6b3d",
+      "text": "女。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_6b3806c6006a",
+      "text": "绿。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_f36028bdb5a8",
+      "text": "雪。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_7813e92a5a34",
+      "text": "去。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_e7b6751e0d93",
+      "text": "居。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_3e4e5ce5aaeb",
+      "text": "河。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_305e7f6ea55d",
+      "text": "和。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_061dc3a2e5c7",
+      "text": "好。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_59b7127a1abe",
+      "text": "天。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_6a7e13112edc",
+      "text": "山。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_521641d50fe3",
+      "text": "云。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_be61eb191e5f",
+      "text": "风。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_1338ee5523c5",
+      "text": "朋。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_489785817c76",
+      "text": "友。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_6a237cd87df1",
+      "text": "请。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_4dad229b1ee4",
+      "text": "星。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_792435cbd774",
+      "text": "光。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_20d24481c3b1",
+      "text": "明。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_842bd26adc57",
+      "text": "月。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_e9c5e26c8810",
+      "text": "日。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_fbf1261475a8",
+      "text": "米。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_ca95f472cd99",
+      "text": "安。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_1f6ee8ef2020",
+      "text": "西。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_3b0897caed56",
+      "text": "欢迎。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_81fddea03ec6",
+      "text": "你好。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_d5fc1d45654e",
+      "text": "朋友。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_e5a0c7489da9",
+      "text": "小鸟。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_e3b61de7cd5f",
+      "text": "明天。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_e3b72fe3d055",
+      "text": "雪花。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_299bd5110057",
+      "text": "妈妈。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_991ab402c42c",
+      "text": "星光。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_4f114139d52f",
+      "text": "小鱼。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_edb0630047f2",
+      "text": "大树。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_d299ecd0598c",
+      "text": "女孩。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_201c769dc8ca",
+      "text": "绿色。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_f9fed7220955",
+      "text": "居住。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_55626199f88b",
+      "text": "西安。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_bb865361bc13",
+      "text": "小牛。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_4e3cc68f0ac3",
+      "text": "天空。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_7db07b05c3b6",
+      "text": "白云。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_da4",
+      "text": "大。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_hai2",
+      "text": "孩。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_se4",
+      "text": "色。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_zhu4",
+      "text": "住。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_peng2",
+      "text": "朋。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_you5",
+      "text": "朋友。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_kong1",
+      "text": "空。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_bai2",
+      "text": "白。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_guang1",
+      "text": "光。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_d1fe501cc662",
+      "text": "欢迎你来玩。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_bc69a4aa2f55",
+      "text": "明天来玩。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_c8cd920c7069",
+      "text": "欢迎你来玩。。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_c7255f821399",
+      "text": "请你来玩。。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_82d1d861f7f6",
+      "text": "欢迎你。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_9b1898d54d25",
+      "text": "你来玩。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_0717483e5fc6",
+      "text": "朋友你好。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_a511d35812fb",
+      "text": "欢迎朋友。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_f1eed0bf01fa",
+      "text": "朋友你好。。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_1c0bed1c9ad9",
+      "text": "你好朋友。。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_c19e3f8fcad3",
+      "text": "来玩。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_bad1a12ea72b",
+      "text": "请来玩。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_d9db8767d16b",
+      "text": "请你来玩。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_24c6445970ef",
+      "text": "明天来玩。。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_8ee2fcc11142",
+      "text": "欢迎朋友。。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    },
+    {
+      "id": "teach_word_30c72efba567",
+      "text": "你好朋友。",
+      "source": "Microsoft zh-CN-XiaoxiaoNeural; Chinese character or word text",
+      "humanReviewed": false
+    }
+  ]
+}

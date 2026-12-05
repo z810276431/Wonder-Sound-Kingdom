@@ -9,6 +9,8 @@ namespace WonderSound
     {
         public ForestLevelData[] forestLevels;
         public RegionDefinition[] regions;
+        public LearningLesson[] lessons;
+        public LearningWord[] lexicon;
         public string[] animalAnswers;
         public Melody[] melodies;
     }

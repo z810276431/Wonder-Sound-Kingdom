@@ -25,12 +25,12 @@ namespace WonderSound
             catch (UnsupportedSaveVersionException) { Progress = new PlayerSaveData(); ProgressReadOnly = true; }
             Settings = settingsStore.Load();
             Recovered = progressStore.Recovered || settingsStore.Recovered;
-            if (Progress.schemaVersion == 1 && !ProgressReadOnly)
+            if (Progress.schemaVersion < 3 && !ProgressReadOnly)
             {
                 try
                 {
                     PreserveLegacy(path); PreserveLegacy(path + ".bak");
-                    Progress.schemaVersion = 2;
+                    Progress.schemaVersion = 3;
                     Migrated = SaveProgress(); StartupSaveFailed = !Migrated;
                 }
                 catch (Exception ex)
@@ -49,8 +49,8 @@ namespace WonderSound
             try { old = DecodeProgress(json); }
             catch (FormatException) { return; }
             catch (UnsupportedSaveVersionException) { throw new IOException("A newer backup must be preserved by its original game version."); }
-            if (old.schemaVersion != 1) return;
-            string backup = path + ".v1.original";
+            if (old.schemaVersion < 1 || old.schemaVersion > 2) return;
+            string backup = path + ".v" + old.schemaVersion + ".original";
             if (File.Exists(backup))
             {
                 if (File.ReadAllText(backup) == json) return;
@@ -64,8 +64,8 @@ namespace WonderSound
             PlayerSaveData value;
             try { value = JsonUtility.FromJson<PlayerSaveData>(json); }
             catch (ArgumentException ex) { throw new FormatException("Invalid progress JSON.", ex); }
-            if (value != null && value.schemaVersion > 2) throw new UnsupportedSaveVersionException();
-            if (value == null || (value.schemaVersion != 1 && value.schemaVersion != 2)) throw new FormatException("Unsupported save version.");
+            if (value != null && value.schemaVersion > 3) throw new UnsupportedSaveVersionException();
+            if (value == null || (value.schemaVersion < 1 || value.schemaVersion > 3)) throw new FormatException("Unsupported save version.");
             return value;
         }
         private static AccessibilitySettings DecodeSettings(string json)

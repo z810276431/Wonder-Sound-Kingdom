@@ -6,7 +6,7 @@ using WonderSound.Tests;
 
 public static class CoreTestRunner
 {
-    public sealed class ContentFile { public ForestLevelData[] forestLevels; public RegionDefinition[] regions; }
+    public sealed class ContentFile { public ForestLevelData[] forestLevels; public RegionDefinition[] regions; public LearningLesson[] lessons; public LearningWord[] lexicon; }
     public static int Main(string[] args)
     {
         int passed = 0, failed = 0;
@@ -20,6 +20,9 @@ public static class CoreTestRunner
             using (var stream = File.OpenRead(args[0]))
             {
                 var content = (ContentFile)new DataContractJsonSerializer(typeof(ContentFile)).ReadObject(stream);
+                LearningScenarios.CompleteAll(content.lessons, content.lexicon); passed++; Console.WriteLine("PASS 15 advanced lessons / 270 variants complete and restore");
+                LearningScenarios.PinyinAndEditing(content.lessons, content.lexicon); passed++; Console.WriteLine("PASS pinyin tones, Chinese candidate editing and pause guards");
+                LearningScenarios.SavesRecordsAndRewards(content.lessons, content.lexicon); passed++; Console.WriteLine("PASS learning records, content migration, isolated drafts and 111 stars");
                 foreach (var region in content.regions)
                 {
                     region.Validate();

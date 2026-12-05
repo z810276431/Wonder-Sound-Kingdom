@@ -23,7 +23,7 @@ namespace WonderSound.Tests
             string legacy = "{\"schemaVersion\":1,\"completed\":[\"forest-1\",\"forest-2\",\"animal\"],\"stars\":9,\"selectedPet\":\"owl\",\"activeGame\":\"concert\",\"concertRound\":1,\"storyCompleted\":true}";
             File.WriteAllText(path, legacy);
             var save = new SaveService(directory);
-            Assert.That(save.Migrated, Is.True); Assert.That(save.Progress.schemaVersion, Is.EqualTo(2));
+            Assert.That(save.Migrated, Is.True); Assert.That(save.Progress.schemaVersion, Is.EqualTo(3));
             Assert.That(File.ReadAllText(path + ".v1.original"), Is.EqualTo(legacy));
             Assert.That(save.Progress.stars, Is.EqualTo(9)); Assert.That(save.Progress.selectedPet, Is.EqualTo("owl"));
             Assert.That(save.Progress.storyCompleted, Is.True); Assert.That(save.Progress.concertRound, Is.EqualTo(1));

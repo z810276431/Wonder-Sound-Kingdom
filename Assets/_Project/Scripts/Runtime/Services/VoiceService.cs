@@ -26,6 +26,7 @@ namespace WonderSound
         private Prompt last;
         private bool paused;
         private string voiceId = "xiaoxiao";
+        private float narrationSpeed = 1f;
         public string CurrentVoiceId { get { return voiceId; } }
         public bool IsSpeaking { get { return playback != null; } }
         public event Action<string> CaptionChanged;
@@ -42,7 +43,8 @@ namespace WonderSound
         }
         public void Apply(AccessibilitySettings settings)
         {
-            source.pitch = settings.voiceSpeed;
+            narrationSpeed = settings.voiceSpeed;
+            source.pitch = source.clip != null && source.clip.name.StartsWith("teach_", StringComparison.Ordinal) ? 1f : narrationSpeed;
             voiceId = IsVoiceAvailable(settings.voiceId) ? settings.voiceId : "huihui";
         }
         public bool IsVoiceAvailable(string id)
@@ -103,21 +105,28 @@ namespace WonderSound
         {
             // Yield once so playback receives its handle even for an empty/missing clip.
             yield return null;
-            string caption = "";
-            foreach (string key in prompt.keys) caption += Text(key);
-            if (CaptionChanged != null) CaptionChanged(caption);
+            bool segmented = Array.Exists(prompt.keys, key => key.StartsWith("learn_", StringComparison.Ordinal) || key.StartsWith("teach_", StringComparison.Ordinal));
+            if (!segmented)
+            {
+                string caption = "";
+                foreach (string key in prompt.keys) caption += Text(key);
+                if (CaptionChanged != null) CaptionChanged(caption);
+            }
             foreach (string key in prompt.keys)
             {
+                if (segmented && CaptionChanged != null) CaptionChanged(Text(key));
                 AudioClip clip;
-                string clipKey = voiceId + "/" + key;
+                string narration = key.StartsWith("teach_", StringComparison.Ordinal) ? "xiaoxiao" : voiceId;
+                string clipKey = narration + "/" + key;
                 if (!clips.TryGetValue(clipKey, out clip))
                 {
-                    clip = voiceId == "huihui" ? null : Resources.Load<AudioClip>("VoicePacks/" + voiceId + "/" + key);
+                    clip = narration == "huihui" ? null : Resources.Load<AudioClip>("VoicePacks/" + narration + "/" + key);
                     if (clip == null) clip = Resources.Load<AudioClip>("Voice/" + key);
                     clips[clipKey] = clip;
                 }
                 if (clip == null) { Debug.LogError("Missing voice: " + key); continue; }
                 source.clip = clip;
+                source.pitch = key.StartsWith("teach_", StringComparison.Ordinal) ? 1f : narrationSpeed;
                 source.Play();
                 while (source.isPlaying || paused) yield return null;
             }

@@ -21,6 +21,7 @@ namespace WonderSound.Core
         public float brightness = 1f;
         public string voiceId = "xiaoxiao";
         public string bindingOverrides = "";
+        public int mathTier, pinyinTier, typingTier;
         public void Normalize()
         {
             // Speech remains audible; silent navigation is unsafe for the default audience.
@@ -30,6 +31,7 @@ namespace WonderSound.Core
             voiceSpeed = Clamp(voiceSpeed, 0.75f, 1.25f, 1f);
             brightness = Clamp(brightness, 0.65f, 1.15f, 1f);
             if (!Enum.IsDefined(typeof(SoundMode), soundMode)) soundMode = SoundMode.Speakers;
+            mathTier = Math.Max(0, Math.Min(2, mathTier)); pinyinTier = Math.Max(0, Math.Min(2, pinyinTier)); typingTier = Math.Max(0, Math.Min(2, typingTier));
             if (bindingOverrides == null) bindingOverrides = "";
             if (voiceId != "xiaoxiao" && voiceId != "xiaoyi" && voiceId != "yunxi" && voiceId != "huihui" && voiceId != "doubao") voiceId = "xiaoxiao";
         }
@@ -43,7 +45,7 @@ namespace WonderSound.Core
     [Serializable]
     public sealed class PlayerSaveData
     {
-        public int schemaVersion = 2;
+        public int schemaVersion = 3;
         public int stars;
         public List<string> completed = new List<string>();
         public string selectedPet = "rabbit";
@@ -60,13 +62,19 @@ namespace WonderSound.Core
         public bool animalInProgress;
         public bool concertInProgress;
         public bool endingSeen;
+        public bool learningIntroSeen, learningEndingSeen;
+        public string activeLesson = "";
+        public List<LearningCheckpoint> learning = new List<LearningCheckpoint>();
+        public List<LearningRecord> learningRecords = new List<LearningRecord>();
+        public bool LearningComplete { get { foreach (string region in LearningIds.Regions) for (int i = 1; i <= 3; i++) if (!completed.Contains("advanced-" + region + "-" + i)) return false; return true; } }
+        public LearningCheckpoint LessonProgress(string id) { return learning.Find(item => item.lessonId == id); }
         public RegionProgress ocean = new RegionProgress();
         public RegionProgress castle = new RegionProgress();
         public RegionProgress friendship = new RegionProgress();
         public static bool IsRegion(string id) { return id == "ocean" || id == "castle" || id == "friendship"; }
         public static bool ValidReward(string id)
         {
-            if (id == "animal" || id == "concert") return true;
+            if (id == "animal" || id == "concert" || LearningIds.Valid(id)) return true;
             foreach (string prefix in new[] { "forest", "ocean", "castle", "friendship" })
                 for (int i = 1; i <= 5; i++) if (id == prefix + "-" + i) return true;
             return false;
@@ -107,11 +115,20 @@ namespace WonderSound.Core
             completed = valid;
             stars = completed.Count * 3;
             if (selectedPet != "rabbit" && (selectedPet != "owl" || stars < 9)) selectedPet = "rabbit";
-            if (activeGame != "forest" && activeGame != "animal" && activeGame != "concert" && !IsRegion(activeGame)) activeGame = "";
+            if (activeGame != "forest" && activeGame != "animal" && activeGame != "concert" && !IsRegion(activeGame) && activeGame != "learning") activeGame = "";
             activeLevel = Math.Max(0, Math.Min(4, activeLevel));
             animalRound = Math.Max(0, Math.Min(2, animalRound));
             concertRound = Math.Max(0, Math.Min(2, concertRound));
             moves = Math.Max(0, moves);
+            if (learning == null) learning = new List<LearningCheckpoint>();
+            var lessons = new HashSet<string>();
+            learning.RemoveAll(item => item == null || !LearningIds.Valid(item.lessonId) || !lessons.Add(item.lessonId));
+            foreach (var item in learning) item.Normalize();
+            if (learningRecords == null) learningRecords = new List<LearningRecord>();
+            var records = new HashSet<string>();
+            learningRecords.RemoveAll(item => item == null || !LearningIds.Valid(item.lessonId) || string.IsNullOrEmpty(item.questionId) || !records.Add(item.lessonId + "/" + item.questionId + "/" + item.version));
+            foreach (var item in learningRecords) item.Normalize();
+            if (!LearningIds.Valid(activeLesson) || LessonProgress(activeLesson) == null) { activeLesson = ""; if (activeGame == "learning") activeGame = ""; }
             if (ocean == null) ocean = new RegionProgress();
             if (castle == null) castle = new RegionProgress();
             if (friendship == null) friendship = new RegionProgress();

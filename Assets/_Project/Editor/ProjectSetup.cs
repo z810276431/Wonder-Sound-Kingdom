@@ -73,6 +73,8 @@ namespace WonderSound.Editor
             foreach (var level in content.forestLevels) level.Validate();
             if (content.regions == null || content.regions.Length != 3) throw new InvalidOperationException("Three new regions are required.");
             foreach (var region in content.regions) region.Validate();
+            if (content.lessons == null || content.lessons.Length != 15 || content.lexicon == null || content.lexicon.Length < 40) throw new InvalidOperationException("Advanced learning content missing.");
+            foreach (var lesson in content.lessons) lesson.Validate(content.lexicon);
             var catalog = JsonUtility.FromJson<VoiceCatalog>(Resources.Load<TextAsset>("VoiceCatalog").text);
             foreach (var entry in catalog.entries)
                 if (Resources.Load<AudioClip>("Voice/" + entry.id) == null) throw new InvalidOperationException("Missing voice asset: " + entry.id);

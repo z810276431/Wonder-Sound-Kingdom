@@ -2175,6 +2175,2490 @@
     {
       "id": "reg_continue_concert",
       "text": "继续未完成的八音旋律挑战。"
+    },
+    {
+      "id": "learn_hub",
+      "text": "智慧探险篇。选择数学、拼音或者打字，帮助王国里的朋友。"
+    },
+    {
+      "id": "learn_intro",
+      "text": "声音树重新歌唱了，朋友们邀请你当王国小帮手。算一算物资，修好拼音路牌，再给朋友写一封邀请。你可以慢慢输入、重听和修改，使用提示也有完整星星。"
+    },
+    {
+      "id": "learn_enter",
+      "text": "进入智慧探险。"
+    },
+    {
+      "id": "learn_adventure",
+      "text": "进阶冒险。"
+    },
+    {
+      "id": "learn_math",
+      "text": "数学计算。"
+    },
+    {
+      "id": "learn_pinyin",
+      "text": "拼音拼读。"
+    },
+    {
+      "id": "learn_typing",
+      "text": "中文打字。"
+    },
+    {
+      "id": "learn_all",
+      "text": "查看全部十五个任务。"
+    },
+    {
+      "id": "learn_levels",
+      "text": "选择已经学过的难度。"
+    },
+    {
+      "id": "learn_records",
+      "text": "我的练习卡。"
+    },
+    {
+      "id": "learn_tier_0",
+      "text": "起步。"
+    },
+    {
+      "id": "learn_tier_1",
+      "text": "探索。"
+    },
+    {
+      "id": "learn_tier_2",
+      "text": "挑战。"
+    },
+    {
+      "id": "learn_math_tier",
+      "text": "数学难度。起步用小数目的加减，探索用两位数，挑战加入乘除和两步问题。"
+    },
+    {
+      "id": "learn_pinyin_tier",
+      "text": "拼音难度。起步练简单音节，探索练常用词，挑战练已经学过的特殊拼写。"
+    },
+    {
+      "id": "learn_typing_tier",
+      "text": "键盘与打字难度。先找键，再修复词语，最后输入短句。"
+    },
+    {
+      "id": "learn_start",
+      "text": "开始这一关。"
+    },
+    {
+      "id": "learn_resume",
+      "text": "继续这份练习。"
+    },
+    {
+      "id": "learn_practice",
+      "text": "换一组再练习。"
+    },
+    {
+      "id": "learn_next",
+      "text": "继续下一题。"
+    },
+    {
+      "id": "learn_edit",
+      "text": "回到输入区。"
+    },
+    {
+      "id": "learn_submit",
+      "text": "检查答案。"
+    },
+    {
+      "id": "learn_read",
+      "text": "回读当前输入。"
+    },
+    {
+      "id": "learn_help",
+      "text": "给我一步提示。"
+    },
+    {
+      "id": "learn_assist",
+      "text": "伙伴带着做。"
+    },
+    {
+      "id": "learn_model",
+      "text": "听标准读音。"
+    },
+    {
+      "id": "learn_listen",
+      "text": "重听题目。"
+    },
+    {
+      "id": "learn_keys",
+      "text": "用选项输入。"
+    },
+    {
+      "id": "learn_delete",
+      "text": "删除前一个字符。"
+    },
+    {
+      "id": "learn_clear",
+      "text": "清空当前输入。"
+    },
+    {
+      "id": "learn_space",
+      "text": "空格，展开候选或确认选字。"
+    },
+    {
+      "id": "learn_period",
+      "text": "输入句号。"
+    },
+    {
+      "id": "learn_comma",
+      "text": "输入逗号。"
+    },
+    {
+      "id": "learn_left",
+      "text": "光标向前。"
+    },
+    {
+      "id": "learn_right",
+      "text": "光标向后。"
+    },
+    {
+      "id": "learn_back_comp",
+      "text": "返回拼音，继续修改。"
+    },
+    {
+      "id": "learn_empty",
+      "text": "当前输入是空的。先输入，再检查。"
+    },
+    {
+      "id": "learn_input",
+      "text": "当前输入："
+    },
+    {
+      "id": "learn_draft",
+      "text": "已经输入的汉字："
+    },
+    {
+      "id": "learn_comp",
+      "text": "还没选字的拼音："
+    },
+    {
+      "id": "learn_deleted",
+      "text": "已删除："
+    },
+    {
+      "id": "learn_cursor",
+      "text": "光标在第"
+    },
+    {
+      "id": "learn_cursor_end",
+      "text": "个字符后。"
+    },
+    {
+      "id": "learn_controls",
+      "text": "现在选择操作。上下移动，确认执行；按 Tab 可以回到输入区。"
+    },
+    {
+      "id": "learn_field",
+      "text": "现在输入答案。F一帮助，F二重听，F三回读，Tab选择操作，退格修改，回车检查，退出键暂停。"
+    },
+    {
+      "id": "learn_numeric",
+      "text": "现在输入数字。数字不会弹琴。"
+    },
+    {
+      "id": "learn_spelling",
+      "text": "现在输入拼音字母。R、H、L只作为字母，大小写都可以。"
+    },
+    {
+      "id": "learn_tone",
+      "text": "现在选择声调。一、二、三、四表示四声，五表示轻声；也可以连同拼音输入。"
+    },
+    {
+      "id": "learn_keyboard",
+      "text": "现在练习键位。字母按你实际输入的内容回读，不会自动改正。"
+    },
+    {
+      "id": "learn_chinese",
+      "text": "现在输入拼音来选汉字。空格打开候选，听释义再用空格或确认选字。整句话写好后，单独选择检查答案。"
+    },
+    {
+      "id": "learn_candidate",
+      "text": "现在选择汉字。上下听候选，空格或确认选定；要改拼音请选择返回拼音。"
+    },
+    {
+      "id": "learn_no_candidates",
+      "text": "词库里没有这段拼音。可以退格修改，或者回读题目。不会自动替你改成答案。"
+    },
+    {
+      "id": "learn_committed",
+      "text": "已经选入："
+    },
+    {
+      "id": "learn_uncommitted",
+      "text": "还有没选字的拼音，请先选字或删掉它。"
+    },
+    {
+      "id": "learn_retry",
+      "text": "还差一点，当前输入为你保留。可以修改，再听题目，或者请伙伴提示。"
+    },
+    {
+      "id": "learn_wrong_tone",
+      "text": "字母部分可以保留，请再听声调并修改标调。"
+    },
+    {
+      "id": "learn_need_tone",
+      "text": "还没有标出声调。请加上一到五，或者从声调列表中选择。"
+    },
+    {
+      "id": "learn_need_edit",
+      "text": "这一题也要练退格。请删除最后一个字符，再把正确字符补回来。"
+    },
+    {
+      "id": "learn_part_done",
+      "text": "这一步完成了，前面的进度已保留。现在做下一步。"
+    },
+    {
+      "id": "learn_done",
+      "text": "这一关完成了！"
+    },
+    {
+      "id": "learn_recovered",
+      "text": "题目版本或输入记录有变化，当前小题已经重新开始，之前完成的步骤和星星仍保留。"
+    },
+    {
+      "id": "learn_hint_note",
+      "text": "这题会记录为伙伴帮助后完成，奖励不会减少。"
+    },
+    {
+      "id": "learn_selected_note",
+      "text": "这是通过选项输入，知识任务照常完成；实体键盘熟练度另行练习。"
+    },
+    {
+      "id": "learn_independent",
+      "text": "独立完成题数："
+    },
+    {
+      "id": "learn_assisted",
+      "text": "提示后完成题数："
+    },
+    {
+      "id": "learn_selected",
+      "text": "使用选项完成题数："
+    },
+    {
+      "id": "learn_keyboard_count",
+      "text": "使用键盘完成题数："
+    },
+    {
+      "id": "learn_mistakes",
+      "text": "练习中修改或重试次数："
+    },
+    {
+      "id": "learn_record_empty",
+      "text": "还没有完成的练习记录，先选一个喜欢的任务吧。"
+    },
+    {
+      "id": "learn_pause",
+      "text": "练习暂停，当前题目、拼音和汉字都已保留。"
+    },
+    {
+      "id": "learn_key_position",
+      "text": "先找键盘F和J的定位键，熟悉后逐组找相邻字母。键盘有差异时，可以用选项练知识。"
+    },
+    {
+      "id": "learn_tone_1",
+      "text": "一声。"
+    },
+    {
+      "id": "learn_tone_2",
+      "text": "二声。"
+    },
+    {
+      "id": "learn_tone_3",
+      "text": "三声。"
+    },
+    {
+      "id": "learn_tone_4",
+      "text": "四声。"
+    },
+    {
+      "id": "learn_tone_5",
+      "text": "轻声。"
+    },
+    {
+      "id": "learn_ending",
+      "text": "王国智慧庆典开始啦！仓库整理好了，航标能读懂了，邀请信也送到了朋友手里。你会计算、会拼读，也愿意检查和修改。每一个慢慢学会的小本领，都让王国更热闹。你获得了王国智慧小帮手纪念章，欢迎随时回来继续练习。"
+    },
+    {
+      "id": "learn_medal",
+      "text": "王国智慧小帮手纪念章。数学、拼音和打字的十五个任务全部完成。"
+    },
+    {
+      "id": "learn_ending_replay",
+      "text": "重听智慧庆典的结尾。"
+    },
+    {
+      "id": "learn_intro_replay",
+      "text": "重听智慧探险的故事。"
+    },
+    {
+      "id": "learn_region_forest",
+      "text": "奇妙森林的进阶任务。"
+    },
+    {
+      "id": "learn_region_music",
+      "text": "音乐村庄的进阶任务。"
+    },
+    {
+      "id": "learn_region_ocean",
+      "text": "神秘海洋的进阶任务。"
+    },
+    {
+      "id": "learn_region_castle",
+      "text": "记忆城堡的进阶任务。"
+    },
+    {
+      "id": "learn_region_friendship",
+      "text": "友谊乐园的进阶任务。"
+    },
+    {
+      "id": "learn_group_0",
+      "text": "字母A到G。"
+    },
+    {
+      "id": "learn_group_1",
+      "text": "字母H到N。"
+    },
+    {
+      "id": "learn_group_2",
+      "text": "字母O到U。"
+    },
+    {
+      "id": "learn_group_3",
+      "text": "字母V到Z。"
+    },
+    {
+      "id": "learn_group_4",
+      "text": "数字零到九。"
+    },
+    {
+      "id": "learn_key_space",
+      "text": "空格。"
+    },
+    {
+      "id": "learn_key_v",
+      "text": "字母V。需要两点的韵母鱼，键盘可用V表示。"
+    },
+    {
+      "id": "learn_after_set",
+      "text": "你可以换一组继续练习，星星只在本关第一次完成时获得。"
+    },
+    {
+      "id": "learn_readonly",
+      "text": "存档不能保存时，请先查看暂停页的提示；不要覆盖需要更新版本的存档。"
+    },
+    {
+      "id": "n101",
+      "text": "101"
+    },
+    {
+      "id": "n102",
+      "text": "102"
+    },
+    {
+      "id": "n103",
+      "text": "103"
+    },
+    {
+      "id": "n104",
+      "text": "104"
+    },
+    {
+      "id": "n105",
+      "text": "105"
+    },
+    {
+      "id": "n106",
+      "text": "106"
+    },
+    {
+      "id": "n107",
+      "text": "107"
+    },
+    {
+      "id": "n108",
+      "text": "108"
+    },
+    {
+      "id": "n109",
+      "text": "109"
+    },
+    {
+      "id": "n110",
+      "text": "110"
+    },
+    {
+      "id": "n111",
+      "text": "111"
+    },
+    {
+      "id": "learn_letter_a",
+      "text": "字母 A。"
+    },
+    {
+      "id": "learn_letter_b",
+      "text": "字母 B。"
+    },
+    {
+      "id": "learn_letter_c",
+      "text": "字母 C。"
+    },
+    {
+      "id": "learn_letter_d",
+      "text": "字母 D。"
+    },
+    {
+      "id": "learn_letter_e",
+      "text": "字母 E。"
+    },
+    {
+      "id": "learn_letter_f",
+      "text": "字母 F。"
+    },
+    {
+      "id": "learn_letter_g",
+      "text": "字母 G。"
+    },
+    {
+      "id": "learn_letter_h",
+      "text": "字母 H。"
+    },
+    {
+      "id": "learn_letter_i",
+      "text": "字母 I。"
+    },
+    {
+      "id": "learn_letter_j",
+      "text": "字母 J。"
+    },
+    {
+      "id": "learn_letter_k",
+      "text": "字母 K。"
+    },
+    {
+      "id": "learn_letter_l",
+      "text": "字母 L。"
+    },
+    {
+      "id": "learn_letter_m",
+      "text": "字母 M。"
+    },
+    {
+      "id": "learn_letter_n",
+      "text": "字母 N。"
+    },
+    {
+      "id": "learn_letter_o",
+      "text": "字母 O。"
+    },
+    {
+      "id": "learn_letter_p",
+      "text": "字母 P。"
+    },
+    {
+      "id": "learn_letter_q",
+      "text": "字母 Q。"
+    },
+    {
+      "id": "learn_letter_r",
+      "text": "字母 R。"
+    },
+    {
+      "id": "learn_letter_s",
+      "text": "字母 S。"
+    },
+    {
+      "id": "learn_letter_t",
+      "text": "字母 T。"
+    },
+    {
+      "id": "learn_letter_u",
+      "text": "字母 U。"
+    },
+    {
+      "id": "learn_letter_v",
+      "text": "字母 V。"
+    },
+    {
+      "id": "learn_letter_w",
+      "text": "字母 W。"
+    },
+    {
+      "id": "learn_letter_x",
+      "text": "字母 X。"
+    },
+    {
+      "id": "learn_letter_y",
+      "text": "字母 Y。"
+    },
+    {
+      "id": "learn_letter_z",
+      "text": "字母 Z。"
+    },
+    {
+      "id": "teach_part_a",
+      "text": "啊。"
+    },
+    {
+      "id": "teach_part_o",
+      "text": "喔。"
+    },
+    {
+      "id": "teach_part_e",
+      "text": "鹅。"
+    },
+    {
+      "id": "teach_part_i",
+      "text": "衣。"
+    },
+    {
+      "id": "teach_part_u",
+      "text": "乌。"
+    },
+    {
+      "id": "teach_part_v",
+      "text": "迂。"
+    },
+    {
+      "id": "teach_part_m",
+      "text": "摸。"
+    },
+    {
+      "id": "teach_part_b",
+      "text": "玻。"
+    },
+    {
+      "id": "teach_part_p",
+      "text": "坡。"
+    },
+    {
+      "id": "teach_part_n",
+      "text": "讷。"
+    },
+    {
+      "id": "teach_part_l",
+      "text": "勒。"
+    },
+    {
+      "id": "teach_part_d",
+      "text": "得。"
+    },
+    {
+      "id": "teach_part_t",
+      "text": "特。"
+    },
+    {
+      "id": "teach_part_g",
+      "text": "哥。"
+    },
+    {
+      "id": "teach_part_k",
+      "text": "科。"
+    },
+    {
+      "id": "teach_part_h",
+      "text": "喝。"
+    },
+    {
+      "id": "teach_part_j",
+      "text": "鸡。"
+    },
+    {
+      "id": "teach_part_q",
+      "text": "七。"
+    },
+    {
+      "id": "teach_part_x",
+      "text": "西。"
+    },
+    {
+      "id": "teach_part_s",
+      "text": "丝。"
+    },
+    {
+      "id": "teach_part_sh",
+      "text": "诗。"
+    },
+    {
+      "id": "teach_part_ch",
+      "text": "吃。"
+    },
+    {
+      "id": "teach_part_zh",
+      "text": "知。"
+    },
+    {
+      "id": "teach_part_r",
+      "text": "日。"
+    },
+    {
+      "id": "teach_part_y",
+      "text": "衣。"
+    },
+    {
+      "id": "teach_part_w",
+      "text": "乌。"
+    },
+    {
+      "id": "teach_ma1",
+      "text": "妈。"
+    },
+    {
+      "id": "teach_ma2",
+      "text": "麻。"
+    },
+    {
+      "id": "teach_ma3",
+      "text": "马。"
+    },
+    {
+      "id": "teach_ma4",
+      "text": "骂。"
+    },
+    {
+      "id": "teach_bo1",
+      "text": "波。"
+    },
+    {
+      "id": "teach_po1",
+      "text": "坡。"
+    },
+    {
+      "id": "teach_mi3",
+      "text": "米。"
+    },
+    {
+      "id": "teach_ba1",
+      "text": "八。"
+    },
+    {
+      "id": "teach_ni3",
+      "text": "你。"
+    },
+    {
+      "id": "teach_wo3",
+      "text": "我。"
+    },
+    {
+      "id": "teach_shu1",
+      "text": "书。"
+    },
+    {
+      "id": "teach_shu4",
+      "text": "树。"
+    },
+    {
+      "id": "teach_shi2",
+      "text": "十。"
+    },
+    {
+      "id": "teach_shi4",
+      "text": "是。"
+    },
+    {
+      "id": "teach_yu3",
+      "text": "雨。"
+    },
+    {
+      "id": "teach_nv3",
+      "text": "女。"
+    },
+    {
+      "id": "teach_lv4",
+      "text": "绿。"
+    },
+    {
+      "id": "teach_xue3",
+      "text": "雪。"
+    },
+    {
+      "id": "teach_qu4",
+      "text": "去。"
+    },
+    {
+      "id": "teach_ju1",
+      "text": "居。"
+    },
+    {
+      "id": "teach_he2",
+      "text": "河。"
+    },
+    {
+      "id": "teach_xiao3",
+      "text": "小。"
+    },
+    {
+      "id": "teach_niao3",
+      "text": "鸟。"
+    },
+    {
+      "id": "teach_shui3",
+      "text": "水。"
+    },
+    {
+      "id": "teach_hua1",
+      "text": "花。"
+    },
+    {
+      "id": "teach_mao1",
+      "text": "猫。"
+    },
+    {
+      "id": "teach_tian1",
+      "text": "天。"
+    },
+    {
+      "id": "teach_shan1",
+      "text": "山。"
+    },
+    {
+      "id": "teach_yun2",
+      "text": "云。"
+    },
+    {
+      "id": "teach_feng1",
+      "text": "风。"
+    },
+    {
+      "id": "teach_lai2",
+      "text": "来。"
+    },
+    {
+      "id": "teach_wan2",
+      "text": "玩。"
+    },
+    {
+      "id": "teach_ming2",
+      "text": "明。"
+    },
+    {
+      "id": "teach_yang2",
+      "text": "羊。"
+    },
+    {
+      "id": "teach_ri4",
+      "text": "日。"
+    },
+    {
+      "id": "teach_yue4",
+      "text": "月。"
+    },
+    {
+      "id": "teach_xing1",
+      "text": "星。"
+    },
+    {
+      "id": "teach_huan1",
+      "text": "欢。"
+    },
+    {
+      "id": "teach_ying2",
+      "text": "迎。"
+    },
+    {
+      "id": "teach_you3",
+      "text": "友。"
+    },
+    {
+      "id": "teach_qing3",
+      "text": "请。"
+    },
+    {
+      "id": "teach_xi1",
+      "text": "西。"
+    },
+    {
+      "id": "teach_an1",
+      "text": "安。"
+    },
+    {
+      "id": "teach_niu2",
+      "text": "牛。"
+    },
+    {
+      "id": "teach_ma5",
+      "text": "妈妈。"
+    },
+    {
+      "id": "teach_le5",
+      "text": "好了。"
+    },
+    {
+      "id": "learn_word_1",
+      "text": "是，表示是或不是。"
+    },
+    {
+      "id": "teach_word_b1734670076e",
+      "text": "是。"
+    },
+    {
+      "id": "learn_word_2",
+      "text": "时，时间的时。"
+    },
+    {
+      "id": "teach_word_ce76ec8011fe",
+      "text": "时。"
+    },
+    {
+      "id": "learn_word_3",
+      "text": "石，石头的石。"
+    },
+    {
+      "id": "teach_word_8c052ffccee9",
+      "text": "石。"
+    },
+    {
+      "id": "learn_word_4",
+      "text": "十，数字十。"
+    },
+    {
+      "id": "teach_word_da2d70ddb4af",
+      "text": "十。"
+    },
+    {
+      "id": "learn_word_5",
+      "text": "妈，妈妈的妈。"
+    },
+    {
+      "id": "teach_word_cf0b88720309",
+      "text": "妈。"
+    },
+    {
+      "id": "learn_word_6",
+      "text": "马，小马的马。"
+    },
+    {
+      "id": "teach_word_06521a1216c2",
+      "text": "马。"
+    },
+    {
+      "id": "learn_word_7",
+      "text": "吗，问好吗的轻声吗。"
+    },
+    {
+      "id": "teach_word_fe822baee2b3",
+      "text": "吗。"
+    },
+    {
+      "id": "learn_word_8",
+      "text": "树，大树的树。"
+    },
+    {
+      "id": "teach_word_bccd5ee7d4c4",
+      "text": "树。"
+    },
+    {
+      "id": "learn_word_9",
+      "text": "书，图书的书。"
+    },
+    {
+      "id": "teach_word_8371f0bfac3c",
+      "text": "书。"
+    },
+    {
+      "id": "learn_word_10",
+      "text": "数，数字的数。"
+    },
+    {
+      "id": "teach_word_b6a061479c67",
+      "text": "数。"
+    },
+    {
+      "id": "learn_word_11",
+      "text": "你，你好的你。"
+    },
+    {
+      "id": "teach_word_6eb184b0a9ed",
+      "text": "你。"
+    },
+    {
+      "id": "learn_word_12",
+      "text": "泥，泥土的泥。"
+    },
+    {
+      "id": "teach_word_163105cd806a",
+      "text": "泥。"
+    },
+    {
+      "id": "learn_word_13",
+      "text": "我，我们的我。"
+    },
+    {
+      "id": "teach_word_0fa3aad7ff9d",
+      "text": "我。"
+    },
+    {
+      "id": "learn_word_14",
+      "text": "欢，欢迎的欢。"
+    },
+    {
+      "id": "teach_word_b1470d7ed206",
+      "text": "欢。"
+    },
+    {
+      "id": "learn_word_15",
+      "text": "还，归还的还。"
+    },
+    {
+      "id": "teach_word_19e28d8b62ff",
+      "text": "还。"
+    },
+    {
+      "id": "learn_word_16",
+      "text": "迎，欢迎的迎。"
+    },
+    {
+      "id": "teach_word_c9fd487b1e3f",
+      "text": "迎。"
+    },
+    {
+      "id": "learn_word_17",
+      "text": "鹰，老鹰的鹰。"
+    },
+    {
+      "id": "teach_word_5dd45b7ce191",
+      "text": "鹰。"
+    },
+    {
+      "id": "learn_word_18",
+      "text": "来，来到的来。"
+    },
+    {
+      "id": "teach_word_2a31862fc64d",
+      "text": "来。"
+    },
+    {
+      "id": "learn_word_19",
+      "text": "玩，玩游戏的玩。"
+    },
+    {
+      "id": "teach_word_af277dd3d484",
+      "text": "玩。"
+    },
+    {
+      "id": "learn_word_20",
+      "text": "晚，晚上的晚。"
+    },
+    {
+      "id": "teach_word_7a91e4b4c627",
+      "text": "晚。"
+    },
+    {
+      "id": "learn_word_21",
+      "text": "花，花朵的花。"
+    },
+    {
+      "id": "teach_word_b0ab891125ae",
+      "text": "花。"
+    },
+    {
+      "id": "learn_word_22",
+      "text": "画，画画的画。"
+    },
+    {
+      "id": "teach_word_3f5d170a8be8",
+      "text": "画。"
+    },
+    {
+      "id": "learn_word_23",
+      "text": "小，大小的小。"
+    },
+    {
+      "id": "teach_word_0873cd97dc57",
+      "text": "小。"
+    },
+    {
+      "id": "learn_word_24",
+      "text": "笑，微笑的笑。"
+    },
+    {
+      "id": "teach_word_9da0105fb75e",
+      "text": "笑。"
+    },
+    {
+      "id": "learn_word_25",
+      "text": "鸟，小鸟的鸟。"
+    },
+    {
+      "id": "teach_word_d1b876cee60f",
+      "text": "鸟。"
+    },
+    {
+      "id": "learn_word_26",
+      "text": "雨，下雨的雨。"
+    },
+    {
+      "id": "teach_word_2f73615ef9be",
+      "text": "雨。"
+    },
+    {
+      "id": "learn_word_27",
+      "text": "鱼，小鱼的鱼。"
+    },
+    {
+      "id": "teach_word_c35866c81f8b",
+      "text": "鱼。"
+    },
+    {
+      "id": "learn_word_28",
+      "text": "水，喝水的水。"
+    },
+    {
+      "id": "teach_word_0cbd0b360ac5",
+      "text": "水。"
+    },
+    {
+      "id": "learn_word_29",
+      "text": "女，女孩的女。"
+    },
+    {
+      "id": "teach_word_d0d1a8ca6b3d",
+      "text": "女。"
+    },
+    {
+      "id": "learn_word_30",
+      "text": "绿，绿色的绿。"
+    },
+    {
+      "id": "teach_word_6b3806c6006a",
+      "text": "绿。"
+    },
+    {
+      "id": "learn_word_31",
+      "text": "雪，雪花的雪。"
+    },
+    {
+      "id": "teach_word_f36028bdb5a8",
+      "text": "雪。"
+    },
+    {
+      "id": "learn_word_32",
+      "text": "去，去玩的去。"
+    },
+    {
+      "id": "teach_word_7813e92a5a34",
+      "text": "去。"
+    },
+    {
+      "id": "learn_word_33",
+      "text": "居，居住的居。"
+    },
+    {
+      "id": "teach_word_e7b6751e0d93",
+      "text": "居。"
+    },
+    {
+      "id": "learn_word_34",
+      "text": "河，小河的河。"
+    },
+    {
+      "id": "teach_word_3e4e5ce5aaeb",
+      "text": "河。"
+    },
+    {
+      "id": "learn_word_35",
+      "text": "和，你和我的和。"
+    },
+    {
+      "id": "teach_word_305e7f6ea55d",
+      "text": "和。"
+    },
+    {
+      "id": "learn_word_36",
+      "text": "好，你好的好。"
+    },
+    {
+      "id": "teach_word_061dc3a2e5c7",
+      "text": "好。"
+    },
+    {
+      "id": "learn_word_37",
+      "text": "天，天空的天。"
+    },
+    {
+      "id": "teach_word_59b7127a1abe",
+      "text": "天。"
+    },
+    {
+      "id": "learn_word_38",
+      "text": "山，高山的山。"
+    },
+    {
+      "id": "teach_word_6a7e13112edc",
+      "text": "山。"
+    },
+    {
+      "id": "learn_word_39",
+      "text": "云，白云的云。"
+    },
+    {
+      "id": "teach_word_521641d50fe3",
+      "text": "云。"
+    },
+    {
+      "id": "learn_word_40",
+      "text": "风，吹风的风。"
+    },
+    {
+      "id": "teach_word_be61eb191e5f",
+      "text": "风。"
+    },
+    {
+      "id": "learn_word_41",
+      "text": "朋，朋友的朋。"
+    },
+    {
+      "id": "teach_word_1338ee5523c5",
+      "text": "朋。"
+    },
+    {
+      "id": "learn_word_42",
+      "text": "友，朋友的友。"
+    },
+    {
+      "id": "teach_word_489785817c76",
+      "text": "友。"
+    },
+    {
+      "id": "learn_word_43",
+      "text": "请，请进的请。"
+    },
+    {
+      "id": "teach_word_6a237cd87df1",
+      "text": "请。"
+    },
+    {
+      "id": "learn_word_44",
+      "text": "星，星星的星。"
+    },
+    {
+      "id": "teach_word_4dad229b1ee4",
+      "text": "星。"
+    },
+    {
+      "id": "learn_word_45",
+      "text": "光，阳光的光。"
+    },
+    {
+      "id": "teach_word_792435cbd774",
+      "text": "光。"
+    },
+    {
+      "id": "learn_word_46",
+      "text": "明，明天的明。"
+    },
+    {
+      "id": "teach_word_20d24481c3b1",
+      "text": "明。"
+    },
+    {
+      "id": "learn_word_47",
+      "text": "月，月亮的月。"
+    },
+    {
+      "id": "teach_word_842bd26adc57",
+      "text": "月。"
+    },
+    {
+      "id": "learn_word_48",
+      "text": "日，日子的日。"
+    },
+    {
+      "id": "teach_word_e9c5e26c8810",
+      "text": "日。"
+    },
+    {
+      "id": "learn_word_49",
+      "text": "米，米饭的米。"
+    },
+    {
+      "id": "teach_word_fbf1261475a8",
+      "text": "米。"
+    },
+    {
+      "id": "learn_word_50",
+      "text": "安，安全的安。"
+    },
+    {
+      "id": "teach_word_ca95f472cd99",
+      "text": "安。"
+    },
+    {
+      "id": "learn_word_51",
+      "text": "西，东西的西。"
+    },
+    {
+      "id": "teach_word_1f6ee8ef2020",
+      "text": "西。"
+    },
+    {
+      "id": "learn_word_52",
+      "text": "欢迎，欢迎朋友。"
+    },
+    {
+      "id": "teach_word_3b0897caed56",
+      "text": "欢迎。"
+    },
+    {
+      "id": "learn_word_53",
+      "text": "你好，问候朋友。"
+    },
+    {
+      "id": "teach_word_81fddea03ec6",
+      "text": "你好。"
+    },
+    {
+      "id": "learn_word_54",
+      "text": "朋友，一起玩的伙伴。"
+    },
+    {
+      "id": "teach_word_d5fc1d45654e",
+      "text": "朋友。"
+    },
+    {
+      "id": "learn_word_55",
+      "text": "小鸟，天空飞的小鸟。"
+    },
+    {
+      "id": "teach_word_e5a0c7489da9",
+      "text": "小鸟。"
+    },
+    {
+      "id": "learn_word_56",
+      "text": "明天，今天的下一天。"
+    },
+    {
+      "id": "teach_word_e3b61de7cd5f",
+      "text": "明天。"
+    },
+    {
+      "id": "learn_word_57",
+      "text": "雪花，下雪的雪花。"
+    },
+    {
+      "id": "teach_word_e3b72fe3d055",
+      "text": "雪花。"
+    },
+    {
+      "id": "learn_word_58",
+      "text": "妈妈，家庭里的妈妈。"
+    },
+    {
+      "id": "teach_word_299bd5110057",
+      "text": "妈妈。"
+    },
+    {
+      "id": "learn_word_59",
+      "text": "星光，星星的光。"
+    },
+    {
+      "id": "teach_word_991ab402c42c",
+      "text": "星光。"
+    },
+    {
+      "id": "learn_word_60",
+      "text": "小鱼，水里游的小鱼。"
+    },
+    {
+      "id": "teach_word_4f114139d52f",
+      "text": "小鱼。"
+    },
+    {
+      "id": "teach_word_edb0630047f2",
+      "text": "大树。"
+    },
+    {
+      "id": "teach_word_d299ecd0598c",
+      "text": "女孩。"
+    },
+    {
+      "id": "teach_word_201c769dc8ca",
+      "text": "绿色。"
+    },
+    {
+      "id": "teach_word_f9fed7220955",
+      "text": "居住。"
+    },
+    {
+      "id": "teach_word_55626199f88b",
+      "text": "西安。"
+    },
+    {
+      "id": "teach_word_bb865361bc13",
+      "text": "小牛。"
+    },
+    {
+      "id": "teach_word_4e3cc68f0ac3",
+      "text": "天空。"
+    },
+    {
+      "id": "teach_word_7db07b05c3b6",
+      "text": "白云。"
+    },
+    {
+      "id": "teach_da4",
+      "text": "大。"
+    },
+    {
+      "id": "teach_hai2",
+      "text": "孩。"
+    },
+    {
+      "id": "teach_se4",
+      "text": "色。"
+    },
+    {
+      "id": "teach_zhu4",
+      "text": "住。"
+    },
+    {
+      "id": "teach_peng2",
+      "text": "朋。"
+    },
+    {
+      "id": "teach_you5",
+      "text": "朋友。"
+    },
+    {
+      "id": "teach_kong1",
+      "text": "空。"
+    },
+    {
+      "id": "teach_bai2",
+      "text": "白。"
+    },
+    {
+      "id": "teach_guang1",
+      "text": "光。"
+    },
+    {
+      "id": "learn_title_forest_1",
+      "text": "松果仓库。"
+    },
+    {
+      "id": "learn_phrase_056935125caa",
+      "text": "帮助朋友完成三个小任务。可以暂停、重听、回读和修改；没有倒计时。"
+    },
+    {
+      "id": "learn_phrase_2577906f7207",
+      "text": "松果仓库有2颗松果，朋友又送来3颗。一共有多少颗？"
+    },
+    {
+      "id": "learn_phrase_a9376162c235",
+      "text": "把2和3合起来，可以先数到2，再往后加3。"
+    },
+    {
+      "id": "learn_phrase_a090d147ef01",
+      "text": "这一步完成了，朋友已经收到你的帮助。"
+    },
+    {
+      "id": "learn_phrase_972d263dec00",
+      "text": "松果已经装进仓库，数量记好了。"
+    },
+    {
+      "id": "learn_phrase_a64214ac2eac",
+      "text": "先算第一步的数量。"
+    },
+    {
+      "id": "learn_phrase_463e73c51032",
+      "text": "松果仓库有3颗松果，朋友又送来3颗。一共有多少颗？"
+    },
+    {
+      "id": "learn_phrase_6b069a3743da",
+      "text": "把3和3合起来，可以先数到3，再往后加3。"
+    },
+    {
+      "id": "learn_phrase_0d3936cdb89a",
+      "text": "松果仓库有7颗松果，朋友又送来5颗。一共有多少颗？"
+    },
+    {
+      "id": "learn_phrase_85d55358f065",
+      "text": "把7和5合起来，可以先数到7，再往后加5。"
+    },
+    {
+      "id": "learn_phrase_2d852877f750",
+      "text": "松果仓库有8颗松果，朋友又送来5颗。一共有多少颗？"
+    },
+    {
+      "id": "learn_phrase_7c8f48d99bfb",
+      "text": "把8和5合起来，可以先数到8，再往后加5。"
+    },
+    {
+      "id": "learn_phrase_6656c9684801",
+      "text": "松果仓库有24颗松果，朋友又送来18颗。一共有多少颗？"
+    },
+    {
+      "id": "learn_phrase_486a16625f1c",
+      "text": "把24和18合起来，可以先数到24，再往后加18。"
+    },
+    {
+      "id": "learn_phrase_432db0293395",
+      "text": "松果仓库有25颗松果，朋友又送来18颗。一共有多少颗？"
+    },
+    {
+      "id": "learn_phrase_6b2017c9b731",
+      "text": "把25和18合起来，可以先数到25，再往后加18。"
+    },
+    {
+      "id": "learn_phrase_be9cd9484b03",
+      "text": "松果仓库有4颗松果，朋友又送来3颗。一共有多少颗？"
+    },
+    {
+      "id": "learn_phrase_3b8076455e36",
+      "text": "把4和3合起来，可以先数到4，再往后加3。"
+    },
+    {
+      "id": "learn_phrase_851b0f6fc42c",
+      "text": "松果仓库有9颗松果，朋友又送来5颗。一共有多少颗？"
+    },
+    {
+      "id": "learn_phrase_9c239464520a",
+      "text": "把9和5合起来，可以先数到9，再往后加5。"
+    },
+    {
+      "id": "learn_phrase_3fede83db168",
+      "text": "松果仓库有26颗松果，朋友又送来18颗。一共有多少颗？"
+    },
+    {
+      "id": "learn_phrase_42819056c1cd",
+      "text": "把26和18合起来，可以先数到26，再往后加18。"
+    },
+    {
+      "id": "learn_phrase_dd0a5cff9a40",
+      "text": "松果仓库有5颗松果，朋友又送来3颗。一共有多少颗？"
+    },
+    {
+      "id": "learn_phrase_ba936148d106",
+      "text": "把5和3合起来，可以先数到5，再往后加3。"
+    },
+    {
+      "id": "learn_phrase_d9db0837aa5a",
+      "text": "松果仓库有10颗松果，朋友又送来5颗。一共有多少颗？"
+    },
+    {
+      "id": "learn_phrase_e9cc55f7c088",
+      "text": "把10和5合起来，可以先数到10，再往后加5。"
+    },
+    {
+      "id": "learn_phrase_19328798c5a3",
+      "text": "松果仓库有27颗松果，朋友又送来18颗。一共有多少颗？"
+    },
+    {
+      "id": "learn_phrase_aabbb5630b21",
+      "text": "把27和18合起来，可以先数到27，再往后加18。"
+    },
+    {
+      "id": "learn_title_forest_2",
+      "text": "蘑菇小铺。"
+    },
+    {
+      "id": "learn_phrase_1cc91c38b942",
+      "text": "篮子3元，水壶2元。先算总价，再算付10元找回多少元。"
+    },
+    {
+      "id": "learn_phrase_bc1c43a14ff4",
+      "text": "第一步把3和2相加，第二步用10减去总价。"
+    },
+    {
+      "id": "learn_phrase_6639f1bc6804",
+      "text": "账单和找零核对好了，购物完成。"
+    },
+    {
+      "id": "learn_phrase_af97ffdc6eaf",
+      "text": "第一步已经完成。现在算第二步的数量。"
+    },
+    {
+      "id": "learn_phrase_74157192a936",
+      "text": "篮子4元，水壶2元。先算总价，再算付10元找回多少元。"
+    },
+    {
+      "id": "learn_phrase_9d41239bc987",
+      "text": "第一步把4和2相加，第二步用10减去总价。"
+    },
+    {
+      "id": "learn_phrase_c66c064acb54",
+      "text": "篮子7元，水壶5元。先算总价，再算付20元找回多少元。"
+    },
+    {
+      "id": "learn_phrase_a5874aa91d90",
+      "text": "第一步把7和5相加，第二步用20减去总价。"
+    },
+    {
+      "id": "learn_phrase_10c28b541942",
+      "text": "篮子8元，水壶5元。先算总价，再算付20元找回多少元。"
+    },
+    {
+      "id": "learn_phrase_6b9ddd6631ab",
+      "text": "第一步把8和5相加，第二步用20减去总价。"
+    },
+    {
+      "id": "learn_phrase_363ef00ed65e",
+      "text": "篮子23元，水壶18元。先算总价，再算付50元找回多少元。"
+    },
+    {
+      "id": "learn_phrase_946a3371ee29",
+      "text": "第一步把23和18相加，第二步用50减去总价。"
+    },
+    {
+      "id": "learn_phrase_2818a9634aa4",
+      "text": "篮子24元，水壶18元。先算总价，再算付50元找回多少元。"
+    },
+    {
+      "id": "learn_phrase_4000e54cdf47",
+      "text": "第一步把24和18相加，第二步用50减去总价。"
+    },
+    {
+      "id": "learn_phrase_6382a9c7eba2",
+      "text": "篮子5元，水壶2元。先算总价，再算付10元找回多少元。"
+    },
+    {
+      "id": "learn_phrase_5d36f88c7f83",
+      "text": "第一步把5和2相加，第二步用10减去总价。"
+    },
+    {
+      "id": "learn_phrase_6a3ef318b3e2",
+      "text": "篮子9元，水壶5元。先算总价，再算付20元找回多少元。"
+    },
+    {
+      "id": "learn_phrase_461caecc1f0c",
+      "text": "第一步把9和5相加，第二步用20减去总价。"
+    },
+    {
+      "id": "learn_phrase_f30581083b4e",
+      "text": "篮子25元，水壶18元。先算总价，再算付50元找回多少元。"
+    },
+    {
+      "id": "learn_phrase_330324ea99ed",
+      "text": "第一步把25和18相加，第二步用50减去总价。"
+    },
+    {
+      "id": "learn_phrase_caf6f7dbc708",
+      "text": "篮子6元，水壶2元。先算总价，再算付10元找回多少元。"
+    },
+    {
+      "id": "learn_phrase_111f8b12386b",
+      "text": "第一步把6和2相加，第二步用10减去总价。"
+    },
+    {
+      "id": "learn_phrase_885694a3f806",
+      "text": "篮子10元，水壶5元。先算总价，再算付20元找回多少元。"
+    },
+    {
+      "id": "learn_phrase_92a0cdf9f168",
+      "text": "第一步把10和5相加，第二步用20减去总价。"
+    },
+    {
+      "id": "learn_phrase_c6cd95be5cf1",
+      "text": "篮子26元，水壶18元。先算总价，再算付50元找回多少元。"
+    },
+    {
+      "id": "learn_phrase_5fe4868d68e9",
+      "text": "第一步把26和18相加，第二步用50减去总价。"
+    },
+    {
+      "id": "learn_title_forest_3",
+      "text": "森林投递员。"
+    },
+    {
+      "id": "learn_phrase_33808938811b",
+      "text": "先听这个词，再按音节逐格输入拼音：小鸟。不用标调也可以，输入后确认。"
+    },
+    {
+      "id": "learn_phrase_3ed9e6123f0d",
+      "text": "逐个音节拼写，输入一个音节后确认，前面的音节会保留。"
+    },
+    {
+      "id": "learn_phrase_74b60a85315a",
+      "text": "包裹送到了，收件词拼对了。"
+    },
+    {
+      "id": "learn_phrase_f1a003bf74d7",
+      "text": "先听这个词，再按音节逐格输入拼音：水。不用标调也可以，输入后确认。"
+    },
+    {
+      "id": "learn_phrase_1b3843671261",
+      "text": "先听这个词，再按音节逐格输入拼音：天空。不用标调也可以，输入后确认。"
+    },
+    {
+      "id": "learn_phrase_2ad50671632c",
+      "text": "先听这个词，再按音节逐格输入拼音：白云。不用标调也可以，输入后确认。"
+    },
+    {
+      "id": "learn_phrase_f6ab79677b79",
+      "text": "逐个音节拼写，输入一个音节后确认，前面的音节会保留。这一词按规范写U，不输入V。"
+    },
+    {
+      "id": "learn_phrase_9dfebeae4e83",
+      "text": "先听这个词，再按音节逐格输入拼音：女孩。不用标调也可以，输入后确认。"
+    },
+    {
+      "id": "learn_phrase_e07a5cca14c6",
+      "text": "逐个音节拼写，输入一个音节后确认，前面的音节会保留。需要两点的鱼，键盘用V表示，不能直接变成U。"
+    },
+    {
+      "id": "learn_phrase_cddb5851fb3b",
+      "text": "先听这个词，再按音节逐格输入拼音：绿色。不用标调也可以，输入后确认。"
+    },
+    {
+      "id": "learn_phrase_b70394a9eeb2",
+      "text": "先听这个词，再按音节逐格输入拼音：大树。不用标调也可以，输入后确认。"
+    },
+    {
+      "id": "learn_phrase_a405bc783d8f",
+      "text": "先听这个词，再按音节逐格输入拼音：风。不用标调也可以，输入后确认。"
+    },
+    {
+      "id": "learn_phrase_c47882192acc",
+      "text": "先听这个词，再按音节逐格输入拼音：去。不用标调也可以，输入后确认。"
+    },
+    {
+      "id": "learn_phrase_073832a7c7b5",
+      "text": "先听这个词，再按音节逐格输入拼音：小牛。不用标调也可以，输入后确认。"
+    },
+    {
+      "id": "learn_phrase_702691356f0c",
+      "text": "先听这个词，再按音节逐格输入拼音：朋友。不用标调也可以，输入后确认。"
+    },
+    {
+      "id": "learn_phrase_0ba5a7f1c15e",
+      "text": "先听这个词，再按音节逐格输入拼音：星光。不用标调也可以，输入后确认。"
+    },
+    {
+      "id": "learn_phrase_6bf53938552e",
+      "text": "先听这个词，再按音节逐格输入拼音：妈。不用标调也可以，输入后确认。"
+    },
+    {
+      "id": "learn_phrase_0d2c133351d2",
+      "text": "先听这个词，再按音节逐格输入拼音：西安。不用标调也可以，输入后确认。"
+    },
+    {
+      "id": "learn_title_music_1",
+      "text": "节拍工坊。"
+    },
+    {
+      "id": "learn_phrase_556b63b43a79",
+      "text": "鼓手敲2组鼓点，每组2下。一共多少下？"
+    },
+    {
+      "id": "learn_phrase_8364555262e0",
+      "text": "每组都是2下，把2个2合起来。"
+    },
+    {
+      "id": "learn_phrase_3ddbb0561c97",
+      "text": "鼓点合上了，伙伴为你的计算奏响旋律。"
+    },
+    {
+      "id": "learn_phrase_8e425c6ec26d",
+      "text": "鼓手敲2组鼓点，每组3下。一共多少下？"
+    },
+    {
+      "id": "learn_phrase_79151c5b7976",
+      "text": "每组都是3下，把2个3合起来。"
+    },
+    {
+      "id": "learn_phrase_2db7c28b24fd",
+      "text": "鼓手敲3组鼓点，每组2下。一共多少下？"
+    },
+    {
+      "id": "learn_phrase_b6922317b8f7",
+      "text": "每组都是2下，把3个2合起来。"
+    },
+    {
+      "id": "learn_phrase_d543b052a966",
+      "text": "鼓手敲3组鼓点，每组3下。一共多少下？"
+    },
+    {
+      "id": "learn_phrase_692169b6fefd",
+      "text": "每组都是3下，把3个3合起来。"
+    },
+    {
+      "id": "learn_phrase_e2cd856c5bff",
+      "text": "鼓手敲4组鼓点，每组2下。一共多少下？"
+    },
+    {
+      "id": "learn_phrase_379166c04628",
+      "text": "每组都是2下，把4个2合起来。"
+    },
+    {
+      "id": "learn_phrase_d40ed635be94",
+      "text": "鼓手敲4组鼓点，每组3下。一共多少下？"
+    },
+    {
+      "id": "learn_phrase_b57daab93811",
+      "text": "每组都是3下，把4个3合起来。"
+    },
+    {
+      "id": "learn_phrase_35056d19e46b",
+      "text": "鼓手敲2组鼓点，每组4下。一共多少下？"
+    },
+    {
+      "id": "learn_phrase_a9a2fb8567e9",
+      "text": "每组都是4下，把2个4合起来。"
+    },
+    {
+      "id": "learn_phrase_a3e5bc52f2cf",
+      "text": "鼓手敲3组鼓点，每组4下。一共多少下？"
+    },
+    {
+      "id": "learn_phrase_1186cc966856",
+      "text": "每组都是4下，把3个4合起来。"
+    },
+    {
+      "id": "learn_phrase_e56df494a3a4",
+      "text": "鼓手敲4组鼓点，每组4下。一共多少下？"
+    },
+    {
+      "id": "learn_phrase_2d3cf4d2e286",
+      "text": "每组都是4下，把4个4合起来。"
+    },
+    {
+      "id": "learn_phrase_317aee7bd34a",
+      "text": "鼓手敲2组鼓点，每组5下。一共多少下？"
+    },
+    {
+      "id": "learn_phrase_5fc341b69bbf",
+      "text": "每组都是5下，把2个5合起来。"
+    },
+    {
+      "id": "learn_phrase_ab3b5e7118c5",
+      "text": "鼓手敲3组鼓点，每组5下。一共多少下？"
+    },
+    {
+      "id": "learn_phrase_f631a427c1f7",
+      "text": "每组都是5下，把3个5合起来。"
+    },
+    {
+      "id": "learn_phrase_3865b20e2587",
+      "text": "鼓手敲4组鼓点，每组5下。一共多少下？"
+    },
+    {
+      "id": "learn_phrase_043b3ef395f1",
+      "text": "每组都是5下，把4个5合起来。"
+    },
+    {
+      "id": "learn_title_music_2",
+      "text": "拼音回声。"
+    },
+    {
+      "id": "learn_phrase_331a78aeec60",
+      "text": "拼音修复好了，伙伴听懂了这个词。"
+    },
+    {
+      "id": "learn_phrase_4e679fb1bbe7",
+      "text": "先听这个词，再按音节逐格输入拼音：米。不用标调也可以，输入后确认。"
+    },
+    {
+      "id": "learn_phrase_6befe91607a7",
+      "text": "先听这个词，再按音节逐格输入拼音：你。不用标调也可以，输入后确认。"
+    },
+    {
+      "id": "learn_phrase_95b021cef069",
+      "text": "先听这个词，再按音节逐格输入拼音：雨。不用标调也可以，输入后确认。"
+    },
+    {
+      "id": "learn_phrase_f4ab4e0a775a",
+      "text": "先听这个词，再按音节逐格输入拼音：波。不用标调也可以，输入后确认。"
+    },
+    {
+      "id": "learn_phrase_e6cbd40f86ab",
+      "text": "先听这个词，再按音节逐格输入拼音：雪花。不用标调也可以，输入后确认。"
+    },
+    {
+      "id": "learn_phrase_5c8606560ec4",
+      "text": "先听这个词，再按音节逐格输入拼音：居住。不用标调也可以，输入后确认。"
+    },
+    {
+      "id": "learn_title_music_3",
+      "text": "声调邮筒。"
+    },
+    {
+      "id": "learn_phrase_b574c1917674",
+      "text": "听标准音节，判断几声。可以只输入一到五，也可以输入音节和声调数字。"
+    },
+    {
+      "id": "learn_phrase_c0e8b5585ef7",
+      "text": "再听标准读音。声调一到四表示四声，五表示轻声。"
+    },
+    {
+      "id": "learn_phrase_bb0c53967e3c",
+      "text": "声调邮筒接到信了，读音也记清楚了。"
+    },
+    {
+      "id": "learn_phrase_6c51b988b946",
+      "text": "请听妈妈这个词的第二个音节，它是几声？"
+    },
+    {
+      "id": "learn_phrase_8e773b90c534",
+      "text": "请听好了这个词的最后一个音节，它是几声？"
+    },
+    {
+      "id": "learn_title_ocean_1",
+      "text": "珍珠分装站。"
+    },
+    {
+      "id": "learn_phrase_a20568ff7bf1",
+      "text": "有4颗珍珠，先拿出2颗放一袋。还剩多少颗？"
+    },
+    {
+      "id": "learn_phrase_1cfbbe1cdea5",
+      "text": "从4里面拿走2，可以用减法。"
+    },
+    {
+      "id": "learn_phrase_4df3e0bbe3ba",
+      "text": "珍珠装好了，波波把它们交给朋友。"
+    },
+    {
+      "id": "learn_phrase_ef2579e2e8af",
+      "text": "有6颗珍珠，先拿出3颗放一袋。还剩多少颗？"
+    },
+    {
+      "id": "learn_phrase_25ccec42e275",
+      "text": "从6里面拿走3，可以用减法。"
+    },
+    {
+      "id": "learn_phrase_0c938b671e5a",
+      "text": "6颗珍珠平均分给3位朋友，每位朋友几颗？"
+    },
+    {
+      "id": "learn_phrase_e52f138465d6",
+      "text": "每位一样多，想一想几乘3等于6。"
+    },
+    {
+      "id": "learn_phrase_7888ac881857",
+      "text": "9颗珍珠平均分给3位朋友，每位朋友几颗？"
+    },
+    {
+      "id": "learn_phrase_c8bed6c860fa",
+      "text": "每位一样多，想一想几乘3等于9。"
+    },
+    {
+      "id": "learn_phrase_ef46d28ed526",
+      "text": "8颗珍珠平均分给4位朋友，每位朋友几颗？"
+    },
+    {
+      "id": "learn_phrase_686a2cd462c2",
+      "text": "每位一样多，想一想几乘4等于8。"
+    },
+    {
+      "id": "learn_phrase_e31a2101b8df",
+      "text": "12颗珍珠平均分给4位朋友，每位朋友几颗？"
+    },
+    {
+      "id": "learn_phrase_7df268510beb",
+      "text": "每位一样多，想一想几乘4等于12。"
+    },
+    {
+      "id": "learn_phrase_bf1e861e79ff",
+      "text": "有8颗珍珠，先拿出4颗放一袋。还剩多少颗？"
+    },
+    {
+      "id": "learn_phrase_aeb450775dfe",
+      "text": "从8里面拿走4，可以用减法。"
+    },
+    {
+      "id": "learn_phrase_bad2590e2244",
+      "text": "9颗珍珠，每袋装3颗，可以装几袋？"
+    },
+    {
+      "id": "learn_phrase_70b534b6f3de",
+      "text": "每袋3颗，想一想9里有几组3。"
+    },
+    {
+      "id": "learn_phrase_1f5a84da3a2e",
+      "text": "12颗珍珠，每袋装4颗，可以装几袋？"
+    },
+    {
+      "id": "learn_phrase_aba6421f9762",
+      "text": "每袋4颗，想一想12里有几组4。"
+    },
+    {
+      "id": "learn_phrase_8f41a7f35a98",
+      "text": "12颗珍珠，每袋装3颗，可以装几袋？"
+    },
+    {
+      "id": "learn_phrase_5633dc12ca72",
+      "text": "每袋3颗，想一想12里有几组3。"
+    },
+    {
+      "id": "learn_phrase_dfff0a1f6395",
+      "text": "16颗珍珠，每袋装4颗，可以装几袋？"
+    },
+    {
+      "id": "learn_phrase_e827dfb90c8a",
+      "text": "每袋4颗，想一想16里有几组4。"
+    },
+    {
+      "id": "learn_phrase_80ebdaed5cef",
+      "text": "有10颗珍珠，先拿出5颗放一袋。还剩多少颗？"
+    },
+    {
+      "id": "learn_phrase_7234e2ed3e27",
+      "text": "从10里面拿走5，可以用减法。"
+    },
+    {
+      "id": "learn_phrase_5edb7edee93f",
+      "text": "12颗珍珠平均分给3位朋友，每位朋友几颗？"
+    },
+    {
+      "id": "learn_phrase_ef9a6e2a3919",
+      "text": "每位一样多，想一想几乘3等于12。"
+    },
+    {
+      "id": "learn_phrase_566eb08bb893",
+      "text": "15颗珍珠平均分给3位朋友，每位朋友几颗？"
+    },
+    {
+      "id": "learn_phrase_3d2df2723c19",
+      "text": "每位一样多，想一想几乘3等于15。"
+    },
+    {
+      "id": "learn_phrase_e9b83711f0d6",
+      "text": "16颗珍珠平均分给4位朋友，每位朋友几颗？"
+    },
+    {
+      "id": "learn_phrase_893edbfa2432",
+      "text": "每位一样多，想一想几乘4等于16。"
+    },
+    {
+      "id": "learn_phrase_a1b2cb2c3f4e",
+      "text": "20颗珍珠平均分给4位朋友，每位朋友几颗？"
+    },
+    {
+      "id": "learn_phrase_f6b1b626bf25",
+      "text": "每位一样多，想一想几乘4等于20。"
+    },
+    {
+      "id": "learn_title_ocean_2",
+      "text": "潜艇补给单。"
+    },
+    {
+      "id": "learn_phrase_b75799d5fca2",
+      "text": "船上3份补给，又装上2份，朋友再送来2份。分两步算最后有多少份。"
+    },
+    {
+      "id": "learn_phrase_091024397d8b",
+      "text": "先把前两批补给相加。然后再加2份。"
+    },
+    {
+      "id": "learn_phrase_b93e18624a25",
+      "text": "补给单已经记好，潜艇可以慢慢出发了。"
+    },
+    {
+      "id": "learn_phrase_f1a5c6452bab",
+      "text": "船上4份补给，又装上2份，朋友再送来3份。分两步算最后有多少份。"
+    },
+    {
+      "id": "learn_phrase_ff382709ac5b",
+      "text": "先把前两批补给相加。然后再加3份。"
+    },
+    {
+      "id": "learn_phrase_3422b69aaa48",
+      "text": "船上12份补给，又装上8份，朋友再送来2份。分两步算最后有多少份。"
+    },
+    {
+      "id": "learn_phrase_0a235ab2127c",
+      "text": "船上13份补给，又装上8份，朋友再送来3份。分两步算最后有多少份。"
+    },
+    {
+      "id": "learn_phrase_d2a52ac911a0",
+      "text": "3箱补给，每箱4份，朋友再送来2份。分两步算最后有多少份。"
+    },
+    {
+      "id": "learn_phrase_b123ab1466d1",
+      "text": "先用每箱数量乘箱数。然后再加2份。"
+    },
+    {
+      "id": "learn_phrase_7819a6f14eb6",
+      "text": "4箱补给，每箱4份，朋友再送来3份。分两步算最后有多少份。"
+    },
+    {
+      "id": "learn_phrase_af6a37c065a8",
+      "text": "先用每箱数量乘箱数。然后再加3份。"
+    },
+    {
+      "id": "learn_phrase_9ab12bd5d7b0",
+      "text": "船上4份补给，又装上2份，朋友再送来2份。分两步算最后有多少份。"
+    },
+    {
+      "id": "learn_phrase_080da77263ab",
+      "text": "船上5份补给，又装上2份，朋友再送来3份。分两步算最后有多少份。"
+    },
+    {
+      "id": "learn_phrase_cf98ad900737",
+      "text": "船上13份补给，又装上8份，朋友再送来2份。分两步算最后有多少份。"
+    },
+    {
+      "id": "learn_phrase_2ab67ab19f01",
+      "text": "船上14份补给，又装上8份，朋友再送来3份。分两步算最后有多少份。"
+    },
+    {
+      "id": "learn_phrase_5cf022d43394",
+      "text": "4箱补给，每箱4份，朋友再送来2份。分两步算最后有多少份。"
+    },
+    {
+      "id": "learn_phrase_e39f848be888",
+      "text": "5箱补给，每箱4份，朋友再送来3份。分两步算最后有多少份。"
+    },
+    {
+      "id": "learn_phrase_29a51c6ec667",
+      "text": "船上5份补给，又装上2份，朋友再送来2份。分两步算最后有多少份。"
+    },
+    {
+      "id": "learn_phrase_85aab98c4bb7",
+      "text": "船上6份补给，又装上2份，朋友再送来3份。分两步算最后有多少份。"
+    },
+    {
+      "id": "learn_phrase_3464996d86da",
+      "text": "船上14份补给，又装上8份，朋友再送来2份。分两步算最后有多少份。"
+    },
+    {
+      "id": "learn_phrase_c380fe91c5a3",
+      "text": "船上15份补给，又装上8份，朋友再送来3份。分两步算最后有多少份。"
+    },
+    {
+      "id": "learn_phrase_49c1b5c2a977",
+      "text": "5箱补给，每箱4份，朋友再送来2份。分两步算最后有多少份。"
+    },
+    {
+      "id": "learn_phrase_c32ceabc4a0b",
+      "text": "6箱补给，每箱4份，朋友再送来3份。分两步算最后有多少份。"
+    },
+    {
+      "id": "learn_title_ocean_3",
+      "text": "拼音航标。"
+    },
+    {
+      "id": "learn_phrase_806e02b0fa83",
+      "text": "航标修复好了，向前的路已经清楚。"
+    },
+    {
+      "id": "learn_title_castle_1",
+      "text": "键盘钥匙。"
+    },
+    {
+      "id": "learn_phrase_1ff78bdaa822",
+      "text": "键盘钥匙。请按顺序输入：F、J。"
+    },
+    {
+      "id": "learn_phrase_f52be07050c4",
+      "text": "先听字母顺序，再逐个找键；需要时回读当前输入。"
+    },
+    {
+      "id": "learn_phrase_1007e2a5e59e",
+      "text": "钥匙上的字母修好了，又打开一个小抽屉。"
+    },
+    {
+      "id": "learn_phrase_34608b486357",
+      "text": "键盘钥匙。请按顺序输入：J、F。"
+    },
+    {
+      "id": "learn_phrase_dd46f50c6e24",
+      "text": "键盘钥匙。请按顺序输入：A、S、D、F。"
+    },
+    {
+      "id": "learn_phrase_df34261d757e",
+      "text": "键盘钥匙。请按顺序输入：F、D、S、A。"
+    },
+    {
+      "id": "learn_phrase_98fc03c53538",
+      "text": "键盘钥匙。请按顺序输入：A、空格、B。"
+    },
+    {
+      "id": "learn_phrase_33b3e425e596",
+      "text": "键盘钥匙。请按顺序输入：B、空格、A。"
+    },
+    {
+      "id": "learn_phrase_7573aa883438",
+      "text": "键盘钥匙。请按顺序输入：D、F。"
+    },
+    {
+      "id": "learn_phrase_3095700b59dc",
+      "text": "键盘钥匙。请按顺序输入：F、D。"
+    },
+    {
+      "id": "learn_phrase_654211f5fb2d",
+      "text": "键盘钥匙。请按顺序输入：J、K、L。"
+    },
+    {
+      "id": "learn_phrase_20845db38b3f",
+      "text": "键盘钥匙。请按顺序输入：L、K、J。"
+    },
+    {
+      "id": "learn_phrase_6fb455c3ca9c",
+      "text": "键盘钥匙。请按顺序输入：J、空格、K。"
+    },
+    {
+      "id": "learn_phrase_4a3912f95335",
+      "text": "键盘钥匙。请按顺序输入：K、空格、J。"
+    },
+    {
+      "id": "learn_phrase_7e5d02327fdf",
+      "text": "键盘钥匙。请按顺序输入：J、K。当前最后一键不对，请退格修改。"
+    },
+    {
+      "id": "learn_phrase_cd3695fcd38a",
+      "text": "键盘钥匙。请按顺序输入：K、J。当前最后一键不对，请退格修改。"
+    },
+    {
+      "id": "learn_phrase_ae8fc28cf1f0",
+      "text": "键盘钥匙。请按顺序输入：F、H。当前最后一键不对，请退格修改。"
+    },
+    {
+      "id": "learn_phrase_81683ceaa32f",
+      "text": "键盘钥匙。请按顺序输入：H、F。当前最后一键不对，请退格修改。"
+    },
+    {
+      "id": "learn_phrase_232171f587e5",
+      "text": "键盘钥匙。请按顺序输入：R、H、L。当前最后一键不对，请退格修改。"
+    },
+    {
+      "id": "learn_phrase_9b06cd2117b4",
+      "text": "键盘钥匙。请按顺序输入：L、H、R。当前最后一键不对，请退格修改。"
+    },
+    {
+      "id": "learn_title_castle_2",
+      "text": "字词修复室。"
+    },
+    {
+      "id": "learn_title_castle_3",
+      "text": "同音字书架。"
+    },
+    {
+      "id": "learn_phrase_a258efd9340d",
+      "text": "请听语境并输入汉字：石，石头的石。"
+    },
+    {
+      "id": "learn_phrase_e014a52aa511",
+      "text": "先把想输入的字或词拼出来，空格打开候选，听清释义再选字。"
+    },
+    {
+      "id": "learn_phrase_a07e5946a63a",
+      "text": "书页上的字修好了。"
+    },
+    {
+      "id": "learn_phrase_0ecf8e1844b6",
+      "text": "请听语境并输入汉字：时，时间的时。"
+    },
+    {
+      "id": "learn_phrase_906fe039739f",
+      "text": "请听语境并输入汉字：十，数字十。"
+    },
+    {
+      "id": "learn_phrase_1994826be510",
+      "text": "请听语境并输入汉字：是，表示是或不是。"
+    },
+    {
+      "id": "learn_phrase_f839656ccc3b",
+      "text": "请听语境并输入汉字：树，大树的树。"
+    },
+    {
+      "id": "learn_phrase_873910f8f022",
+      "text": "请听语境并输入汉字：书，图书的书。"
+    },
+    {
+      "id": "learn_phrase_53034aae9687",
+      "text": "请听语境并输入汉字：女，女孩的女。"
+    },
+    {
+      "id": "learn_phrase_a0d561b50dc8",
+      "text": "请听语境并输入汉字：水，喝水的水。"
+    },
+    {
+      "id": "learn_phrase_d869680cdaf7",
+      "text": "请听语境并输入汉字：花，花朵的花。"
+    },
+    {
+      "id": "learn_phrase_1bc60104f1a2",
+      "text": "请听语境并输入汉字：画，画画的画。"
+    },
+    {
+      "id": "learn_phrase_14eb4d6de18f",
+      "text": "请听语境并输入汉字：鱼，小鱼的鱼。"
+    },
+    {
+      "id": "learn_phrase_5750761c5fa4",
+      "text": "请听语境并输入汉字：雨，下雨的雨。"
+    },
+    {
+      "id": "learn_phrase_5cb78e108b47",
+      "text": "请听语境并输入汉字：绿，绿色的绿。"
+    },
+    {
+      "id": "learn_phrase_95239db7bc25",
+      "text": "请听语境并输入汉字：雪，雪花的雪。"
+    },
+    {
+      "id": "learn_title_friendship_1",
+      "text": "庆典采购员。"
+    },
+    {
+      "id": "learn_phrase_b100bd487246",
+      "text": "先准备2朵花，再加两朵。已有1朵，先算共需多少，再算还缺多少。"
+    },
+    {
+      "id": "learn_phrase_5b6152bc8102",
+      "text": "先算需要的总数，再减去已经准备好的数量。"
+    },
+    {
+      "id": "learn_phrase_07c1de7e9ba9",
+      "text": "每位朋友的花都准备好了，大家一起布置庆典。"
+    },
+    {
+      "id": "learn_phrase_6d4a71d80868",
+      "text": "先准备3朵花，再加两朵。已有2朵，先算共需多少，再算还缺多少。"
+    },
+    {
+      "id": "learn_phrase_6a9e1f8db3e2",
+      "text": "3位朋友，每人3朵花。已有1朵，先算共需多少，再算还缺多少。"
+    },
+    {
+      "id": "learn_phrase_d2641ddda4ce",
+      "text": "4位朋友，每人3朵花。已有2朵，先算共需多少，再算还缺多少。"
+    },
+    {
+      "id": "learn_phrase_0fe008592704",
+      "text": "4位朋友，每人2朵花。已有1朵，先算共需多少，再算还缺多少。"
+    },
+    {
+      "id": "learn_phrase_cbb85a755286",
+      "text": "5位朋友，每人2朵花。已有2朵，先算共需多少，再算还缺多少。"
+    },
+    {
+      "id": "learn_phrase_79662afd0bcc",
+      "text": "先准备3朵花，再加两朵。已有1朵，先算共需多少，再算还缺多少。"
+    },
+    {
+      "id": "learn_phrase_32e729cbe3e4",
+      "text": "先准备4朵花，再加两朵。已有2朵，先算共需多少，再算还缺多少。"
+    },
+    {
+      "id": "learn_phrase_813cf6213ffb",
+      "text": "4位朋友，每人3朵花。已有1朵，先算共需多少，再算还缺多少。"
+    },
+    {
+      "id": "learn_phrase_27817179fbea",
+      "text": "5位朋友，每人3朵花。已有2朵，先算共需多少，再算还缺多少。"
+    },
+    {
+      "id": "learn_phrase_7ac9103eeff1",
+      "text": "5位朋友，每人2朵花。已有1朵，先算共需多少，再算还缺多少。"
+    },
+    {
+      "id": "learn_phrase_b64f307767e1",
+      "text": "6位朋友，每人2朵花。已有2朵，先算共需多少，再算还缺多少。"
+    },
+    {
+      "id": "learn_phrase_93ec3d98f321",
+      "text": "先准备4朵花，再加两朵。已有1朵，先算共需多少，再算还缺多少。"
+    },
+    {
+      "id": "learn_phrase_db17546ca1f5",
+      "text": "先准备5朵花，再加两朵。已有2朵，先算共需多少，再算还缺多少。"
+    },
+    {
+      "id": "learn_phrase_cc48622aa0dd",
+      "text": "5位朋友，每人3朵花。已有1朵，先算共需多少，再算还缺多少。"
+    },
+    {
+      "id": "learn_phrase_67fca70e45b1",
+      "text": "6位朋友，每人3朵花。已有2朵，先算共需多少，再算还缺多少。"
+    },
+    {
+      "id": "learn_phrase_03f2d8b6ebd6",
+      "text": "6位朋友，每人2朵花。已有1朵，先算共需多少，再算还缺多少。"
+    },
+    {
+      "id": "learn_phrase_8214707d31d3",
+      "text": "7位朋友，每人2朵花。已有2朵，先算共需多少，再算还缺多少。"
+    },
+    {
+      "id": "learn_title_friendship_2",
+      "text": "邀请信工坊。"
+    },
+    {
+      "id": "learn_phrase_7347f1314486",
+      "text": "给朋友的邀请信，请输入：你好先拼音选字，最后单独检查整句话。"
+    },
+    {
+      "id": "learn_phrase_eac71752dda7",
+      "text": "邀请信的这一行写好了，伙伴读到了你的心意。"
+    },
+    {
+      "id": "learn_phrase_d2c5c24134be",
+      "text": "给朋友的邀请信，请输入：朋友先拼音选字，最后单独检查整句话。"
+    },
+    {
+      "id": "teach_word_d1fe501cc662",
+      "text": "欢迎你来玩。"
+    },
+    {
+      "id": "learn_phrase_8c6bb5e0c43f",
+      "text": "给朋友的邀请信，请输入：欢迎你来玩先拼音选字，最后单独检查整句话。"
+    },
+    {
+      "id": "teach_word_bc69a4aa2f55",
+      "text": "明天来玩。"
+    },
+    {
+      "id": "learn_phrase_4115acd40566",
+      "text": "给朋友的邀请信，请输入：明天来玩先拼音选字，最后单独检查整句话。"
+    },
+    {
+      "id": "teach_word_c8cd920c7069",
+      "text": "欢迎你来玩。。"
+    },
+    {
+      "id": "learn_phrase_3f0ff2dae33e",
+      "text": "给朋友的邀请信，请输入：欢迎你来玩。先拼音选字，最后单独检查整句话。"
+    },
+    {
+      "id": "teach_word_c7255f821399",
+      "text": "请你来玩。。"
+    },
+    {
+      "id": "learn_phrase_1485321332b0",
+      "text": "给朋友的邀请信，请输入：请你来玩。先拼音选字，最后单独检查整句话。"
+    },
+    {
+      "id": "teach_word_82d1d861f7f6",
+      "text": "欢迎你。"
+    },
+    {
+      "id": "learn_phrase_6dcabb4fa229",
+      "text": "给朋友的邀请信，请输入：欢迎你先拼音选字，最后单独检查整句话。"
+    },
+    {
+      "id": "teach_word_9b1898d54d25",
+      "text": "你来玩。"
+    },
+    {
+      "id": "learn_phrase_8c18c1a82fcc",
+      "text": "给朋友的邀请信，请输入：你来玩先拼音选字，最后单独检查整句话。"
+    },
+    {
+      "id": "teach_word_0717483e5fc6",
+      "text": "朋友你好。"
+    },
+    {
+      "id": "learn_phrase_69db7a609a55",
+      "text": "给朋友的邀请信，请输入：朋友你好先拼音选字，最后单独检查整句话。"
+    },
+    {
+      "id": "teach_word_a511d35812fb",
+      "text": "欢迎朋友。"
+    },
+    {
+      "id": "learn_phrase_77b7dece34a2",
+      "text": "给朋友的邀请信，请输入：欢迎朋友先拼音选字，最后单独检查整句话。"
+    },
+    {
+      "id": "teach_word_f1eed0bf01fa",
+      "text": "朋友你好。。"
+    },
+    {
+      "id": "learn_phrase_83ea1fcc28f6",
+      "text": "给朋友的邀请信，请输入：朋友你好。先拼音选字，最后单独检查整句话。"
+    },
+    {
+      "id": "teach_word_1c0bed1c9ad9",
+      "text": "你好朋友。。"
+    },
+    {
+      "id": "learn_phrase_acbc5e29e700",
+      "text": "给朋友的邀请信，请输入：你好朋友。先拼音选字，最后单独检查整句话。"
+    },
+    {
+      "id": "teach_word_c19e3f8fcad3",
+      "text": "来玩。"
+    },
+    {
+      "id": "learn_phrase_12e73be953e4",
+      "text": "给朋友的邀请信，请输入：来玩先拼音选字，最后单独检查整句话。"
+    },
+    {
+      "id": "teach_word_bad1a12ea72b",
+      "text": "请来玩。"
+    },
+    {
+      "id": "learn_phrase_f05aa40bd42e",
+      "text": "给朋友的邀请信，请输入：请来玩先拼音选字，最后单独检查整句话。"
+    },
+    {
+      "id": "teach_word_d9db8767d16b",
+      "text": "请你来玩。"
+    },
+    {
+      "id": "learn_phrase_2ccc6b211276",
+      "text": "给朋友的邀请信，请输入：请你来玩先拼音选字，最后单独检查整句话。"
+    },
+    {
+      "id": "teach_word_24c6445970ef",
+      "text": "明天来玩。。"
+    },
+    {
+      "id": "learn_phrase_69690a4fe840",
+      "text": "给朋友的邀请信，请输入：明天来玩。先拼音选字，最后单独检查整句话。"
+    },
+    {
+      "id": "teach_word_8ee2fcc11142",
+      "text": "欢迎朋友。。"
+    },
+    {
+      "id": "learn_phrase_b7fc44080702",
+      "text": "给朋友的邀请信，请输入：欢迎朋友。先拼音选字，最后单独检查整句话。"
+    },
+    {
+      "id": "learn_title_friendship_3",
+      "text": "王国智慧庆典。"
+    },
+    {
+      "id": "learn_phrase_02c8e1aa5363",
+      "text": "庆典已有5个杯子，再加3个，一共有多少个？"
+    },
+    {
+      "id": "learn_phrase_c38b28a54805",
+      "text": "先听清是合起来，还是每组一样多，再计算。"
+    },
+    {
+      "id": "learn_phrase_bb4c4ce6fd0b",
+      "text": "庆典物资准备完成，接着去修复路牌。"
+    },
+    {
+      "id": "learn_phrase_00dd56f9ec58",
+      "text": "庆典已有6个杯子，再加3个，一共有多少个？"
+    },
+    {
+      "id": "learn_phrase_42e467993b28",
+      "text": "庆典已有18个杯子，再加7个，一共有多少个？"
+    },
+    {
+      "id": "learn_phrase_44136de01860",
+      "text": "庆典已有19个杯子，再加7个，一共有多少个？"
+    },
+    {
+      "id": "learn_phrase_bbd50927ceb3",
+      "text": "6张桌子，每桌4个杯子，需要几个杯子？"
+    },
+    {
+      "id": "learn_phrase_8779037e01f3",
+      "text": "7张桌子，每桌4个杯子，需要几个杯子？"
+    },
+    {
+      "id": "teach_word_30c72efba567",
+      "text": "你好朋友。"
+    },
+    {
+      "id": "learn_phrase_2bc22e55a760",
+      "text": "给朋友的邀请信，请输入：你好朋友先拼音选字，最后单独检查整句话。"
+    },
+    {
+      "id": "learn_digits",
+      "text": "累计次数按数位读出："
     }
   ]
 }

@@ -24,3 +24,9 @@ Tools/generate_doubao_voice.py 使用火山引擎官方 HTTP Chunked API。维�
 该脚本可能产生服务费用，仅在维护者明确运行且有凭证时请求。本次未提供豆包凭证，未调用其合成服务，未验证豆包端到端输出。
 
 来源：Microsoft Speech 音色列表、rany2/edge-tts 项目、火山引擎文档 https://www.volcengine.com/docs/6561/1598757。
+
+## 智慧探险教学素材
+
+教学示范以中文音节、汉字或词语为合成文本，不把拉丁拼音直接当 TTS 文本。teach_ 资源固定晓晓/原速，不随旁白选择和语速变化；题干、键名、候选释义仍使用玩家所选音色。原始文本、提供者和人工听审状态见 LearningPronunciationReview.json。所有条目目前仍标为 pending-human-listening-review，尚未获得专业发音审校或教学效果验收。
+
+新增文案后先更新目录，再运行自然配音生成和 Generate-Voice.ps1。-MissingOnly 仅适用于新增且已存在音频文本未改动的短语；修改已有文本需重新生成对应备用音频。临时自然语音写入 Temp/VoiceGeneration，避免把 .part 导入资源。

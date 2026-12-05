@@ -626,6 +626,5431 @@ MonoBehaviour:
       - friendship_song_2
       clues: []
       answer: 0
+  lessons:
+  - id: advanced-forest-1
+    region: forest
+    title: learn_title_forest_1
+    description: learn_phrase_056935125caa
+    rounds:
+    - track: 0
+      variants:
+      - id: advanced-forest-1-r1-t0-s0
+        prompt: learn_phrase_2577906f7207
+        hint: learn_phrase_a9376162c235
+        feedback: learn_phrase_972d263dec00
+        model: 
+        answer: 5
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 0
+          left: 2
+          right: 3
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-1-r1-t0-s1
+        prompt: learn_phrase_463e73c51032
+        hint: learn_phrase_6b069a3743da
+        feedback: learn_phrase_972d263dec00
+        model: 
+        answer: 6
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 0
+          left: 3
+          right: 3
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-1-r1-t1-s0
+        prompt: learn_phrase_0d3936cdb89a
+        hint: learn_phrase_85d55358f065
+        feedback: learn_phrase_972d263dec00
+        model: 
+        answer: 12
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 0
+          left: 7
+          right: 5
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-1-r1-t1-s1
+        prompt: learn_phrase_2d852877f750
+        hint: learn_phrase_7c8f48d99bfb
+        feedback: learn_phrase_972d263dec00
+        model: 
+        answer: 13
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 0
+          left: 8
+          right: 5
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-1-r1-t2-s0
+        prompt: learn_phrase_6656c9684801
+        hint: learn_phrase_486a16625f1c
+        feedback: learn_phrase_972d263dec00
+        model: 
+        answer: 42
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 0
+          left: 24
+          right: 18
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-1-r1-t2-s1
+        prompt: learn_phrase_432db0293395
+        hint: learn_phrase_6b2017c9b731
+        feedback: learn_phrase_972d263dec00
+        model: 
+        answer: 43
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 0
+          left: 25
+          right: 18
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+    - track: 0
+      variants:
+      - id: advanced-forest-1-r2-t0-s0
+        prompt: learn_phrase_463e73c51032
+        hint: learn_phrase_6b069a3743da
+        feedback: learn_phrase_972d263dec00
+        model: 
+        answer: 6
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 0
+          left: 3
+          right: 3
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-1-r2-t0-s1
+        prompt: learn_phrase_be9cd9484b03
+        hint: learn_phrase_3b8076455e36
+        feedback: learn_phrase_972d263dec00
+        model: 
+        answer: 7
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 0
+          left: 4
+          right: 3
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-1-r2-t1-s0
+        prompt: learn_phrase_2d852877f750
+        hint: learn_phrase_7c8f48d99bfb
+        feedback: learn_phrase_972d263dec00
+        model: 
+        answer: 13
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 0
+          left: 8
+          right: 5
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-1-r2-t1-s1
+        prompt: learn_phrase_851b0f6fc42c
+        hint: learn_phrase_9c239464520a
+        feedback: learn_phrase_972d263dec00
+        model: 
+        answer: 14
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 0
+          left: 9
+          right: 5
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-1-r2-t2-s0
+        prompt: learn_phrase_432db0293395
+        hint: learn_phrase_6b2017c9b731
+        feedback: learn_phrase_972d263dec00
+        model: 
+        answer: 43
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 0
+          left: 25
+          right: 18
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-1-r2-t2-s1
+        prompt: learn_phrase_3fede83db168
+        hint: learn_phrase_42819056c1cd
+        feedback: learn_phrase_972d263dec00
+        model: 
+        answer: 44
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 0
+          left: 26
+          right: 18
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+    - track: 0
+      variants:
+      - id: advanced-forest-1-r3-t0-s0
+        prompt: learn_phrase_be9cd9484b03
+        hint: learn_phrase_3b8076455e36
+        feedback: learn_phrase_972d263dec00
+        model: 
+        answer: 7
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 0
+          left: 4
+          right: 3
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-1-r3-t0-s1
+        prompt: learn_phrase_dd0a5cff9a40
+        hint: learn_phrase_ba936148d106
+        feedback: learn_phrase_972d263dec00
+        model: 
+        answer: 8
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 0
+          left: 5
+          right: 3
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-1-r3-t1-s0
+        prompt: learn_phrase_851b0f6fc42c
+        hint: learn_phrase_9c239464520a
+        feedback: learn_phrase_972d263dec00
+        model: 
+        answer: 14
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 0
+          left: 9
+          right: 5
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-1-r3-t1-s1
+        prompt: learn_phrase_d9db0837aa5a
+        hint: learn_phrase_e9cc55f7c088
+        feedback: learn_phrase_972d263dec00
+        model: 
+        answer: 15
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 0
+          left: 10
+          right: 5
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-1-r3-t2-s0
+        prompt: learn_phrase_3fede83db168
+        hint: learn_phrase_42819056c1cd
+        feedback: learn_phrase_972d263dec00
+        model: 
+        answer: 44
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 0
+          left: 26
+          right: 18
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-1-r3-t2-s1
+        prompt: learn_phrase_19328798c5a3
+        hint: learn_phrase_aabbb5630b21
+        feedback: learn_phrase_972d263dec00
+        model: 
+        answer: 45
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 0
+          left: 27
+          right: 18
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+  - id: advanced-forest-2
+    region: forest
+    title: learn_title_forest_2
+    description: learn_phrase_056935125caa
+    rounds:
+    - track: 0
+      variants:
+      - id: advanced-forest-2-r1-t0-s0
+        prompt: learn_phrase_1cc91c38b942
+        hint: learn_phrase_bc1c43a14ff4
+        feedback: learn_phrase_6639f1bc6804
+        model: 
+        answer: 5
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 3
+          right: 2
+          usePrevious: 0
+        - operation: 1
+          left: 10
+          right: 5
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-2-r1-t0-s1
+        prompt: learn_phrase_74157192a936
+        hint: learn_phrase_9d41239bc987
+        feedback: learn_phrase_6639f1bc6804
+        model: 
+        answer: 4
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 4
+          right: 2
+          usePrevious: 0
+        - operation: 1
+          left: 10
+          right: 6
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-2-r1-t1-s0
+        prompt: learn_phrase_c66c064acb54
+        hint: learn_phrase_a5874aa91d90
+        feedback: learn_phrase_6639f1bc6804
+        model: 
+        answer: 8
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 7
+          right: 5
+          usePrevious: 0
+        - operation: 1
+          left: 20
+          right: 12
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-2-r1-t1-s1
+        prompt: learn_phrase_10c28b541942
+        hint: learn_phrase_6b9ddd6631ab
+        feedback: learn_phrase_6639f1bc6804
+        model: 
+        answer: 7
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 8
+          right: 5
+          usePrevious: 0
+        - operation: 1
+          left: 20
+          right: 13
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-2-r1-t2-s0
+        prompt: learn_phrase_363ef00ed65e
+        hint: learn_phrase_946a3371ee29
+        feedback: learn_phrase_6639f1bc6804
+        model: 
+        answer: 9
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 23
+          right: 18
+          usePrevious: 0
+        - operation: 1
+          left: 50
+          right: 41
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-2-r1-t2-s1
+        prompt: learn_phrase_2818a9634aa4
+        hint: learn_phrase_4000e54cdf47
+        feedback: learn_phrase_6639f1bc6804
+        model: 
+        answer: 8
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 24
+          right: 18
+          usePrevious: 0
+        - operation: 1
+          left: 50
+          right: 42
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+    - track: 0
+      variants:
+      - id: advanced-forest-2-r2-t0-s0
+        prompt: learn_phrase_74157192a936
+        hint: learn_phrase_9d41239bc987
+        feedback: learn_phrase_6639f1bc6804
+        model: 
+        answer: 4
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 4
+          right: 2
+          usePrevious: 0
+        - operation: 1
+          left: 10
+          right: 6
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-2-r2-t0-s1
+        prompt: learn_phrase_6382a9c7eba2
+        hint: learn_phrase_5d36f88c7f83
+        feedback: learn_phrase_6639f1bc6804
+        model: 
+        answer: 3
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 5
+          right: 2
+          usePrevious: 0
+        - operation: 1
+          left: 10
+          right: 7
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-2-r2-t1-s0
+        prompt: learn_phrase_10c28b541942
+        hint: learn_phrase_6b9ddd6631ab
+        feedback: learn_phrase_6639f1bc6804
+        model: 
+        answer: 7
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 8
+          right: 5
+          usePrevious: 0
+        - operation: 1
+          left: 20
+          right: 13
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-2-r2-t1-s1
+        prompt: learn_phrase_6a3ef318b3e2
+        hint: learn_phrase_461caecc1f0c
+        feedback: learn_phrase_6639f1bc6804
+        model: 
+        answer: 6
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 9
+          right: 5
+          usePrevious: 0
+        - operation: 1
+          left: 20
+          right: 14
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-2-r2-t2-s0
+        prompt: learn_phrase_2818a9634aa4
+        hint: learn_phrase_4000e54cdf47
+        feedback: learn_phrase_6639f1bc6804
+        model: 
+        answer: 8
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 24
+          right: 18
+          usePrevious: 0
+        - operation: 1
+          left: 50
+          right: 42
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-2-r2-t2-s1
+        prompt: learn_phrase_f30581083b4e
+        hint: learn_phrase_330324ea99ed
+        feedback: learn_phrase_6639f1bc6804
+        model: 
+        answer: 7
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 25
+          right: 18
+          usePrevious: 0
+        - operation: 1
+          left: 50
+          right: 43
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+    - track: 0
+      variants:
+      - id: advanced-forest-2-r3-t0-s0
+        prompt: learn_phrase_6382a9c7eba2
+        hint: learn_phrase_5d36f88c7f83
+        feedback: learn_phrase_6639f1bc6804
+        model: 
+        answer: 3
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 5
+          right: 2
+          usePrevious: 0
+        - operation: 1
+          left: 10
+          right: 7
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-2-r3-t0-s1
+        prompt: learn_phrase_caf6f7dbc708
+        hint: learn_phrase_111f8b12386b
+        feedback: learn_phrase_6639f1bc6804
+        model: 
+        answer: 2
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 6
+          right: 2
+          usePrevious: 0
+        - operation: 1
+          left: 10
+          right: 8
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-2-r3-t1-s0
+        prompt: learn_phrase_6a3ef318b3e2
+        hint: learn_phrase_461caecc1f0c
+        feedback: learn_phrase_6639f1bc6804
+        model: 
+        answer: 6
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 9
+          right: 5
+          usePrevious: 0
+        - operation: 1
+          left: 20
+          right: 14
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-2-r3-t1-s1
+        prompt: learn_phrase_885694a3f806
+        hint: learn_phrase_92a0cdf9f168
+        feedback: learn_phrase_6639f1bc6804
+        model: 
+        answer: 5
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 10
+          right: 5
+          usePrevious: 0
+        - operation: 1
+          left: 20
+          right: 15
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-2-r3-t2-s0
+        prompt: learn_phrase_f30581083b4e
+        hint: learn_phrase_330324ea99ed
+        feedback: learn_phrase_6639f1bc6804
+        model: 
+        answer: 7
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 25
+          right: 18
+          usePrevious: 0
+        - operation: 1
+          left: 50
+          right: 43
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-2-r3-t2-s1
+        prompt: learn_phrase_c6cd95be5cf1
+        hint: learn_phrase_5fe4868d68e9
+        feedback: learn_phrase_6639f1bc6804
+        model: 
+        answer: 6
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 26
+          right: 18
+          usePrevious: 0
+        - operation: 1
+          left: 50
+          right: 44
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+  - id: advanced-forest-3
+    region: forest
+    title: learn_title_forest_3
+    description: learn_phrase_056935125caa
+    rounds:
+    - track: 1
+      variants:
+      - id: advanced-forest-3-r1-t0-s0
+        prompt: learn_phrase_33808938811b
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_74b60a85315a
+        model: teach_word_e5a0c7489da9
+        answer: xiao3 niao3
+        marked: "xi\u01CEo ni\u01CEo"
+        version: 1
+        kind: 1
+        syllables:
+        - xiao3
+        - niao3
+        examples:
+        - teach_xiao3
+        - teach_niao3
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-3-r1-t0-s1
+        prompt: learn_phrase_f1a003bf74d7
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_74b60a85315a
+        model: teach_shui3
+        answer: shui3
+        marked: "shu\u01D0"
+        version: 1
+        kind: 1
+        syllables:
+        - shui3
+        examples:
+        - teach_shui3
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-3-r1-t1-s0
+        prompt: learn_phrase_1b3843671261
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_74b60a85315a
+        model: teach_word_4e3cc68f0ac3
+        answer: tian1 kong1
+        marked: "ti\u0101n k\u014Dng"
+        version: 1
+        kind: 1
+        syllables:
+        - tian1
+        - kong1
+        examples:
+        - teach_tian1
+        - teach_kong1
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-3-r1-t1-s1
+        prompt: learn_phrase_2ad50671632c
+        hint: learn_phrase_f6ab79677b79
+        feedback: learn_phrase_74b60a85315a
+        model: teach_word_7db07b05c3b6
+        answer: bai2 yun2
+        marked: "b\xE1i y\xFAn"
+        version: 1
+        kind: 1
+        syllables:
+        - bai2
+        - yun2
+        examples:
+        - teach_bai2
+        - teach_yun2
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-3-r1-t2-s0
+        prompt: learn_phrase_9dfebeae4e83
+        hint: learn_phrase_e07a5cca14c6
+        feedback: learn_phrase_74b60a85315a
+        model: teach_word_d299ecd0598c
+        answer: nv3 hai2
+        marked: "n\u01DA h\xE1i"
+        version: 1
+        kind: 1
+        syllables:
+        - nv3
+        - hai2
+        examples:
+        - teach_nv3
+        - teach_hai2
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-3-r1-t2-s1
+        prompt: learn_phrase_cddb5851fb3b
+        hint: learn_phrase_e07a5cca14c6
+        feedback: learn_phrase_74b60a85315a
+        model: teach_word_201c769dc8ca
+        answer: lv4 se4
+        marked: "l\u01DC s\xE8"
+        version: 1
+        kind: 1
+        syllables:
+        - lv4
+        - se4
+        examples:
+        - teach_lv4
+        - teach_se4
+        calculation: []
+        initial: 
+        requireEdit: 0
+    - track: 1
+      variants:
+      - id: advanced-forest-3-r2-t0-s0
+        prompt: learn_phrase_b70394a9eeb2
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_74b60a85315a
+        model: teach_word_edb0630047f2
+        answer: da4 shu4
+        marked: "d\xE0 sh\xF9"
+        version: 1
+        kind: 1
+        syllables:
+        - da4
+        - shu4
+        examples:
+        - teach_da4
+        - teach_shu4
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-3-r2-t0-s1
+        prompt: learn_phrase_9dfebeae4e83
+        hint: learn_phrase_e07a5cca14c6
+        feedback: learn_phrase_74b60a85315a
+        model: teach_word_d299ecd0598c
+        answer: nv3 hai2
+        marked: "n\u01DA h\xE1i"
+        version: 1
+        kind: 1
+        syllables:
+        - nv3
+        - hai2
+        examples:
+        - teach_nv3
+        - teach_hai2
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-3-r2-t1-s0
+        prompt: learn_phrase_2ad50671632c
+        hint: learn_phrase_f6ab79677b79
+        feedback: learn_phrase_74b60a85315a
+        model: teach_word_7db07b05c3b6
+        answer: bai2 yun2
+        marked: "b\xE1i y\xFAn"
+        version: 1
+        kind: 1
+        syllables:
+        - bai2
+        - yun2
+        examples:
+        - teach_bai2
+        - teach_yun2
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-3-r2-t1-s1
+        prompt: learn_phrase_a405bc783d8f
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_74b60a85315a
+        model: teach_feng1
+        answer: feng1
+        marked: "f\u0113ng"
+        version: 1
+        kind: 1
+        syllables:
+        - feng1
+        examples:
+        - teach_feng1
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-3-r2-t2-s0
+        prompt: learn_phrase_cddb5851fb3b
+        hint: learn_phrase_e07a5cca14c6
+        feedback: learn_phrase_74b60a85315a
+        model: teach_word_201c769dc8ca
+        answer: lv4 se4
+        marked: "l\u01DC s\xE8"
+        version: 1
+        kind: 1
+        syllables:
+        - lv4
+        - se4
+        examples:
+        - teach_lv4
+        - teach_se4
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-3-r2-t2-s1
+        prompt: learn_phrase_c47882192acc
+        hint: learn_phrase_f6ab79677b79
+        feedback: learn_phrase_74b60a85315a
+        model: teach_qu4
+        answer: qu4
+        marked: "q\xF9"
+        version: 1
+        kind: 1
+        syllables:
+        - qu4
+        examples:
+        - teach_qu4
+        calculation: []
+        initial: 
+        requireEdit: 0
+    - track: 1
+      variants:
+      - id: advanced-forest-3-r3-t0-s0
+        prompt: learn_phrase_073832a7c7b5
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_74b60a85315a
+        model: teach_word_bb865361bc13
+        answer: xiao3 niu2
+        marked: "xi\u01CEo ni\xFA"
+        version: 1
+        kind: 1
+        syllables:
+        - xiao3
+        - niu2
+        examples:
+        - teach_xiao3
+        - teach_niu2
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-3-r3-t0-s1
+        prompt: learn_phrase_702691356f0c
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_74b60a85315a
+        model: teach_word_d5fc1d45654e
+        answer: peng2 you5
+        marked: "p\xE9ng you"
+        version: 1
+        kind: 1
+        syllables:
+        - peng2
+        - you5
+        examples:
+        - teach_peng2
+        - teach_you5
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-3-r3-t1-s0
+        prompt: learn_phrase_0ba5a7f1c15e
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_74b60a85315a
+        model: teach_word_991ab402c42c
+        answer: xing1 guang1
+        marked: "x\u012Bng gu\u0101ng"
+        version: 1
+        kind: 1
+        syllables:
+        - xing1
+        - guang1
+        examples:
+        - teach_xing1
+        - teach_guang1
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-3-r3-t1-s1
+        prompt: learn_phrase_6bf53938552e
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_74b60a85315a
+        model: teach_ma1
+        answer: ma1
+        marked: "m\u0101"
+        version: 1
+        kind: 1
+        syllables:
+        - ma1
+        examples:
+        - teach_ma1
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-3-r3-t2-s0
+        prompt: learn_phrase_0d2c133351d2
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_74b60a85315a
+        model: teach_word_55626199f88b
+        answer: xi1 an1
+        marked: "X\u012B\u2019\u0101n"
+        version: 1
+        kind: 1
+        syllables:
+        - xi1
+        - an1
+        examples:
+        - teach_xi1
+        - teach_an1
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-forest-3-r3-t2-s1
+        prompt: learn_phrase_073832a7c7b5
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_74b60a85315a
+        model: teach_word_bb865361bc13
+        answer: xiao3 niu2
+        marked: "xi\u01CEo ni\xFA"
+        version: 1
+        kind: 1
+        syllables:
+        - xiao3
+        - niu2
+        examples:
+        - teach_xiao3
+        - teach_niu2
+        calculation: []
+        initial: 
+        requireEdit: 0
+  - id: advanced-music-1
+    region: music
+    title: learn_title_music_1
+    description: learn_phrase_056935125caa
+    rounds:
+    - track: 0
+      variants:
+      - id: advanced-music-1-r1-t0-s0
+        prompt: learn_phrase_556b63b43a79
+        hint: learn_phrase_8364555262e0
+        feedback: learn_phrase_3ddbb0561c97
+        model: 
+        answer: 4
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 0
+          left: 2
+          right: 2
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-1-r1-t0-s1
+        prompt: learn_phrase_8e425c6ec26d
+        hint: learn_phrase_79151c5b7976
+        feedback: learn_phrase_3ddbb0561c97
+        model: 
+        answer: 6
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 0
+          left: 3
+          right: 3
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-1-r1-t1-s0
+        prompt: learn_phrase_2db7c28b24fd
+        hint: learn_phrase_b6922317b8f7
+        feedback: learn_phrase_3ddbb0561c97
+        model: 
+        answer: 6
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 2
+          left: 3
+          right: 2
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-1-r1-t1-s1
+        prompt: learn_phrase_d543b052a966
+        hint: learn_phrase_692169b6fefd
+        feedback: learn_phrase_3ddbb0561c97
+        model: 
+        answer: 9
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 2
+          left: 3
+          right: 3
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-1-r1-t2-s0
+        prompt: learn_phrase_e2cd856c5bff
+        hint: learn_phrase_379166c04628
+        feedback: learn_phrase_3ddbb0561c97
+        model: 
+        answer: 8
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 2
+          left: 4
+          right: 2
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-1-r1-t2-s1
+        prompt: learn_phrase_d40ed635be94
+        hint: learn_phrase_b57daab93811
+        feedback: learn_phrase_3ddbb0561c97
+        model: 
+        answer: 12
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 2
+          left: 4
+          right: 3
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+    - track: 0
+      variants:
+      - id: advanced-music-1-r2-t0-s0
+        prompt: learn_phrase_8e425c6ec26d
+        hint: learn_phrase_79151c5b7976
+        feedback: learn_phrase_3ddbb0561c97
+        model: 
+        answer: 6
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 0
+          left: 3
+          right: 3
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-1-r2-t0-s1
+        prompt: learn_phrase_35056d19e46b
+        hint: learn_phrase_a9a2fb8567e9
+        feedback: learn_phrase_3ddbb0561c97
+        model: 
+        answer: 8
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 0
+          left: 4
+          right: 4
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-1-r2-t1-s0
+        prompt: learn_phrase_d543b052a966
+        hint: learn_phrase_692169b6fefd
+        feedback: learn_phrase_3ddbb0561c97
+        model: 
+        answer: 9
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 2
+          left: 3
+          right: 3
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-1-r2-t1-s1
+        prompt: learn_phrase_a3e5bc52f2cf
+        hint: learn_phrase_1186cc966856
+        feedback: learn_phrase_3ddbb0561c97
+        model: 
+        answer: 12
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 2
+          left: 3
+          right: 4
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-1-r2-t2-s0
+        prompt: learn_phrase_d40ed635be94
+        hint: learn_phrase_b57daab93811
+        feedback: learn_phrase_3ddbb0561c97
+        model: 
+        answer: 12
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 2
+          left: 4
+          right: 3
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-1-r2-t2-s1
+        prompt: learn_phrase_e56df494a3a4
+        hint: learn_phrase_2d3cf4d2e286
+        feedback: learn_phrase_3ddbb0561c97
+        model: 
+        answer: 16
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 2
+          left: 4
+          right: 4
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+    - track: 0
+      variants:
+      - id: advanced-music-1-r3-t0-s0
+        prompt: learn_phrase_35056d19e46b
+        hint: learn_phrase_a9a2fb8567e9
+        feedback: learn_phrase_3ddbb0561c97
+        model: 
+        answer: 8
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 0
+          left: 4
+          right: 4
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-1-r3-t0-s1
+        prompt: learn_phrase_317aee7bd34a
+        hint: learn_phrase_5fc341b69bbf
+        feedback: learn_phrase_3ddbb0561c97
+        model: 
+        answer: 10
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 0
+          left: 5
+          right: 5
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-1-r3-t1-s0
+        prompt: learn_phrase_a3e5bc52f2cf
+        hint: learn_phrase_1186cc966856
+        feedback: learn_phrase_3ddbb0561c97
+        model: 
+        answer: 12
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 2
+          left: 3
+          right: 4
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-1-r3-t1-s1
+        prompt: learn_phrase_ab3b5e7118c5
+        hint: learn_phrase_f631a427c1f7
+        feedback: learn_phrase_3ddbb0561c97
+        model: 
+        answer: 15
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 2
+          left: 3
+          right: 5
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-1-r3-t2-s0
+        prompt: learn_phrase_e56df494a3a4
+        hint: learn_phrase_2d3cf4d2e286
+        feedback: learn_phrase_3ddbb0561c97
+        model: 
+        answer: 16
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 2
+          left: 4
+          right: 4
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-1-r3-t2-s1
+        prompt: learn_phrase_3865b20e2587
+        hint: learn_phrase_043b3ef395f1
+        feedback: learn_phrase_3ddbb0561c97
+        model: 
+        answer: 20
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 2
+          left: 4
+          right: 5
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+  - id: advanced-music-2
+    region: music
+    title: learn_title_music_2
+    description: learn_phrase_056935125caa
+    rounds:
+    - track: 1
+      variants:
+      - id: advanced-music-2-r1-t0-s0
+        prompt: learn_phrase_6bf53938552e
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_331a78aeec60
+        model: teach_ma1
+        answer: ma1
+        marked: "m\u0101"
+        version: 1
+        kind: 1
+        syllables:
+        - ma1
+        examples:
+        - teach_part_m
+        - teach_part_a
+        - teach_ma1
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-2-r1-t0-s1
+        prompt: learn_phrase_4e679fb1bbe7
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_331a78aeec60
+        model: teach_mi3
+        answer: mi3
+        marked: "m\u01D0"
+        version: 1
+        kind: 1
+        syllables:
+        - mi3
+        examples:
+        - teach_mi3
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-2-r1-t1-s0
+        prompt: learn_phrase_6befe91607a7
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_331a78aeec60
+        model: teach_ni3
+        answer: ni3
+        marked: "n\u01D0"
+        version: 1
+        kind: 1
+        syllables:
+        - ni3
+        examples:
+        - teach_ni3
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-2-r1-t1-s1
+        prompt: learn_phrase_33808938811b
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_331a78aeec60
+        model: teach_word_e5a0c7489da9
+        answer: xiao3 niao3
+        marked: "xi\u01CEo ni\u01CEo"
+        version: 1
+        kind: 1
+        syllables:
+        - xiao3
+        - niao3
+        examples:
+        - teach_xiao3
+        - teach_niao3
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-2-r1-t2-s0
+        prompt: learn_phrase_c47882192acc
+        hint: learn_phrase_f6ab79677b79
+        feedback: learn_phrase_331a78aeec60
+        model: teach_qu4
+        answer: qu4
+        marked: "q\xF9"
+        version: 1
+        kind: 1
+        syllables:
+        - qu4
+        examples:
+        - teach_qu4
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-2-r1-t2-s1
+        prompt: learn_phrase_95b021cef069
+        hint: learn_phrase_f6ab79677b79
+        feedback: learn_phrase_331a78aeec60
+        model: teach_yu3
+        answer: yu3
+        marked: "y\u01D4"
+        version: 1
+        kind: 1
+        syllables:
+        - yu3
+        examples:
+        - teach_yu3
+        calculation: []
+        initial: 
+        requireEdit: 0
+    - track: 1
+      variants:
+      - id: advanced-music-2-r2-t0-s0
+        prompt: learn_phrase_4e679fb1bbe7
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_331a78aeec60
+        model: teach_mi3
+        answer: mi3
+        marked: "m\u01D0"
+        version: 1
+        kind: 1
+        syllables:
+        - mi3
+        examples:
+        - teach_mi3
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-2-r2-t0-s1
+        prompt: learn_phrase_f4ab4e0a775a
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_331a78aeec60
+        model: teach_bo1
+        answer: bo1
+        marked: "b\u014D"
+        version: 1
+        kind: 1
+        syllables:
+        - bo1
+        examples:
+        - teach_bo1
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-2-r2-t1-s0
+        prompt: learn_phrase_f1a003bf74d7
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_331a78aeec60
+        model: teach_shui3
+        answer: shui3
+        marked: "shu\u01D0"
+        version: 1
+        kind: 1
+        syllables:
+        - shui3
+        examples:
+        - teach_shui3
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-2-r2-t1-s1
+        prompt: learn_phrase_e6cbd40f86ab
+        hint: learn_phrase_f6ab79677b79
+        feedback: learn_phrase_331a78aeec60
+        model: teach_word_e3b72fe3d055
+        answer: xue3 hua1
+        marked: "xu\u011B hu\u0101"
+        version: 1
+        kind: 1
+        syllables:
+        - xue3
+        - hua1
+        examples:
+        - teach_xue3
+        - teach_hua1
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-2-r2-t2-s0
+        prompt: learn_phrase_95b021cef069
+        hint: learn_phrase_f6ab79677b79
+        feedback: learn_phrase_331a78aeec60
+        model: teach_yu3
+        answer: yu3
+        marked: "y\u01D4"
+        version: 1
+        kind: 1
+        syllables:
+        - yu3
+        examples:
+        - teach_yu3
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-2-r2-t2-s1
+        prompt: learn_phrase_5c8606560ec4
+        hint: learn_phrase_f6ab79677b79
+        feedback: learn_phrase_331a78aeec60
+        model: teach_word_f9fed7220955
+        answer: ju1 zhu4
+        marked: "j\u016B zh\xF9"
+        version: 1
+        kind: 1
+        syllables:
+        - ju1
+        - zhu4
+        examples:
+        - teach_ju1
+        - teach_zhu4
+        calculation: []
+        initial: 
+        requireEdit: 0
+    - track: 1
+      variants:
+      - id: advanced-music-2-r3-t0-s0
+        prompt: learn_phrase_f4ab4e0a775a
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_331a78aeec60
+        model: teach_bo1
+        answer: bo1
+        marked: "b\u014D"
+        version: 1
+        kind: 1
+        syllables:
+        - bo1
+        examples:
+        - teach_bo1
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-2-r3-t0-s1
+        prompt: learn_phrase_6befe91607a7
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_331a78aeec60
+        model: teach_ni3
+        answer: ni3
+        marked: "n\u01D0"
+        version: 1
+        kind: 1
+        syllables:
+        - ni3
+        examples:
+        - teach_ni3
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-2-r3-t1-s0
+        prompt: learn_phrase_e6cbd40f86ab
+        hint: learn_phrase_f6ab79677b79
+        feedback: learn_phrase_331a78aeec60
+        model: teach_word_e3b72fe3d055
+        answer: xue3 hua1
+        marked: "xu\u011B hu\u0101"
+        version: 1
+        kind: 1
+        syllables:
+        - xue3
+        - hua1
+        examples:
+        - teach_xue3
+        - teach_hua1
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-2-r3-t1-s1
+        prompt: learn_phrase_b70394a9eeb2
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_331a78aeec60
+        model: teach_word_edb0630047f2
+        answer: da4 shu4
+        marked: "d\xE0 sh\xF9"
+        version: 1
+        kind: 1
+        syllables:
+        - da4
+        - shu4
+        examples:
+        - teach_da4
+        - teach_shu4
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-2-r3-t2-s0
+        prompt: learn_phrase_5c8606560ec4
+        hint: learn_phrase_f6ab79677b79
+        feedback: learn_phrase_331a78aeec60
+        model: teach_word_f9fed7220955
+        answer: ju1 zhu4
+        marked: "j\u016B zh\xF9"
+        version: 1
+        kind: 1
+        syllables:
+        - ju1
+        - zhu4
+        examples:
+        - teach_ju1
+        - teach_zhu4
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-2-r3-t2-s1
+        prompt: learn_phrase_0d2c133351d2
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_331a78aeec60
+        model: teach_word_55626199f88b
+        answer: xi1 an1
+        marked: "X\u012B\u2019\u0101n"
+        version: 1
+        kind: 1
+        syllables:
+        - xi1
+        - an1
+        examples:
+        - teach_xi1
+        - teach_an1
+        calculation: []
+        initial: 
+        requireEdit: 0
+  - id: advanced-music-3
+    region: music
+    title: learn_title_music_3
+    description: learn_phrase_056935125caa
+    rounds:
+    - track: 1
+      variants:
+      - id: advanced-music-3-r1-t0-s0
+        prompt: learn_phrase_b574c1917674
+        hint: learn_phrase_c0e8b5585ef7
+        feedback: learn_phrase_bb0c53967e3c
+        model: teach_ma1
+        answer: ma1
+        marked: "m\u0101"
+        version: 1
+        kind: 2
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-3-r1-t0-s1
+        prompt: learn_phrase_b574c1917674
+        hint: learn_phrase_c0e8b5585ef7
+        feedback: learn_phrase_bb0c53967e3c
+        model: teach_bo1
+        answer: bo1
+        marked: "b\u014D"
+        version: 1
+        kind: 2
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-3-r1-t1-s0
+        prompt: learn_phrase_b574c1917674
+        hint: learn_phrase_c0e8b5585ef7
+        feedback: learn_phrase_bb0c53967e3c
+        model: teach_ma4
+        answer: ma4
+        marked: "m\xE0"
+        version: 1
+        kind: 2
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-3-r1-t1-s1
+        prompt: learn_phrase_b574c1917674
+        hint: learn_phrase_c0e8b5585ef7
+        feedback: learn_phrase_bb0c53967e3c
+        model: teach_shi4
+        answer: shi4
+        marked: "sh\xEC"
+        version: 1
+        kind: 2
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-3-r1-t2-s0
+        prompt: learn_phrase_b574c1917674
+        hint: learn_phrase_c0e8b5585ef7
+        feedback: learn_phrase_bb0c53967e3c
+        model: teach_nv3
+        answer: nv3
+        marked: "n\u01DA"
+        version: 1
+        kind: 2
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-3-r1-t2-s1
+        prompt: learn_phrase_b574c1917674
+        hint: learn_phrase_c0e8b5585ef7
+        feedback: learn_phrase_bb0c53967e3c
+        model: teach_xiao3
+        answer: xiao3
+        marked: "xi\u01CEo"
+        version: 1
+        kind: 2
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+    - track: 1
+      variants:
+      - id: advanced-music-3-r2-t0-s0
+        prompt: learn_phrase_b574c1917674
+        hint: learn_phrase_c0e8b5585ef7
+        feedback: learn_phrase_bb0c53967e3c
+        model: teach_ma2
+        answer: ma2
+        marked: "m\xE1"
+        version: 1
+        kind: 2
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-3-r2-t0-s1
+        prompt: learn_phrase_b574c1917674
+        hint: learn_phrase_c0e8b5585ef7
+        feedback: learn_phrase_bb0c53967e3c
+        model: teach_he2
+        answer: he2
+        marked: "h\xE9"
+        version: 1
+        kind: 2
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-3-r2-t1-s0
+        prompt: learn_phrase_b574c1917674
+        hint: learn_phrase_c0e8b5585ef7
+        feedback: learn_phrase_bb0c53967e3c
+        model: teach_yu3
+        answer: yu3
+        marked: "y\u01D4"
+        version: 1
+        kind: 2
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-3-r2-t1-s1
+        prompt: learn_phrase_b574c1917674
+        hint: learn_phrase_c0e8b5585ef7
+        feedback: learn_phrase_bb0c53967e3c
+        model: teach_shui3
+        answer: shui3
+        marked: "shu\u01D0"
+        version: 1
+        kind: 2
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-3-r2-t2-s0
+        prompt: learn_phrase_b574c1917674
+        hint: learn_phrase_c0e8b5585ef7
+        feedback: learn_phrase_bb0c53967e3c
+        model: teach_lv4
+        answer: lv4
+        marked: "l\u01DC"
+        version: 1
+        kind: 2
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-3-r2-t2-s1
+        prompt: learn_phrase_b574c1917674
+        hint: learn_phrase_c0e8b5585ef7
+        feedback: learn_phrase_bb0c53967e3c
+        model: teach_ri4
+        answer: ri4
+        marked: "r\xEC"
+        version: 1
+        kind: 2
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+    - track: 1
+      variants:
+      - id: advanced-music-3-r3-t0-s0
+        prompt: learn_phrase_b574c1917674
+        hint: learn_phrase_c0e8b5585ef7
+        feedback: learn_phrase_bb0c53967e3c
+        model: teach_ma3
+        answer: ma3
+        marked: "m\u01CE"
+        version: 1
+        kind: 2
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-3-r3-t0-s1
+        prompt: learn_phrase_b574c1917674
+        hint: learn_phrase_c0e8b5585ef7
+        feedback: learn_phrase_bb0c53967e3c
+        model: teach_mi3
+        answer: mi3
+        marked: "m\u01D0"
+        version: 1
+        kind: 2
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-3-r3-t1-s0
+        prompt: learn_phrase_b574c1917674
+        hint: learn_phrase_c0e8b5585ef7
+        feedback: learn_phrase_bb0c53967e3c
+        model: teach_shu4
+        answer: shu4
+        marked: "sh\xF9"
+        version: 1
+        kind: 2
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-3-r3-t1-s1
+        prompt: learn_phrase_b574c1917674
+        hint: learn_phrase_c0e8b5585ef7
+        feedback: learn_phrase_bb0c53967e3c
+        model: teach_qu4
+        answer: qu4
+        marked: "q\xF9"
+        version: 1
+        kind: 2
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-3-r3-t2-s0
+        prompt: learn_phrase_6c51b988b946
+        hint: learn_phrase_c0e8b5585ef7
+        feedback: learn_phrase_bb0c53967e3c
+        model: teach_ma5
+        answer: ma5
+        marked: ma
+        version: 1
+        kind: 2
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-music-3-r3-t2-s1
+        prompt: learn_phrase_8e773b90c534
+        hint: learn_phrase_c0e8b5585ef7
+        feedback: learn_phrase_bb0c53967e3c
+        model: teach_le5
+        answer: le5
+        marked: le
+        version: 1
+        kind: 2
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+  - id: advanced-ocean-1
+    region: ocean
+    title: learn_title_ocean_1
+    description: learn_phrase_056935125caa
+    rounds:
+    - track: 0
+      variants:
+      - id: advanced-ocean-1-r1-t0-s0
+        prompt: learn_phrase_a20568ff7bf1
+        hint: learn_phrase_1cfbbe1cdea5
+        feedback: learn_phrase_4df3e0bbe3ba
+        model: 
+        answer: 2
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 1
+          left: 4
+          right: 2
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-1-r1-t0-s1
+        prompt: learn_phrase_ef2579e2e8af
+        hint: learn_phrase_25ccec42e275
+        feedback: learn_phrase_4df3e0bbe3ba
+        model: 
+        answer: 3
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 1
+          left: 6
+          right: 3
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-1-r1-t1-s0
+        prompt: learn_phrase_0c938b671e5a
+        hint: learn_phrase_e52f138465d6
+        feedback: learn_phrase_4df3e0bbe3ba
+        model: 
+        answer: 2
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 3
+          left: 6
+          right: 3
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-1-r1-t1-s1
+        prompt: learn_phrase_7888ac881857
+        hint: learn_phrase_c8bed6c860fa
+        feedback: learn_phrase_4df3e0bbe3ba
+        model: 
+        answer: 3
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 3
+          left: 9
+          right: 3
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-1-r1-t2-s0
+        prompt: learn_phrase_ef46d28ed526
+        hint: learn_phrase_686a2cd462c2
+        feedback: learn_phrase_4df3e0bbe3ba
+        model: 
+        answer: 2
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 3
+          left: 8
+          right: 4
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-1-r1-t2-s1
+        prompt: learn_phrase_e31a2101b8df
+        hint: learn_phrase_7df268510beb
+        feedback: learn_phrase_4df3e0bbe3ba
+        model: 
+        answer: 3
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 3
+          left: 12
+          right: 4
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+    - track: 0
+      variants:
+      - id: advanced-ocean-1-r2-t0-s0
+        prompt: learn_phrase_ef2579e2e8af
+        hint: learn_phrase_25ccec42e275
+        feedback: learn_phrase_4df3e0bbe3ba
+        model: 
+        answer: 3
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 1
+          left: 6
+          right: 3
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-1-r2-t0-s1
+        prompt: learn_phrase_bf1e861e79ff
+        hint: learn_phrase_aeb450775dfe
+        feedback: learn_phrase_4df3e0bbe3ba
+        model: 
+        answer: 4
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 1
+          left: 8
+          right: 4
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-1-r2-t1-s0
+        prompt: learn_phrase_bad2590e2244
+        hint: learn_phrase_70b534b6f3de
+        feedback: learn_phrase_4df3e0bbe3ba
+        model: 
+        answer: 3
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 3
+          left: 9
+          right: 3
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-1-r2-t1-s1
+        prompt: learn_phrase_1f5a84da3a2e
+        hint: learn_phrase_aba6421f9762
+        feedback: learn_phrase_4df3e0bbe3ba
+        model: 
+        answer: 3
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 3
+          left: 12
+          right: 4
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-1-r2-t2-s0
+        prompt: learn_phrase_8f41a7f35a98
+        hint: learn_phrase_5633dc12ca72
+        feedback: learn_phrase_4df3e0bbe3ba
+        model: 
+        answer: 4
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 3
+          left: 12
+          right: 3
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-1-r2-t2-s1
+        prompt: learn_phrase_dfff0a1f6395
+        hint: learn_phrase_e827dfb90c8a
+        feedback: learn_phrase_4df3e0bbe3ba
+        model: 
+        answer: 4
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 3
+          left: 16
+          right: 4
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+    - track: 0
+      variants:
+      - id: advanced-ocean-1-r3-t0-s0
+        prompt: learn_phrase_bf1e861e79ff
+        hint: learn_phrase_aeb450775dfe
+        feedback: learn_phrase_4df3e0bbe3ba
+        model: 
+        answer: 4
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 1
+          left: 8
+          right: 4
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-1-r3-t0-s1
+        prompt: learn_phrase_80ebdaed5cef
+        hint: learn_phrase_7234e2ed3e27
+        feedback: learn_phrase_4df3e0bbe3ba
+        model: 
+        answer: 5
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 1
+          left: 10
+          right: 5
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-1-r3-t1-s0
+        prompt: learn_phrase_5edb7edee93f
+        hint: learn_phrase_ef9a6e2a3919
+        feedback: learn_phrase_4df3e0bbe3ba
+        model: 
+        answer: 4
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 3
+          left: 12
+          right: 3
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-1-r3-t1-s1
+        prompt: learn_phrase_566eb08bb893
+        hint: learn_phrase_3d2df2723c19
+        feedback: learn_phrase_4df3e0bbe3ba
+        model: 
+        answer: 5
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 3
+          left: 15
+          right: 3
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-1-r3-t2-s0
+        prompt: learn_phrase_e9b83711f0d6
+        hint: learn_phrase_893edbfa2432
+        feedback: learn_phrase_4df3e0bbe3ba
+        model: 
+        answer: 4
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 3
+          left: 16
+          right: 4
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-1-r3-t2-s1
+        prompt: learn_phrase_a1b2cb2c3f4e
+        hint: learn_phrase_f6b1b626bf25
+        feedback: learn_phrase_4df3e0bbe3ba
+        model: 
+        answer: 5
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 3
+          left: 20
+          right: 4
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+  - id: advanced-ocean-2
+    region: ocean
+    title: learn_title_ocean_2
+    description: learn_phrase_056935125caa
+    rounds:
+    - track: 0
+      variants:
+      - id: advanced-ocean-2-r1-t0-s0
+        prompt: learn_phrase_b75799d5fca2
+        hint: learn_phrase_091024397d8b
+        feedback: learn_phrase_b93e18624a25
+        model: 
+        answer: 7
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 3
+          right: 2
+          usePrevious: 0
+        - operation: 0
+          left: 0
+          right: 2
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-2-r1-t0-s1
+        prompt: learn_phrase_f1a5c6452bab
+        hint: learn_phrase_ff382709ac5b
+        feedback: learn_phrase_b93e18624a25
+        model: 
+        answer: 9
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 4
+          right: 2
+          usePrevious: 0
+        - operation: 0
+          left: 0
+          right: 3
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-2-r1-t1-s0
+        prompt: learn_phrase_3422b69aaa48
+        hint: learn_phrase_091024397d8b
+        feedback: learn_phrase_b93e18624a25
+        model: 
+        answer: 22
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 12
+          right: 8
+          usePrevious: 0
+        - operation: 0
+          left: 0
+          right: 2
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-2-r1-t1-s1
+        prompt: learn_phrase_0a235ab2127c
+        hint: learn_phrase_ff382709ac5b
+        feedback: learn_phrase_b93e18624a25
+        model: 
+        answer: 24
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 13
+          right: 8
+          usePrevious: 0
+        - operation: 0
+          left: 0
+          right: 3
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-2-r1-t2-s0
+        prompt: learn_phrase_d2a52ac911a0
+        hint: learn_phrase_b123ab1466d1
+        feedback: learn_phrase_b93e18624a25
+        model: 
+        answer: 14
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 2
+          left: 3
+          right: 4
+          usePrevious: 0
+        - operation: 0
+          left: 0
+          right: 2
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-2-r1-t2-s1
+        prompt: learn_phrase_7819a6f14eb6
+        hint: learn_phrase_af6a37c065a8
+        feedback: learn_phrase_b93e18624a25
+        model: 
+        answer: 19
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 2
+          left: 4
+          right: 4
+          usePrevious: 0
+        - operation: 0
+          left: 0
+          right: 3
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+    - track: 0
+      variants:
+      - id: advanced-ocean-2-r2-t0-s0
+        prompt: learn_phrase_9ab12bd5d7b0
+        hint: learn_phrase_091024397d8b
+        feedback: learn_phrase_b93e18624a25
+        model: 
+        answer: 8
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 4
+          right: 2
+          usePrevious: 0
+        - operation: 0
+          left: 0
+          right: 2
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-2-r2-t0-s1
+        prompt: learn_phrase_080da77263ab
+        hint: learn_phrase_ff382709ac5b
+        feedback: learn_phrase_b93e18624a25
+        model: 
+        answer: 10
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 5
+          right: 2
+          usePrevious: 0
+        - operation: 0
+          left: 0
+          right: 3
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-2-r2-t1-s0
+        prompt: learn_phrase_cf98ad900737
+        hint: learn_phrase_091024397d8b
+        feedback: learn_phrase_b93e18624a25
+        model: 
+        answer: 23
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 13
+          right: 8
+          usePrevious: 0
+        - operation: 0
+          left: 0
+          right: 2
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-2-r2-t1-s1
+        prompt: learn_phrase_2ab67ab19f01
+        hint: learn_phrase_ff382709ac5b
+        feedback: learn_phrase_b93e18624a25
+        model: 
+        answer: 25
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 14
+          right: 8
+          usePrevious: 0
+        - operation: 0
+          left: 0
+          right: 3
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-2-r2-t2-s0
+        prompt: learn_phrase_5cf022d43394
+        hint: learn_phrase_b123ab1466d1
+        feedback: learn_phrase_b93e18624a25
+        model: 
+        answer: 18
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 2
+          left: 4
+          right: 4
+          usePrevious: 0
+        - operation: 0
+          left: 0
+          right: 2
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-2-r2-t2-s1
+        prompt: learn_phrase_e39f848be888
+        hint: learn_phrase_af6a37c065a8
+        feedback: learn_phrase_b93e18624a25
+        model: 
+        answer: 23
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 2
+          left: 5
+          right: 4
+          usePrevious: 0
+        - operation: 0
+          left: 0
+          right: 3
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+    - track: 0
+      variants:
+      - id: advanced-ocean-2-r3-t0-s0
+        prompt: learn_phrase_29a51c6ec667
+        hint: learn_phrase_091024397d8b
+        feedback: learn_phrase_b93e18624a25
+        model: 
+        answer: 9
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 5
+          right: 2
+          usePrevious: 0
+        - operation: 0
+          left: 0
+          right: 2
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-2-r3-t0-s1
+        prompt: learn_phrase_85aab98c4bb7
+        hint: learn_phrase_ff382709ac5b
+        feedback: learn_phrase_b93e18624a25
+        model: 
+        answer: 11
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 6
+          right: 2
+          usePrevious: 0
+        - operation: 0
+          left: 0
+          right: 3
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-2-r3-t1-s0
+        prompt: learn_phrase_3464996d86da
+        hint: learn_phrase_091024397d8b
+        feedback: learn_phrase_b93e18624a25
+        model: 
+        answer: 24
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 14
+          right: 8
+          usePrevious: 0
+        - operation: 0
+          left: 0
+          right: 2
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-2-r3-t1-s1
+        prompt: learn_phrase_c380fe91c5a3
+        hint: learn_phrase_ff382709ac5b
+        feedback: learn_phrase_b93e18624a25
+        model: 
+        answer: 26
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 15
+          right: 8
+          usePrevious: 0
+        - operation: 0
+          left: 0
+          right: 3
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-2-r3-t2-s0
+        prompt: learn_phrase_49c1b5c2a977
+        hint: learn_phrase_b123ab1466d1
+        feedback: learn_phrase_b93e18624a25
+        model: 
+        answer: 22
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 2
+          left: 5
+          right: 4
+          usePrevious: 0
+        - operation: 0
+          left: 0
+          right: 2
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-2-r3-t2-s1
+        prompt: learn_phrase_c32ceabc4a0b
+        hint: learn_phrase_af6a37c065a8
+        feedback: learn_phrase_b93e18624a25
+        model: 
+        answer: 27
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 2
+          left: 6
+          right: 4
+          usePrevious: 0
+        - operation: 0
+          left: 0
+          right: 3
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+  - id: advanced-ocean-3
+    region: ocean
+    title: learn_title_ocean_3
+    description: learn_phrase_056935125caa
+    rounds:
+    - track: 1
+      variants:
+      - id: advanced-ocean-3-r1-t0-s0
+        prompt: learn_phrase_6befe91607a7
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_806e02b0fa83
+        model: teach_ni3
+        answer: ni3
+        marked: "n\u01D0"
+        version: 1
+        kind: 1
+        syllables:
+        - ni3
+        examples:
+        - teach_ni3
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-3-r1-t0-s1
+        prompt: learn_phrase_33808938811b
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_806e02b0fa83
+        model: teach_word_e5a0c7489da9
+        answer: xiao3 niao3
+        marked: "xi\u01CEo ni\u01CEo"
+        version: 1
+        kind: 1
+        syllables:
+        - xiao3
+        - niao3
+        examples:
+        - teach_xiao3
+        - teach_niao3
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-3-r1-t1-s0
+        prompt: learn_phrase_e6cbd40f86ab
+        hint: learn_phrase_f6ab79677b79
+        feedback: learn_phrase_806e02b0fa83
+        model: teach_word_e3b72fe3d055
+        answer: xue3 hua1
+        marked: "xu\u011B hu\u0101"
+        version: 1
+        kind: 1
+        syllables:
+        - xue3
+        - hua1
+        examples:
+        - teach_xue3
+        - teach_hua1
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-3-r1-t1-s1
+        prompt: learn_phrase_b70394a9eeb2
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_806e02b0fa83
+        model: teach_word_edb0630047f2
+        answer: da4 shu4
+        marked: "d\xE0 sh\xF9"
+        version: 1
+        kind: 1
+        syllables:
+        - da4
+        - shu4
+        examples:
+        - teach_da4
+        - teach_shu4
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-3-r1-t2-s0
+        prompt: learn_phrase_9dfebeae4e83
+        hint: learn_phrase_e07a5cca14c6
+        feedback: learn_phrase_806e02b0fa83
+        model: teach_word_d299ecd0598c
+        answer: nv3 hai2
+        marked: "n\u01DA h\xE1i"
+        version: 1
+        kind: 1
+        syllables:
+        - nv3
+        - hai2
+        examples:
+        - teach_nv3
+        - teach_hai2
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-3-r1-t2-s1
+        prompt: learn_phrase_cddb5851fb3b
+        hint: learn_phrase_e07a5cca14c6
+        feedback: learn_phrase_806e02b0fa83
+        model: teach_word_201c769dc8ca
+        answer: lv4 se4
+        marked: "l\u01DC s\xE8"
+        version: 1
+        kind: 1
+        syllables:
+        - lv4
+        - se4
+        examples:
+        - teach_lv4
+        - teach_se4
+        calculation: []
+        initial: 
+        requireEdit: 0
+    - track: 1
+      variants:
+      - id: advanced-ocean-3-r2-t0-s0
+        prompt: learn_phrase_f1a003bf74d7
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_806e02b0fa83
+        model: teach_shui3
+        answer: shui3
+        marked: "shu\u01D0"
+        version: 1
+        kind: 1
+        syllables:
+        - shui3
+        examples:
+        - teach_shui3
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-3-r2-t0-s1
+        prompt: learn_phrase_e6cbd40f86ab
+        hint: learn_phrase_f6ab79677b79
+        feedback: learn_phrase_806e02b0fa83
+        model: teach_word_e3b72fe3d055
+        answer: xue3 hua1
+        marked: "xu\u011B hu\u0101"
+        version: 1
+        kind: 1
+        syllables:
+        - xue3
+        - hua1
+        examples:
+        - teach_xue3
+        - teach_hua1
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-3-r2-t1-s0
+        prompt: learn_phrase_1b3843671261
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_806e02b0fa83
+        model: teach_word_4e3cc68f0ac3
+        answer: tian1 kong1
+        marked: "ti\u0101n k\u014Dng"
+        version: 1
+        kind: 1
+        syllables:
+        - tian1
+        - kong1
+        examples:
+        - teach_tian1
+        - teach_kong1
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-3-r2-t1-s1
+        prompt: learn_phrase_2ad50671632c
+        hint: learn_phrase_f6ab79677b79
+        feedback: learn_phrase_806e02b0fa83
+        model: teach_word_7db07b05c3b6
+        answer: bai2 yun2
+        marked: "b\xE1i y\xFAn"
+        version: 1
+        kind: 1
+        syllables:
+        - bai2
+        - yun2
+        examples:
+        - teach_bai2
+        - teach_yun2
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-3-r2-t2-s0
+        prompt: learn_phrase_cddb5851fb3b
+        hint: learn_phrase_e07a5cca14c6
+        feedback: learn_phrase_806e02b0fa83
+        model: teach_word_201c769dc8ca
+        answer: lv4 se4
+        marked: "l\u01DC s\xE8"
+        version: 1
+        kind: 1
+        syllables:
+        - lv4
+        - se4
+        examples:
+        - teach_lv4
+        - teach_se4
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-3-r2-t2-s1
+        prompt: learn_phrase_c47882192acc
+        hint: learn_phrase_f6ab79677b79
+        feedback: learn_phrase_806e02b0fa83
+        model: teach_qu4
+        answer: qu4
+        marked: "q\xF9"
+        version: 1
+        kind: 1
+        syllables:
+        - qu4
+        examples:
+        - teach_qu4
+        calculation: []
+        initial: 
+        requireEdit: 0
+    - track: 1
+      variants:
+      - id: advanced-ocean-3-r3-t0-s0
+        prompt: learn_phrase_95b021cef069
+        hint: learn_phrase_f6ab79677b79
+        feedback: learn_phrase_806e02b0fa83
+        model: teach_yu3
+        answer: yu3
+        marked: "y\u01D4"
+        version: 1
+        kind: 1
+        syllables:
+        - yu3
+        examples:
+        - teach_yu3
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-3-r3-t0-s1
+        prompt: learn_phrase_5c8606560ec4
+        hint: learn_phrase_f6ab79677b79
+        feedback: learn_phrase_806e02b0fa83
+        model: teach_word_f9fed7220955
+        answer: ju1 zhu4
+        marked: "j\u016B zh\xF9"
+        version: 1
+        kind: 1
+        syllables:
+        - ju1
+        - zhu4
+        examples:
+        - teach_ju1
+        - teach_zhu4
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-3-r3-t1-s0
+        prompt: learn_phrase_2ad50671632c
+        hint: learn_phrase_f6ab79677b79
+        feedback: learn_phrase_806e02b0fa83
+        model: teach_word_7db07b05c3b6
+        answer: bai2 yun2
+        marked: "b\xE1i y\xFAn"
+        version: 1
+        kind: 1
+        syllables:
+        - bai2
+        - yun2
+        examples:
+        - teach_bai2
+        - teach_yun2
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-3-r3-t1-s1
+        prompt: learn_phrase_a405bc783d8f
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_806e02b0fa83
+        model: teach_feng1
+        answer: feng1
+        marked: "f\u0113ng"
+        version: 1
+        kind: 1
+        syllables:
+        - feng1
+        examples:
+        - teach_feng1
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-3-r3-t2-s0
+        prompt: learn_phrase_5c8606560ec4
+        hint: learn_phrase_f6ab79677b79
+        feedback: learn_phrase_806e02b0fa83
+        model: teach_word_f9fed7220955
+        answer: ju1 zhu4
+        marked: "j\u016B zh\xF9"
+        version: 1
+        kind: 1
+        syllables:
+        - ju1
+        - zhu4
+        examples:
+        - teach_ju1
+        - teach_zhu4
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-ocean-3-r3-t2-s1
+        prompt: learn_phrase_0d2c133351d2
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_806e02b0fa83
+        model: teach_word_55626199f88b
+        answer: xi1 an1
+        marked: "X\u012B\u2019\u0101n"
+        version: 1
+        kind: 1
+        syllables:
+        - xi1
+        - an1
+        examples:
+        - teach_xi1
+        - teach_an1
+        calculation: []
+        initial: 
+        requireEdit: 0
+  - id: advanced-castle-1
+    region: castle
+    title: learn_title_castle_1
+    description: learn_phrase_056935125caa
+    rounds:
+    - track: 2
+      variants:
+      - id: advanced-castle-1-r1-t0-s0
+        prompt: learn_phrase_1ff78bdaa822
+        hint: learn_phrase_f52be07050c4
+        feedback: learn_phrase_1007e2a5e59e
+        model: 
+        answer: fj
+        marked: fj
+        version: 1
+        kind: 3
+        syllables: []
+        examples:
+        - learn_key_position
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-1-r1-t0-s1
+        prompt: learn_phrase_34608b486357
+        hint: learn_phrase_f52be07050c4
+        feedback: learn_phrase_1007e2a5e59e
+        model: 
+        answer: jf
+        marked: jf
+        version: 1
+        kind: 3
+        syllables: []
+        examples:
+        - learn_key_position
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-1-r1-t1-s0
+        prompt: learn_phrase_dd46f50c6e24
+        hint: learn_phrase_f52be07050c4
+        feedback: learn_phrase_1007e2a5e59e
+        model: 
+        answer: asdf
+        marked: asdf
+        version: 1
+        kind: 3
+        syllables: []
+        examples:
+        - learn_key_position
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-1-r1-t1-s1
+        prompt: learn_phrase_df34261d757e
+        hint: learn_phrase_f52be07050c4
+        feedback: learn_phrase_1007e2a5e59e
+        model: 
+        answer: fdsa
+        marked: fdsa
+        version: 1
+        kind: 3
+        syllables: []
+        examples:
+        - learn_key_position
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-1-r1-t2-s0
+        prompt: learn_phrase_98fc03c53538
+        hint: learn_phrase_f52be07050c4
+        feedback: learn_phrase_1007e2a5e59e
+        model: 
+        answer: a b
+        marked: a b
+        version: 1
+        kind: 3
+        syllables: []
+        examples:
+        - learn_key_position
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-1-r1-t2-s1
+        prompt: learn_phrase_33b3e425e596
+        hint: learn_phrase_f52be07050c4
+        feedback: learn_phrase_1007e2a5e59e
+        model: 
+        answer: b a
+        marked: b a
+        version: 1
+        kind: 3
+        syllables: []
+        examples:
+        - learn_key_position
+        calculation: []
+        initial: 
+        requireEdit: 0
+    - track: 2
+      variants:
+      - id: advanced-castle-1-r2-t0-s0
+        prompt: learn_phrase_7573aa883438
+        hint: learn_phrase_f52be07050c4
+        feedback: learn_phrase_1007e2a5e59e
+        model: 
+        answer: df
+        marked: df
+        version: 1
+        kind: 3
+        syllables: []
+        examples:
+        - learn_key_position
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-1-r2-t0-s1
+        prompt: learn_phrase_3095700b59dc
+        hint: learn_phrase_f52be07050c4
+        feedback: learn_phrase_1007e2a5e59e
+        model: 
+        answer: fd
+        marked: fd
+        version: 1
+        kind: 3
+        syllables: []
+        examples:
+        - learn_key_position
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-1-r2-t1-s0
+        prompt: learn_phrase_654211f5fb2d
+        hint: learn_phrase_f52be07050c4
+        feedback: learn_phrase_1007e2a5e59e
+        model: 
+        answer: jkl
+        marked: jkl
+        version: 1
+        kind: 3
+        syllables: []
+        examples:
+        - learn_key_position
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-1-r2-t1-s1
+        prompt: learn_phrase_20845db38b3f
+        hint: learn_phrase_f52be07050c4
+        feedback: learn_phrase_1007e2a5e59e
+        model: 
+        answer: lkj
+        marked: lkj
+        version: 1
+        kind: 3
+        syllables: []
+        examples:
+        - learn_key_position
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-1-r2-t2-s0
+        prompt: learn_phrase_6fb455c3ca9c
+        hint: learn_phrase_f52be07050c4
+        feedback: learn_phrase_1007e2a5e59e
+        model: 
+        answer: j k
+        marked: j k
+        version: 1
+        kind: 3
+        syllables: []
+        examples:
+        - learn_key_position
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-1-r2-t2-s1
+        prompt: learn_phrase_4a3912f95335
+        hint: learn_phrase_f52be07050c4
+        feedback: learn_phrase_1007e2a5e59e
+        model: 
+        answer: k j
+        marked: k j
+        version: 1
+        kind: 3
+        syllables: []
+        examples:
+        - learn_key_position
+        calculation: []
+        initial: 
+        requireEdit: 0
+    - track: 2
+      variants:
+      - id: advanced-castle-1-r3-t0-s0
+        prompt: learn_phrase_7e5d02327fdf
+        hint: learn_phrase_f52be07050c4
+        feedback: learn_phrase_1007e2a5e59e
+        model: 
+        answer: jk
+        marked: jk
+        version: 1
+        kind: 3
+        syllables: []
+        examples:
+        - learn_key_position
+        calculation: []
+        initial: jx
+        requireEdit: 1
+      - id: advanced-castle-1-r3-t0-s1
+        prompt: learn_phrase_cd3695fcd38a
+        hint: learn_phrase_f52be07050c4
+        feedback: learn_phrase_1007e2a5e59e
+        model: 
+        answer: kj
+        marked: kj
+        version: 1
+        kind: 3
+        syllables: []
+        examples:
+        - learn_key_position
+        calculation: []
+        initial: kx
+        requireEdit: 1
+      - id: advanced-castle-1-r3-t1-s0
+        prompt: learn_phrase_ae8fc28cf1f0
+        hint: learn_phrase_f52be07050c4
+        feedback: learn_phrase_1007e2a5e59e
+        model: 
+        answer: fh
+        marked: fh
+        version: 1
+        kind: 3
+        syllables: []
+        examples:
+        - learn_key_position
+        calculation: []
+        initial: fx
+        requireEdit: 1
+      - id: advanced-castle-1-r3-t1-s1
+        prompt: learn_phrase_81683ceaa32f
+        hint: learn_phrase_f52be07050c4
+        feedback: learn_phrase_1007e2a5e59e
+        model: 
+        answer: hf
+        marked: hf
+        version: 1
+        kind: 3
+        syllables: []
+        examples:
+        - learn_key_position
+        calculation: []
+        initial: hx
+        requireEdit: 1
+      - id: advanced-castle-1-r3-t2-s0
+        prompt: learn_phrase_232171f587e5
+        hint: learn_phrase_f52be07050c4
+        feedback: learn_phrase_1007e2a5e59e
+        model: 
+        answer: rhl
+        marked: rhl
+        version: 1
+        kind: 3
+        syllables: []
+        examples:
+        - learn_key_position
+        calculation: []
+        initial: rhx
+        requireEdit: 1
+      - id: advanced-castle-1-r3-t2-s1
+        prompt: learn_phrase_9b06cd2117b4
+        hint: learn_phrase_f52be07050c4
+        feedback: learn_phrase_1007e2a5e59e
+        model: 
+        answer: lhr
+        marked: lhr
+        version: 1
+        kind: 3
+        syllables: []
+        examples:
+        - learn_key_position
+        calculation: []
+        initial: lhx
+        requireEdit: 1
+  - id: advanced-castle-2
+    region: castle
+    title: learn_title_castle_2
+    description: learn_phrase_056935125caa
+    rounds:
+    - track: 1
+      variants:
+      - id: advanced-castle-2-r1-t0-s0
+        prompt: learn_phrase_6bf53938552e
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_331a78aeec60
+        model: teach_ma1
+        answer: ma1
+        marked: "m\u0101"
+        version: 1
+        kind: 1
+        syllables:
+        - ma1
+        examples:
+        - teach_ma1
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-2-r1-t0-s1
+        prompt: learn_phrase_4e679fb1bbe7
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_331a78aeec60
+        model: teach_mi3
+        answer: mi3
+        marked: "m\u01D0"
+        version: 1
+        kind: 1
+        syllables:
+        - mi3
+        examples:
+        - teach_mi3
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-2-r1-t1-s0
+        prompt: learn_phrase_33808938811b
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_331a78aeec60
+        model: teach_word_e5a0c7489da9
+        answer: xiao3 niao3
+        marked: "xi\u01CEo ni\u01CEo"
+        version: 1
+        kind: 1
+        syllables:
+        - xiao3
+        - niao3
+        examples:
+        - teach_xiao3
+        - teach_niao3
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-2-r1-t1-s1
+        prompt: learn_phrase_f1a003bf74d7
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_331a78aeec60
+        model: teach_shui3
+        answer: shui3
+        marked: "shu\u01D0"
+        version: 1
+        kind: 1
+        syllables:
+        - shui3
+        examples:
+        - teach_shui3
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-2-r1-t2-s0
+        prompt: learn_phrase_9dfebeae4e83
+        hint: learn_phrase_e07a5cca14c6
+        feedback: learn_phrase_331a78aeec60
+        model: teach_word_d299ecd0598c
+        answer: nv3 hai2
+        marked: "n\u01DA h\xE1i"
+        version: 1
+        kind: 1
+        syllables:
+        - nv3
+        - hai2
+        examples:
+        - teach_nv3
+        - teach_hai2
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-2-r1-t2-s1
+        prompt: learn_phrase_cddb5851fb3b
+        hint: learn_phrase_e07a5cca14c6
+        feedback: learn_phrase_331a78aeec60
+        model: teach_word_201c769dc8ca
+        answer: lv4 se4
+        marked: "l\u01DC s\xE8"
+        version: 1
+        kind: 1
+        syllables:
+        - lv4
+        - se4
+        examples:
+        - teach_lv4
+        - teach_se4
+        calculation: []
+        initial: 
+        requireEdit: 0
+    - track: 1
+      variants:
+      - id: advanced-castle-2-r2-t0-s0
+        prompt: learn_phrase_6befe91607a7
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_331a78aeec60
+        model: teach_ni3
+        answer: ni3
+        marked: "n\u01D0"
+        version: 1
+        kind: 1
+        syllables:
+        - ni3
+        examples:
+        - teach_ni3
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-2-r2-t0-s1
+        prompt: learn_phrase_33808938811b
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_331a78aeec60
+        model: teach_word_e5a0c7489da9
+        answer: xiao3 niao3
+        marked: "xi\u01CEo ni\u01CEo"
+        version: 1
+        kind: 1
+        syllables:
+        - xiao3
+        - niao3
+        examples:
+        - teach_xiao3
+        - teach_niao3
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-2-r2-t1-s0
+        prompt: learn_phrase_e6cbd40f86ab
+        hint: learn_phrase_f6ab79677b79
+        feedback: learn_phrase_331a78aeec60
+        model: teach_word_e3b72fe3d055
+        answer: xue3 hua1
+        marked: "xu\u011B hu\u0101"
+        version: 1
+        kind: 1
+        syllables:
+        - xue3
+        - hua1
+        examples:
+        - teach_xue3
+        - teach_hua1
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-2-r2-t1-s1
+        prompt: learn_phrase_b70394a9eeb2
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_331a78aeec60
+        model: teach_word_edb0630047f2
+        answer: da4 shu4
+        marked: "d\xE0 sh\xF9"
+        version: 1
+        kind: 1
+        syllables:
+        - da4
+        - shu4
+        examples:
+        - teach_da4
+        - teach_shu4
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-2-r2-t2-s0
+        prompt: learn_phrase_0d2c133351d2
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_331a78aeec60
+        model: teach_word_55626199f88b
+        answer: xi1 an1
+        marked: "X\u012B\u2019\u0101n"
+        version: 1
+        kind: 1
+        syllables:
+        - xi1
+        - an1
+        examples:
+        - teach_xi1
+        - teach_an1
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-2-r2-t2-s1
+        prompt: learn_phrase_073832a7c7b5
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_331a78aeec60
+        model: teach_word_bb865361bc13
+        answer: xiao3 niu2
+        marked: "xi\u01CEo ni\xFA"
+        version: 1
+        kind: 1
+        syllables:
+        - xiao3
+        - niu2
+        examples:
+        - teach_xiao3
+        - teach_niu2
+        calculation: []
+        initial: 
+        requireEdit: 0
+    - track: 1
+      variants:
+      - id: advanced-castle-2-r3-t0-s0
+        prompt: learn_phrase_f1a003bf74d7
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_331a78aeec60
+        model: teach_shui3
+        answer: shui3
+        marked: "shu\u01D0"
+        version: 1
+        kind: 1
+        syllables:
+        - shui3
+        examples:
+        - teach_shui3
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-2-r3-t0-s1
+        prompt: learn_phrase_e6cbd40f86ab
+        hint: learn_phrase_f6ab79677b79
+        feedback: learn_phrase_331a78aeec60
+        model: teach_word_e3b72fe3d055
+        answer: xue3 hua1
+        marked: "xu\u011B hu\u0101"
+        version: 1
+        kind: 1
+        syllables:
+        - xue3
+        - hua1
+        examples:
+        - teach_xue3
+        - teach_hua1
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-2-r3-t1-s0
+        prompt: learn_phrase_073832a7c7b5
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_331a78aeec60
+        model: teach_word_bb865361bc13
+        answer: xiao3 niu2
+        marked: "xi\u01CEo ni\xFA"
+        version: 1
+        kind: 1
+        syllables:
+        - xiao3
+        - niu2
+        examples:
+        - teach_xiao3
+        - teach_niu2
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-2-r3-t1-s1
+        prompt: learn_phrase_702691356f0c
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_331a78aeec60
+        model: teach_word_d5fc1d45654e
+        answer: peng2 you5
+        marked: "p\xE9ng you"
+        version: 1
+        kind: 1
+        syllables:
+        - peng2
+        - you5
+        examples:
+        - teach_peng2
+        - teach_you5
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-2-r3-t2-s0
+        prompt: learn_phrase_702691356f0c
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_331a78aeec60
+        model: teach_word_d5fc1d45654e
+        answer: peng2 you5
+        marked: "p\xE9ng you"
+        version: 1
+        kind: 1
+        syllables:
+        - peng2
+        - you5
+        examples:
+        - teach_peng2
+        - teach_you5
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-2-r3-t2-s1
+        prompt: learn_phrase_1b3843671261
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_331a78aeec60
+        model: teach_word_4e3cc68f0ac3
+        answer: tian1 kong1
+        marked: "ti\u0101n k\u014Dng"
+        version: 1
+        kind: 1
+        syllables:
+        - tian1
+        - kong1
+        examples:
+        - teach_tian1
+        - teach_kong1
+        calculation: []
+        initial: 
+        requireEdit: 0
+  - id: advanced-castle-3
+    region: castle
+    title: learn_title_castle_3
+    description: learn_phrase_056935125caa
+    rounds:
+    - track: 2
+      variants:
+      - id: advanced-castle-3-r1-t0-s0
+        prompt: learn_phrase_a258efd9340d
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_a07e5946a63a
+        model: teach_word_8c052ffccee9
+        answer: "\u77F3"
+        marked: "\u77F3"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-3-r1-t0-s1
+        prompt: learn_phrase_0ecf8e1844b6
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_a07e5946a63a
+        model: teach_word_ce76ec8011fe
+        answer: "\u65F6"
+        marked: "\u65F6"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-3-r1-t1-s0
+        prompt: learn_phrase_0ecf8e1844b6
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_a07e5946a63a
+        model: teach_word_ce76ec8011fe
+        answer: "\u65F6"
+        marked: "\u65F6"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-3-r1-t1-s1
+        prompt: learn_phrase_a258efd9340d
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_a07e5946a63a
+        model: teach_word_8c052ffccee9
+        answer: "\u77F3"
+        marked: "\u77F3"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-3-r1-t2-s0
+        prompt: learn_phrase_906fe039739f
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_a07e5946a63a
+        model: teach_word_da2d70ddb4af
+        answer: "\u5341"
+        marked: "\u5341"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-3-r1-t2-s1
+        prompt: learn_phrase_1994826be510
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_a07e5946a63a
+        model: teach_word_b1734670076e
+        answer: "\u662F"
+        marked: "\u662F"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+    - track: 2
+      variants:
+      - id: advanced-castle-3-r2-t0-s0
+        prompt: learn_phrase_f839656ccc3b
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_a07e5946a63a
+        model: teach_word_bccd5ee7d4c4
+        answer: "\u6811"
+        marked: "\u6811"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-3-r2-t0-s1
+        prompt: learn_phrase_873910f8f022
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_a07e5946a63a
+        model: teach_word_8371f0bfac3c
+        answer: "\u4E66"
+        marked: "\u4E66"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-3-r2-t1-s0
+        prompt: learn_phrase_873910f8f022
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_a07e5946a63a
+        model: teach_word_8371f0bfac3c
+        answer: "\u4E66"
+        marked: "\u4E66"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-3-r2-t1-s1
+        prompt: learn_phrase_f839656ccc3b
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_a07e5946a63a
+        model: teach_word_bccd5ee7d4c4
+        answer: "\u6811"
+        marked: "\u6811"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-3-r2-t2-s0
+        prompt: learn_phrase_53034aae9687
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_a07e5946a63a
+        model: teach_word_d0d1a8ca6b3d
+        answer: "\u5973"
+        marked: "\u5973"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-3-r2-t2-s1
+        prompt: learn_phrase_a0d561b50dc8
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_a07e5946a63a
+        model: teach_word_0cbd0b360ac5
+        answer: "\u6C34"
+        marked: "\u6C34"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+    - track: 2
+      variants:
+      - id: advanced-castle-3-r3-t0-s0
+        prompt: learn_phrase_d869680cdaf7
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_a07e5946a63a
+        model: teach_word_b0ab891125ae
+        answer: "\u82B1"
+        marked: "\u82B1"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-3-r3-t0-s1
+        prompt: learn_phrase_1bc60104f1a2
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_a07e5946a63a
+        model: teach_word_3f5d170a8be8
+        answer: "\u753B"
+        marked: "\u753B"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-3-r3-t1-s0
+        prompt: learn_phrase_14eb4d6de18f
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_a07e5946a63a
+        model: teach_word_c35866c81f8b
+        answer: "\u9C7C"
+        marked: "\u9C7C"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-3-r3-t1-s1
+        prompt: learn_phrase_5750761c5fa4
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_a07e5946a63a
+        model: teach_word_2f73615ef9be
+        answer: "\u96E8"
+        marked: "\u96E8"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-3-r3-t2-s0
+        prompt: learn_phrase_5cb78e108b47
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_a07e5946a63a
+        model: teach_word_6b3806c6006a
+        answer: "\u7EFF"
+        marked: "\u7EFF"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-castle-3-r3-t2-s1
+        prompt: learn_phrase_95239db7bc25
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_a07e5946a63a
+        model: teach_word_f36028bdb5a8
+        answer: "\u96EA"
+        marked: "\u96EA"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+  - id: advanced-friendship-1
+    region: friendship
+    title: learn_title_friendship_1
+    description: learn_phrase_056935125caa
+    rounds:
+    - track: 0
+      variants:
+      - id: advanced-friendship-1-r1-t0-s0
+        prompt: learn_phrase_b100bd487246
+        hint: learn_phrase_5b6152bc8102
+        feedback: learn_phrase_07c1de7e9ba9
+        model: 
+        answer: 3
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 2
+          right: 2
+          usePrevious: 0
+        - operation: 1
+          left: 0
+          right: 1
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-1-r1-t0-s1
+        prompt: learn_phrase_6d4a71d80868
+        hint: learn_phrase_5b6152bc8102
+        feedback: learn_phrase_07c1de7e9ba9
+        model: 
+        answer: 3
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 3
+          right: 2
+          usePrevious: 0
+        - operation: 1
+          left: 0
+          right: 2
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-1-r1-t1-s0
+        prompt: learn_phrase_6a9e1f8db3e2
+        hint: learn_phrase_5b6152bc8102
+        feedback: learn_phrase_07c1de7e9ba9
+        model: 
+        answer: 8
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 2
+          left: 3
+          right: 3
+          usePrevious: 0
+        - operation: 1
+          left: 0
+          right: 1
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-1-r1-t1-s1
+        prompt: learn_phrase_d2641ddda4ce
+        hint: learn_phrase_5b6152bc8102
+        feedback: learn_phrase_07c1de7e9ba9
+        model: 
+        answer: 10
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 2
+          left: 4
+          right: 3
+          usePrevious: 0
+        - operation: 1
+          left: 0
+          right: 2
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-1-r1-t2-s0
+        prompt: learn_phrase_0fe008592704
+        hint: learn_phrase_5b6152bc8102
+        feedback: learn_phrase_07c1de7e9ba9
+        model: 
+        answer: 7
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 2
+          left: 4
+          right: 2
+          usePrevious: 0
+        - operation: 1
+          left: 0
+          right: 1
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-1-r1-t2-s1
+        prompt: learn_phrase_cbb85a755286
+        hint: learn_phrase_5b6152bc8102
+        feedback: learn_phrase_07c1de7e9ba9
+        model: 
+        answer: 8
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 2
+          left: 5
+          right: 2
+          usePrevious: 0
+        - operation: 1
+          left: 0
+          right: 2
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+    - track: 0
+      variants:
+      - id: advanced-friendship-1-r2-t0-s0
+        prompt: learn_phrase_79662afd0bcc
+        hint: learn_phrase_5b6152bc8102
+        feedback: learn_phrase_07c1de7e9ba9
+        model: 
+        answer: 4
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 3
+          right: 2
+          usePrevious: 0
+        - operation: 1
+          left: 0
+          right: 1
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-1-r2-t0-s1
+        prompt: learn_phrase_32e729cbe3e4
+        hint: learn_phrase_5b6152bc8102
+        feedback: learn_phrase_07c1de7e9ba9
+        model: 
+        answer: 4
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 4
+          right: 2
+          usePrevious: 0
+        - operation: 1
+          left: 0
+          right: 2
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-1-r2-t1-s0
+        prompt: learn_phrase_813cf6213ffb
+        hint: learn_phrase_5b6152bc8102
+        feedback: learn_phrase_07c1de7e9ba9
+        model: 
+        answer: 11
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 2
+          left: 4
+          right: 3
+          usePrevious: 0
+        - operation: 1
+          left: 0
+          right: 1
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-1-r2-t1-s1
+        prompt: learn_phrase_27817179fbea
+        hint: learn_phrase_5b6152bc8102
+        feedback: learn_phrase_07c1de7e9ba9
+        model: 
+        answer: 13
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 2
+          left: 5
+          right: 3
+          usePrevious: 0
+        - operation: 1
+          left: 0
+          right: 2
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-1-r2-t2-s0
+        prompt: learn_phrase_7ac9103eeff1
+        hint: learn_phrase_5b6152bc8102
+        feedback: learn_phrase_07c1de7e9ba9
+        model: 
+        answer: 9
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 2
+          left: 5
+          right: 2
+          usePrevious: 0
+        - operation: 1
+          left: 0
+          right: 1
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-1-r2-t2-s1
+        prompt: learn_phrase_b64f307767e1
+        hint: learn_phrase_5b6152bc8102
+        feedback: learn_phrase_07c1de7e9ba9
+        model: 
+        answer: 10
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 2
+          left: 6
+          right: 2
+          usePrevious: 0
+        - operation: 1
+          left: 0
+          right: 2
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+    - track: 0
+      variants:
+      - id: advanced-friendship-1-r3-t0-s0
+        prompt: learn_phrase_93ec3d98f321
+        hint: learn_phrase_5b6152bc8102
+        feedback: learn_phrase_07c1de7e9ba9
+        model: 
+        answer: 5
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 4
+          right: 2
+          usePrevious: 0
+        - operation: 1
+          left: 0
+          right: 1
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-1-r3-t0-s1
+        prompt: learn_phrase_db17546ca1f5
+        hint: learn_phrase_5b6152bc8102
+        feedback: learn_phrase_07c1de7e9ba9
+        model: 
+        answer: 5
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 0
+          left: 5
+          right: 2
+          usePrevious: 0
+        - operation: 1
+          left: 0
+          right: 2
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-1-r3-t1-s0
+        prompt: learn_phrase_cc48622aa0dd
+        hint: learn_phrase_5b6152bc8102
+        feedback: learn_phrase_07c1de7e9ba9
+        model: 
+        answer: 14
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 2
+          left: 5
+          right: 3
+          usePrevious: 0
+        - operation: 1
+          left: 0
+          right: 1
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-1-r3-t1-s1
+        prompt: learn_phrase_67fca70e45b1
+        hint: learn_phrase_5b6152bc8102
+        feedback: learn_phrase_07c1de7e9ba9
+        model: 
+        answer: 16
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 2
+          left: 6
+          right: 3
+          usePrevious: 0
+        - operation: 1
+          left: 0
+          right: 2
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-1-r3-t2-s0
+        prompt: learn_phrase_03f2d8b6ebd6
+        hint: learn_phrase_5b6152bc8102
+        feedback: learn_phrase_07c1de7e9ba9
+        model: 
+        answer: 11
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 2
+          left: 6
+          right: 2
+          usePrevious: 0
+        - operation: 1
+          left: 0
+          right: 1
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-1-r3-t2-s1
+        prompt: learn_phrase_8214707d31d3
+        hint: learn_phrase_5b6152bc8102
+        feedback: learn_phrase_07c1de7e9ba9
+        model: 
+        answer: 12
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        - learn_phrase_af97ffdc6eaf
+        calculation:
+        - operation: 2
+          left: 7
+          right: 2
+          usePrevious: 0
+        - operation: 1
+          left: 0
+          right: 2
+          usePrevious: 1
+        initial: 
+        requireEdit: 0
+  - id: advanced-friendship-2
+    region: friendship
+    title: learn_title_friendship_2
+    description: learn_phrase_056935125caa
+    rounds:
+    - track: 2
+      variants:
+      - id: advanced-friendship-2-r1-t0-s0
+        prompt: learn_phrase_7347f1314486
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_eac71752dda7
+        model: teach_word_81fddea03ec6
+        answer: "\u4F60\u597D"
+        marked: "\u4F60\u597D"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-2-r1-t0-s1
+        prompt: learn_phrase_d2c5c24134be
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_eac71752dda7
+        model: teach_word_d5fc1d45654e
+        answer: "\u670B\u53CB"
+        marked: "\u670B\u53CB"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-2-r1-t1-s0
+        prompt: learn_phrase_8c6bb5e0c43f
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_eac71752dda7
+        model: teach_word_d1fe501cc662
+        answer: "\u6B22\u8FCE\u4F60\u6765\u73A9"
+        marked: "\u6B22\u8FCE\u4F60\u6765\u73A9"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-2-r1-t1-s1
+        prompt: learn_phrase_4115acd40566
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_eac71752dda7
+        model: teach_word_bc69a4aa2f55
+        answer: "\u660E\u5929\u6765\u73A9"
+        marked: "\u660E\u5929\u6765\u73A9"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-2-r1-t2-s0
+        prompt: learn_phrase_3f0ff2dae33e
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_eac71752dda7
+        model: teach_word_c8cd920c7069
+        answer: "\u6B22\u8FCE\u4F60\u6765\u73A9\u3002"
+        marked: "\u6B22\u8FCE\u4F60\u6765\u73A9\u3002"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-2-r1-t2-s1
+        prompt: learn_phrase_1485321332b0
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_eac71752dda7
+        model: teach_word_c7255f821399
+        answer: "\u8BF7\u4F60\u6765\u73A9\u3002"
+        marked: "\u8BF7\u4F60\u6765\u73A9\u3002"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+    - track: 2
+      variants:
+      - id: advanced-friendship-2-r2-t0-s0
+        prompt: learn_phrase_6dcabb4fa229
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_eac71752dda7
+        model: teach_word_82d1d861f7f6
+        answer: "\u6B22\u8FCE\u4F60"
+        marked: "\u6B22\u8FCE\u4F60"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-2-r2-t0-s1
+        prompt: learn_phrase_8c18c1a82fcc
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_eac71752dda7
+        model: teach_word_9b1898d54d25
+        answer: "\u4F60\u6765\u73A9"
+        marked: "\u4F60\u6765\u73A9"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-2-r2-t1-s0
+        prompt: learn_phrase_69db7a609a55
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_eac71752dda7
+        model: teach_word_0717483e5fc6
+        answer: "\u670B\u53CB\u4F60\u597D"
+        marked: "\u670B\u53CB\u4F60\u597D"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-2-r2-t1-s1
+        prompt: learn_phrase_77b7dece34a2
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_eac71752dda7
+        model: teach_word_a511d35812fb
+        answer: "\u6B22\u8FCE\u670B\u53CB"
+        marked: "\u6B22\u8FCE\u670B\u53CB"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-2-r2-t2-s0
+        prompt: learn_phrase_83ea1fcc28f6
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_eac71752dda7
+        model: teach_word_f1eed0bf01fa
+        answer: "\u670B\u53CB\u4F60\u597D\u3002"
+        marked: "\u670B\u53CB\u4F60\u597D\u3002"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-2-r2-t2-s1
+        prompt: learn_phrase_acbc5e29e700
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_eac71752dda7
+        model: teach_word_1c0bed1c9ad9
+        answer: "\u4F60\u597D\u670B\u53CB\u3002"
+        marked: "\u4F60\u597D\u670B\u53CB\u3002"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+    - track: 2
+      variants:
+      - id: advanced-friendship-2-r3-t0-s0
+        prompt: learn_phrase_12e73be953e4
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_eac71752dda7
+        model: teach_word_c19e3f8fcad3
+        answer: "\u6765\u73A9"
+        marked: "\u6765\u73A9"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-2-r3-t0-s1
+        prompt: learn_phrase_7347f1314486
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_eac71752dda7
+        model: teach_word_81fddea03ec6
+        answer: "\u4F60\u597D"
+        marked: "\u4F60\u597D"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-2-r3-t1-s0
+        prompt: learn_phrase_f05aa40bd42e
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_eac71752dda7
+        model: teach_word_bad1a12ea72b
+        answer: "\u8BF7\u6765\u73A9"
+        marked: "\u8BF7\u6765\u73A9"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-2-r3-t1-s1
+        prompt: learn_phrase_2ccc6b211276
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_eac71752dda7
+        model: teach_word_d9db8767d16b
+        answer: "\u8BF7\u4F60\u6765\u73A9"
+        marked: "\u8BF7\u4F60\u6765\u73A9"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-2-r3-t2-s0
+        prompt: learn_phrase_69690a4fe840
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_eac71752dda7
+        model: teach_word_24c6445970ef
+        answer: "\u660E\u5929\u6765\u73A9\u3002"
+        marked: "\u660E\u5929\u6765\u73A9\u3002"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-2-r3-t2-s1
+        prompt: learn_phrase_b7fc44080702
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_eac71752dda7
+        model: teach_word_8ee2fcc11142
+        answer: "\u6B22\u8FCE\u670B\u53CB\u3002"
+        marked: "\u6B22\u8FCE\u670B\u53CB\u3002"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+  - id: advanced-friendship-3
+    region: friendship
+    title: learn_title_friendship_3
+    description: learn_phrase_056935125caa
+    rounds:
+    - track: 0
+      variants:
+      - id: advanced-friendship-3-r1-t0-s0
+        prompt: learn_phrase_02c8e1aa5363
+        hint: learn_phrase_c38b28a54805
+        feedback: learn_phrase_bb4c4ce6fd0b
+        model: 
+        answer: 8
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 0
+          left: 5
+          right: 3
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-3-r1-t0-s1
+        prompt: learn_phrase_00dd56f9ec58
+        hint: learn_phrase_c38b28a54805
+        feedback: learn_phrase_bb4c4ce6fd0b
+        model: 
+        answer: 9
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 0
+          left: 6
+          right: 3
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-3-r1-t1-s0
+        prompt: learn_phrase_42e467993b28
+        hint: learn_phrase_c38b28a54805
+        feedback: learn_phrase_bb4c4ce6fd0b
+        model: 
+        answer: 25
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 0
+          left: 18
+          right: 7
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-3-r1-t1-s1
+        prompt: learn_phrase_44136de01860
+        hint: learn_phrase_c38b28a54805
+        feedback: learn_phrase_bb4c4ce6fd0b
+        model: 
+        answer: 26
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 0
+          left: 19
+          right: 7
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-3-r1-t2-s0
+        prompt: learn_phrase_bbd50927ceb3
+        hint: learn_phrase_c38b28a54805
+        feedback: learn_phrase_bb4c4ce6fd0b
+        model: 
+        answer: 24
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 2
+          left: 6
+          right: 4
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-3-r1-t2-s1
+        prompt: learn_phrase_8779037e01f3
+        hint: learn_phrase_c38b28a54805
+        feedback: learn_phrase_bb4c4ce6fd0b
+        model: 
+        answer: 28
+        marked: 
+        version: 1
+        kind: 0
+        syllables: []
+        examples:
+        - learn_phrase_a64214ac2eac
+        calculation:
+        - operation: 2
+          left: 7
+          right: 4
+          usePrevious: 0
+        initial: 
+        requireEdit: 0
+    - track: 1
+      variants:
+      - id: advanced-friendship-3-r2-t0-s0
+        prompt: learn_phrase_b70394a9eeb2
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_331a78aeec60
+        model: teach_word_edb0630047f2
+        answer: da4 shu4
+        marked: "d\xE0 sh\xF9"
+        version: 1
+        kind: 1
+        syllables:
+        - da4
+        - shu4
+        examples:
+        - teach_da4
+        - teach_shu4
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-3-r2-t0-s1
+        prompt: learn_phrase_9dfebeae4e83
+        hint: learn_phrase_e07a5cca14c6
+        feedback: learn_phrase_331a78aeec60
+        model: teach_word_d299ecd0598c
+        answer: nv3 hai2
+        marked: "n\u01DA h\xE1i"
+        version: 1
+        kind: 1
+        syllables:
+        - nv3
+        - hai2
+        examples:
+        - teach_nv3
+        - teach_hai2
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-3-r2-t1-s0
+        prompt: learn_phrase_0ba5a7f1c15e
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_331a78aeec60
+        model: teach_word_991ab402c42c
+        answer: xing1 guang1
+        marked: "x\u012Bng gu\u0101ng"
+        version: 1
+        kind: 1
+        syllables:
+        - xing1
+        - guang1
+        examples:
+        - teach_xing1
+        - teach_guang1
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-3-r2-t1-s1
+        prompt: learn_phrase_6bf53938552e
+        hint: learn_phrase_3ed9e6123f0d
+        feedback: learn_phrase_331a78aeec60
+        model: teach_ma1
+        answer: ma1
+        marked: "m\u0101"
+        version: 1
+        kind: 1
+        syllables:
+        - ma1
+        examples:
+        - teach_ma1
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-3-r2-t2-s0
+        prompt: learn_phrase_cddb5851fb3b
+        hint: learn_phrase_e07a5cca14c6
+        feedback: learn_phrase_331a78aeec60
+        model: teach_word_201c769dc8ca
+        answer: lv4 se4
+        marked: "l\u01DC s\xE8"
+        version: 1
+        kind: 1
+        syllables:
+        - lv4
+        - se4
+        examples:
+        - teach_lv4
+        - teach_se4
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-3-r2-t2-s1
+        prompt: learn_phrase_c47882192acc
+        hint: learn_phrase_f6ab79677b79
+        feedback: learn_phrase_331a78aeec60
+        model: teach_qu4
+        answer: qu4
+        marked: "q\xF9"
+        version: 1
+        kind: 1
+        syllables:
+        - qu4
+        examples:
+        - teach_qu4
+        calculation: []
+        initial: 
+        requireEdit: 0
+    - track: 2
+      variants:
+      - id: advanced-friendship-3-r3-t0-s0
+        prompt: learn_phrase_6dcabb4fa229
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_eac71752dda7
+        model: teach_word_82d1d861f7f6
+        answer: "\u6B22\u8FCE\u4F60"
+        marked: "\u6B22\u8FCE\u4F60"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-3-r3-t0-s1
+        prompt: learn_phrase_7347f1314486
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_eac71752dda7
+        model: teach_word_81fddea03ec6
+        answer: "\u4F60\u597D"
+        marked: "\u4F60\u597D"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-3-r3-t1-s0
+        prompt: learn_phrase_8c6bb5e0c43f
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_eac71752dda7
+        model: teach_word_d1fe501cc662
+        answer: "\u6B22\u8FCE\u4F60\u6765\u73A9"
+        marked: "\u6B22\u8FCE\u4F60\u6765\u73A9"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-3-r3-t1-s1
+        prompt: learn_phrase_2bc22e55a760
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_eac71752dda7
+        model: teach_word_30c72efba567
+        answer: "\u4F60\u597D\u670B\u53CB"
+        marked: "\u4F60\u597D\u670B\u53CB"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-3-r3-t2-s0
+        prompt: learn_phrase_3f0ff2dae33e
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_eac71752dda7
+        model: teach_word_c8cd920c7069
+        answer: "\u6B22\u8FCE\u4F60\u6765\u73A9\u3002"
+        marked: "\u6B22\u8FCE\u4F60\u6765\u73A9\u3002"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+      - id: advanced-friendship-3-r3-t2-s1
+        prompt: learn_phrase_83ea1fcc28f6
+        hint: learn_phrase_e014a52aa511
+        feedback: learn_phrase_eac71752dda7
+        model: teach_word_f1eed0bf01fa
+        answer: "\u670B\u53CB\u4F60\u597D\u3002"
+        marked: "\u670B\u53CB\u4F60\u597D\u3002"
+        version: 1
+        kind: 4
+        syllables: []
+        examples: []
+        calculation: []
+        initial: 
+        requireEdit: 0
+  lexicon:
+  - id: word-1
+    text: "\u662F"
+    code: shi
+    marked: "sh\xEC"
+    speech: learn_word_1
+    pronunciation: teach_word_b1734670076e
+  - id: word-2
+    text: "\u65F6"
+    code: shi
+    marked: "sh\xED"
+    speech: learn_word_2
+    pronunciation: teach_word_ce76ec8011fe
+  - id: word-3
+    text: "\u77F3"
+    code: shi
+    marked: "sh\xED"
+    speech: learn_word_3
+    pronunciation: teach_word_8c052ffccee9
+  - id: word-4
+    text: "\u5341"
+    code: shi
+    marked: "sh\xED"
+    speech: learn_word_4
+    pronunciation: teach_word_da2d70ddb4af
+  - id: word-5
+    text: "\u5988"
+    code: ma
+    marked: "m\u0101"
+    speech: learn_word_5
+    pronunciation: teach_word_cf0b88720309
+  - id: word-6
+    text: "\u9A6C"
+    code: ma
+    marked: "m\u01CE"
+    speech: learn_word_6
+    pronunciation: teach_word_06521a1216c2
+  - id: word-7
+    text: "\u5417"
+    code: ma
+    marked: ma
+    speech: learn_word_7
+    pronunciation: teach_word_fe822baee2b3
+  - id: word-8
+    text: "\u6811"
+    code: shu
+    marked: "sh\xF9"
+    speech: learn_word_8
+    pronunciation: teach_word_bccd5ee7d4c4
+  - id: word-9
+    text: "\u4E66"
+    code: shu
+    marked: "sh\u016B"
+    speech: learn_word_9
+    pronunciation: teach_word_8371f0bfac3c
+  - id: word-10
+    text: "\u6570"
+    code: shu
+    marked: "sh\xF9"
+    speech: learn_word_10
+    pronunciation: teach_word_b6a061479c67
+  - id: word-11
+    text: "\u4F60"
+    code: ni
+    marked: "n\u01D0"
+    speech: learn_word_11
+    pronunciation: teach_word_6eb184b0a9ed
+  - id: word-12
+    text: "\u6CE5"
+    code: ni
+    marked: "n\xED"
+    speech: learn_word_12
+    pronunciation: teach_word_163105cd806a
+  - id: word-13
+    text: "\u6211"
+    code: wo
+    marked: "w\u01D2"
+    speech: learn_word_13
+    pronunciation: teach_word_0fa3aad7ff9d
+  - id: word-14
+    text: "\u6B22"
+    code: huan
+    marked: "hu\u0101n"
+    speech: learn_word_14
+    pronunciation: teach_word_b1470d7ed206
+  - id: word-15
+    text: "\u8FD8"
+    code: huan
+    marked: "hu\xE1n"
+    speech: learn_word_15
+    pronunciation: teach_word_19e28d8b62ff
+  - id: word-16
+    text: "\u8FCE"
+    code: ying
+    marked: "y\xEDng"
+    speech: learn_word_16
+    pronunciation: teach_word_c9fd487b1e3f
+  - id: word-17
+    text: "\u9E70"
+    code: ying
+    marked: "y\u012Bng"
+    speech: learn_word_17
+    pronunciation: teach_word_5dd45b7ce191
+  - id: word-18
+    text: "\u6765"
+    code: lai
+    marked: "l\xE1i"
+    speech: learn_word_18
+    pronunciation: teach_word_2a31862fc64d
+  - id: word-19
+    text: "\u73A9"
+    code: wan
+    marked: "w\xE1n"
+    speech: learn_word_19
+    pronunciation: teach_word_af277dd3d484
+  - id: word-20
+    text: "\u665A"
+    code: wan
+    marked: "w\u01CEn"
+    speech: learn_word_20
+    pronunciation: teach_word_7a91e4b4c627
+  - id: word-21
+    text: "\u82B1"
+    code: hua
+    marked: "hu\u0101"
+    speech: learn_word_21
+    pronunciation: teach_word_b0ab891125ae
+  - id: word-22
+    text: "\u753B"
+    code: hua
+    marked: "hu\xE0"
+    speech: learn_word_22
+    pronunciation: teach_word_3f5d170a8be8
+  - id: word-23
+    text: "\u5C0F"
+    code: xiao
+    marked: "xi\u01CEo"
+    speech: learn_word_23
+    pronunciation: teach_word_0873cd97dc57
+  - id: word-24
+    text: "\u7B11"
+    code: xiao
+    marked: "xi\xE0o"
+    speech: learn_word_24
+    pronunciation: teach_word_9da0105fb75e
+  - id: word-25
+    text: "\u9E1F"
+    code: niao
+    marked: "ni\u01CEo"
+    speech: learn_word_25
+    pronunciation: teach_word_d1b876cee60f
+  - id: word-26
+    text: "\u96E8"
+    code: yu
+    marked: "y\u01D4"
+    speech: learn_word_26
+    pronunciation: teach_word_2f73615ef9be
+  - id: word-27
+    text: "\u9C7C"
+    code: yu
+    marked: "y\xFA"
+    speech: learn_word_27
+    pronunciation: teach_word_c35866c81f8b
+  - id: word-28
+    text: "\u6C34"
+    code: shui
+    marked: "shu\u01D0"
+    speech: learn_word_28
+    pronunciation: teach_word_0cbd0b360ac5
+  - id: word-29
+    text: "\u5973"
+    code: nv
+    marked: "n\u01DA"
+    speech: learn_word_29
+    pronunciation: teach_word_d0d1a8ca6b3d
+  - id: word-30
+    text: "\u7EFF"
+    code: lv
+    marked: "l\u01DC"
+    speech: learn_word_30
+    pronunciation: teach_word_6b3806c6006a
+  - id: word-31
+    text: "\u96EA"
+    code: xue
+    marked: "xu\u011B"
+    speech: learn_word_31
+    pronunciation: teach_word_f36028bdb5a8
+  - id: word-32
+    text: "\u53BB"
+    code: qu
+    marked: "q\xF9"
+    speech: learn_word_32
+    pronunciation: teach_word_7813e92a5a34
+  - id: word-33
+    text: "\u5C45"
+    code: ju
+    marked: "j\u016B"
+    speech: learn_word_33
+    pronunciation: teach_word_e7b6751e0d93
+  - id: word-34
+    text: "\u6CB3"
+    code: he
+    marked: "h\xE9"
+    speech: learn_word_34
+    pronunciation: teach_word_3e4e5ce5aaeb
+  - id: word-35
+    text: "\u548C"
+    code: he
+    marked: "h\xE9"
+    speech: learn_word_35
+    pronunciation: teach_word_305e7f6ea55d
+  - id: word-36
+    text: "\u597D"
+    code: hao
+    marked: "h\u01CEo"
+    speech: learn_word_36
+    pronunciation: teach_word_061dc3a2e5c7
+  - id: word-37
+    text: "\u5929"
+    code: tian
+    marked: "ti\u0101n"
+    speech: learn_word_37
+    pronunciation: teach_word_59b7127a1abe
+  - id: word-38
+    text: "\u5C71"
+    code: shan
+    marked: "sh\u0101n"
+    speech: learn_word_38
+    pronunciation: teach_word_6a7e13112edc
+  - id: word-39
+    text: "\u4E91"
+    code: yun
+    marked: "y\xFAn"
+    speech: learn_word_39
+    pronunciation: teach_word_521641d50fe3
+  - id: word-40
+    text: "\u98CE"
+    code: feng
+    marked: "f\u0113ng"
+    speech: learn_word_40
+    pronunciation: teach_word_be61eb191e5f
+  - id: word-41
+    text: "\u670B"
+    code: peng
+    marked: "p\xE9ng"
+    speech: learn_word_41
+    pronunciation: teach_word_1338ee5523c5
+  - id: word-42
+    text: "\u53CB"
+    code: you
+    marked: "y\u01D2u"
+    speech: learn_word_42
+    pronunciation: teach_word_489785817c76
+  - id: word-43
+    text: "\u8BF7"
+    code: qing
+    marked: "q\u01D0ng"
+    speech: learn_word_43
+    pronunciation: teach_word_6a237cd87df1
+  - id: word-44
+    text: "\u661F"
+    code: xing
+    marked: "x\u012Bng"
+    speech: learn_word_44
+    pronunciation: teach_word_4dad229b1ee4
+  - id: word-45
+    text: "\u5149"
+    code: guang
+    marked: "gu\u0101ng"
+    speech: learn_word_45
+    pronunciation: teach_word_792435cbd774
+  - id: word-46
+    text: "\u660E"
+    code: ming
+    marked: "m\xEDng"
+    speech: learn_word_46
+    pronunciation: teach_word_20d24481c3b1
+  - id: word-47
+    text: "\u6708"
+    code: yue
+    marked: "yu\xE8"
+    speech: learn_word_47
+    pronunciation: teach_word_842bd26adc57
+  - id: word-48
+    text: "\u65E5"
+    code: ri
+    marked: "r\xEC"
+    speech: learn_word_48
+    pronunciation: teach_word_e9c5e26c8810
+  - id: word-49
+    text: "\u7C73"
+    code: mi
+    marked: "m\u01D0"
+    speech: learn_word_49
+    pronunciation: teach_word_fbf1261475a8
+  - id: word-50
+    text: "\u5B89"
+    code: an
+    marked: "\u0101n"
+    speech: learn_word_50
+    pronunciation: teach_word_ca95f472cd99
+  - id: word-51
+    text: "\u897F"
+    code: xi
+    marked: "x\u012B"
+    speech: learn_word_51
+    pronunciation: teach_word_1f6ee8ef2020
+  - id: word-52
+    text: "\u6B22\u8FCE"
+    code: huanying
+    marked: "hu\u0101ny\xEDng"
+    speech: learn_word_52
+    pronunciation: teach_word_3b0897caed56
+  - id: word-53
+    text: "\u4F60\u597D"
+    code: nihao
+    marked: "n\u01D0h\u01CEo"
+    speech: learn_word_53
+    pronunciation: teach_word_81fddea03ec6
+  - id: word-54
+    text: "\u670B\u53CB"
+    code: pengyou
+    marked: "p\xE9ngyou"
+    speech: learn_word_54
+    pronunciation: teach_word_d5fc1d45654e
+  - id: word-55
+    text: "\u5C0F\u9E1F"
+    code: xiaoniao
+    marked: "xi\u01CEoni\u01CEo"
+    speech: learn_word_55
+    pronunciation: teach_word_e5a0c7489da9
+  - id: word-56
+    text: "\u660E\u5929"
+    code: mingtian
+    marked: "m\xEDngti\u0101n"
+    speech: learn_word_56
+    pronunciation: teach_word_e3b61de7cd5f
+  - id: word-57
+    text: "\u96EA\u82B1"
+    code: xuehua
+    marked: "xu\u011Bhu\u0101"
+    speech: learn_word_57
+    pronunciation: teach_word_e3b72fe3d055
+  - id: word-58
+    text: "\u5988\u5988"
+    code: mama
+    marked: "m\u0101ma"
+    speech: learn_word_58
+    pronunciation: teach_word_299bd5110057
+  - id: word-59
+    text: "\u661F\u5149"
+    code: xingguang
+    marked: "x\u012Bnggu\u0101ng"
+    speech: learn_word_59
+    pronunciation: teach_word_991ab402c42c
+  - id: word-60
+    text: "\u5C0F\u9C7C"
+    code: xiaoyu
+    marked: "xi\u01CEoy\xFA"
+    speech: learn_word_60
+    pronunciation: teach_word_4f114139d52f
   animalAnswers:
   - bird
   - frog

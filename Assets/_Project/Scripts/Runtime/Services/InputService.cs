@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 namespace WonderSound
 {
     public enum GameCommand { Confirm, Cancel, Pause, Interact, Listen, Repeat, Help }
-    public sealed class InputService : MonoBehaviour
+    public sealed partial class InputService : MonoBehaviour
     {
         private InputActionAsset actions;
         private InputAction navigate;
@@ -31,18 +31,21 @@ namespace WonderSound
             actions = Instantiate(template);
             navigate = actions.FindAction("Navigate", true);
             music = actions.FindActionMap("Music", true);
+            learningInput = actions.FindActionMap("Learning", true);
             foreach (InputAction action in actions) if (action.name != "Navigate") action.performed += OnAction;
             if (!string.IsNullOrEmpty(overrides))
             {
                 try { actions.LoadBindingOverridesFromJson(overrides); }
                 catch (Exception ex) { Debug.LogWarning("Reset invalid input overrides: " + ex.Message); actions.RemoveAllBindingOverrides(); }
             }
-            actions.Enable(); music.Disable();
+            actions.Enable(); music.Disable(); learningInput.Disable();
             InputSystem.onDeviceChange += OnDeviceChange;
         }
         private void OnAction(InputAction.CallbackContext context)
         {
             if (rebinding != null || Time.frameCount <= suppressCommandsThroughFrame) return;
+            if (context.action.actionMap == learningInput) { HandleLearningAction(context); return; }
+            if (LearningMode && context.control.device is Keyboard) return;
             if (context.action.name == "Up" || context.action.name == "Down" || context.action.name == "Left" || context.action.name == "Right")
             {
                 Vector2 direction = context.action.name == "Up" ? Vector2.up : context.action.name == "Down" ? Vector2.down : context.action.name == "Left" ? Vector2.left : Vector2.right;
@@ -89,6 +92,7 @@ namespace WonderSound
         }
         public void SetMusicMode(bool enabled)
         {
+            if (enabled && LearningMode) SetLearningMode(false);
             if (MusicMode == enabled) return;
             MusicMode = enabled;
             if (music == null) return;
@@ -136,7 +140,9 @@ namespace WonderSound
         }
         private void FinishRebind(InputActionRebindingExtensions.RebindingOperation operation, string message)
         {
-            operation.Dispose(); rebinding = null; suppressCommandsThroughFrame = Time.frameCount + 1; actions.Enable(); SetMusicMode(MusicMode);
+            operation.Dispose(); rebinding = null; suppressCommandsThroughFrame = Time.frameCount + 1; actions.Enable();
+            if (!MusicMode) music.Disable();
+            if (!LearningMode) learningInput.Disable();
             // Start a small release guard so the captured key cannot activate a menu item.
             nextDirection = Time.unscaledTime + InitialDelay;
             if (BindingChanged != null) BindingChanged(message, actions.SaveBindingOverridesAsJson());

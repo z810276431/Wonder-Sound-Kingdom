@@ -6,7 +6,7 @@ using WonderSound.Core;
 
 namespace WonderSound
 {
-    public enum KingdomScreen { Home, Story, ForestRegion, MusicVillage, Levels, Tutorial, Forest, Animal, Concert, Pause, Settings, VoiceChoices, Controls, Updates, Collection, Reward, Exit, RegionIntro, RegionLevels, RegionTutorial, RegionPlay, RegionMusic, RegionHelp, Ending }
+    public enum KingdomScreen { Home, Story, ForestRegion, MusicVillage, Levels, Tutorial, Forest, Animal, Concert, Pause, Settings, VoiceChoices, Controls, Updates, Collection, Reward, Exit, RegionIntro, RegionLevels, RegionTutorial, RegionPlay, RegionMusic, RegionHelp, Ending, LearningIntro, LearningHub, LearningList, LearningLesson, LearningSettings, LearningPlay, LearningCandidates, LearningPad, LearningHelp, LearningFeedback, LearningReward, LearningRecords, LearningEnding }
 
     public sealed partial class GameFlowManager : MonoBehaviour
     {
@@ -43,6 +43,7 @@ namespace WonderSound
         {
             input = inputService; voice = voiceService; this.audioService = audioService; save = saveService; view = gameView; content = gameContent; updates = updateService;
             input.Navigate += Navigate; input.Note += PlayNote;
+            input.Letter += OnLearningLetter; input.LearningCommand += OnLearningInputCommand;
             input.Command += Command;
             input.GamepadConnectionChanged += GamepadChanged;
             input.BindingChanged += BindingChanged;
@@ -54,10 +55,11 @@ namespace WonderSound
             view.DirectionPointer += Navigate; view.NotePointer += PlayNote;
             foreach (ForestLevelData level in content.forestLevels) level.Validate();
             foreach (RegionDefinition value in content.regions) value.Validate();
+            foreach (LearningLesson lesson in content.lessons) lesson.Validate(content.lexicon);
             if (save.ProgressReadOnly || save.StartupSaveFailed) SaveFailed();
             if (!save.Progress.storyCompleted) { ShowStory(true); return; }
             ShowHome(false);
-            if (screen == KingdomScreen.Ending) return;
+            if (screen == KingdomScreen.Ending || screen == KingdomScreen.LearningEnding) return;
             var intro = new List<string> { "welcome" };
             if (save.Recovered) intro.Add("save_recovered");
             if (save.Migrated) intro.Add("reg_migrated");
@@ -77,6 +79,8 @@ namespace WonderSound
         private void Menu(KingdomScreen next, string title, string description, List<MenuEntry> entries, string hero = "forest", string announcement = null, int selected = 0)
         {
             StopGuidance(); voice.ClearScene(); screen = next;
+            learningEchoPending = false;
+            input.SetLearningMode(next == KingdomScreen.LearningPlay || next == KingdomScreen.LearningCandidates || next == KingdomScreen.LearningHelp || next == KingdomScreen.LearningPad);
             if (updates != null) updates.Cancel();
             input.SetMusicMode(false);
             input.RepeatDirections = true;
@@ -92,6 +96,7 @@ namespace WonderSound
         {
             game = "";
             if (save.Progress.KingdomComplete && !save.Progress.endingSeen) { ShowEnding(); return; }
+            if (save.Progress.LearningComplete && !save.Progress.learningEndingSeen) { ShowLearningEnding(); return; }
             var entries = new List<MenuEntry>();
             if (!string.IsNullOrEmpty(save.Progress.activeGame)) entries.Add(Entry("继续上次的冒险", "continue", Continue));
             entries.Add(Entry("区域一 · 奇妙森林", "forest_region", ShowForestRegion));
@@ -101,6 +106,7 @@ namespace WonderSound
                 string id = value.id;
                 entries.Add(Entry(voice.Text(value.title).TrimEnd('。'), value.title, () => ShowRegion(id)));
             }
+            entries.Add(Spoken("learn_enter", () => ShowLearningHub()));
             entries.Add(Entry("声音与无障碍设置", "settings", () => OpenSettings(() => ShowHome())));
             entries.Add(Entry("我的声音星星与伙伴", "collection", ShowCollection));
             entries.Add(Entry("再听王国的故事", "story_menu", () => ShowStory(false)));
@@ -139,6 +145,7 @@ namespace WonderSound
             if (save.Progress.animalInProgress) entries.Add(Spoken("reg_continue_animal", () => StartAnimal(true)));
             entries.Add(Entry("森林寻宝", "forest", ShowLevels));
             entries.Add(Entry("猜猜我是谁", "animal", () => StartAnimal(false)));
+            entries.Add(Spoken("learn_adventure", () => ShowLearningList("forest")));
             entries.Add(Entry("返回王国", "back", () => ShowHome()));
             Menu(KingdomScreen.ForestRegion, "区域一 · 奇妙森林", "跟随回声寻找宝石，听听动物朋友的问候。", entries, "forest", "forest_region_intro");
         }
@@ -147,6 +154,7 @@ namespace WonderSound
             var entries = new List<MenuEntry>();
             if (save.Progress.concertInProgress) entries.Add(Spoken("reg_continue_concert", () => StartConcert(true)));
             entries.Add(Entry("开始八音旋律挑战", "concert", () => StartConcert(false)));
+            entries.Add(Spoken("learn_adventure", () => ShowLearningList("music")));
             entries.Add(Entry("返回王国", "back", () => ShowHome()));
             Menu(KingdomScreen.MusicVillage, "区域二 · 音乐村庄", "1 哆 · 2 瑞 · 3 咪 · 4 发 · 5 嗦 · 6 啦 · 7 西 · 8 高音哆", entries, "concert", "music_village_intro");
         }
@@ -173,6 +181,7 @@ namespace WonderSound
                 string id = save.Progress.activeGame; region = Array.Find(content.regions, value => value.id == id);
                 StartRegionLevel(save.Progress.Region(id).level, true);
             }
+            else if (save.Progress.activeGame == "learning") StartLearning(save.Progress.activeLesson, true, false);
             else voice.Say("no_continue");
         }
         private void StartForest(int index, bool restoring)
@@ -358,6 +367,7 @@ namespace WonderSound
         }
         private void Checkpoint()
         {
+            if (game == "learning") { SaveLearning(); return; }
             if (PlayerSaveData.IsRegion(game)) { SaveRegional(); return; }
             save.Progress.activeGame = game;
             if (game == "forest" && forest != null)
@@ -371,7 +381,9 @@ namespace WonderSound
         }
         private void Pause()
         {
-            if (screen != KingdomScreen.Forest && screen != KingdomScreen.Animal && screen != KingdomScreen.Concert && !RegionalScreen && screen != KingdomScreen.RegionHelp) return;
+            if (screen != KingdomScreen.Forest && screen != KingdomScreen.Animal && screen != KingdomScreen.Concert && !RegionalScreen && screen != KingdomScreen.RegionHelp && !LearningScreen && screen != KingdomScreen.LearningFeedback) return;
+            learningEchoPending = false;
+            if (game == "learning" && learning != null) learning.Suspended = true;
             StopGuidance();
             if (PlayerSaveData.IsRegion(game) && regional != null) { regional.Suspended = false; regional.CoverCards(); regional.ClearInput(); regional.Suspended = true; }
             if (forest != null && game == "forest") forest.Pause();
@@ -382,12 +394,13 @@ namespace WonderSound
             Menu(KingdomScreen.Pause, "在王国里，歇一会儿", (lastSaveSucceeded ? "进度已经记好。准备好时，我们再一起出发。" : "本次进度暂未保存成功，请检查存储空间。"), new List<MenuEntry> {
                 Entry("继续冒险", "resume", ResumeGame),
                 Entry("声音与无障碍设置", "settings", () => OpenSettings(PausePage)),
-                Entry(PlayerSaveData.IsRegion(game) ? "保存并返回本区" : "保存并返回王国", PlayerSaveData.IsRegion(game) ? "reg_back" : "menu", () => { if (PlayerSaveData.IsRegion(game)) ShowRegionLevels(); else ShowHome(); }),
+                Entry(game == "learning" ? "保存并返回进阶任务" : PlayerSaveData.IsRegion(game) ? "保存并返回本区" : "保存并返回王国", PlayerSaveData.IsRegion(game) ? "reg_back" : "menu", () => { if (game == "learning") ShowLearningList(learningFilter); else if (PlayerSaveData.IsRegion(game)) ShowRegionLevels(); else ShowHome(); }),
                 Entry("保存并退出游戏", "yes_exit", ShowExit)
             }, "forest", "paused");
         }
         private void ResumeGame()
         {
+            if (game == "learning") { learning.Suspended = false; if (learning.Finished) FinishLearning(); else DrawLearning(true); return; }
             if (PlayerSaveData.IsRegion(game))
             {
                 regional.Suspended = false;
@@ -543,6 +556,8 @@ namespace WonderSound
             }
             if (save.Progress.RegionComplete("forest")) entries.Insert(entries.Count - 1, Spoken("reg_forest_leaf", () => voice.Say("reg_forest_leaf")));
             if (save.Progress.RegionComplete("concert")) entries.Insert(entries.Count - 1, Spoken("reg_music_leaf", () => voice.Say("reg_music_leaf")));
+            entries.Insert(entries.Count - 1, Spoken("learn_records", ShowLearningRecords));
+            if (save.Progress.LearningComplete) entries.Insert(entries.Count - 1, Spoken("learn_medal", () => voice.Say("learn_medal")));
             Menu(KingdomScreen.Collection, "每一份勇气，都闪闪发光", "已收藏 " + save.Progress.completed.Count + " 份发现  ·  " + save.Progress.stars + " 颗声音星星", entries, "collection");
             voice.Say("collection_intro", "stars", "n" + save.Progress.stars, "stars_end", "pet_rabbit");
         }
@@ -591,6 +606,7 @@ namespace WonderSound
         private void Navigate(Vector2 direction)
         {
             if (input.IsRebinding) return;
+            if (NavigateLearning(direction)) return;
             if (screen == KingdomScreen.RegionMusic || (RegionalScreen && regionBusy)) return;
             if (screen == KingdomScreen.RegionPlay && regional.Level.task == RegionTask.Map) { MoveRegion(direction); return; }
             if ((RegionalScreen || screen == KingdomScreen.RegionHelp) && direction.x != 0) return;
@@ -614,6 +630,7 @@ namespace WonderSound
         private void Command(GameCommand command)
         {
             if (input.IsRebinding) return;
+            if (HandleLearningCommand(command)) return;
             if (HandleRegionCommand(command)) return;
             if (command == GameCommand.Repeat)
             {
@@ -673,7 +690,7 @@ namespace WonderSound
         private void AudioChanged()
         {
             // Cancel interrupted cues before speaking. A fresh hint is always available.
-            if (screen == KingdomScreen.Forest || screen == KingdomScreen.Animal || screen == KingdomScreen.Concert || RegionalScreen || screen == KingdomScreen.RegionHelp) Pause();
+            if (screen == KingdomScreen.Forest || screen == KingdomScreen.Animal || screen == KingdomScreen.Concert || RegionalScreen || screen == KingdomScreen.RegionHelp || LearningScreen || screen == KingdomScreen.LearningFeedback) Pause();
             StopGuidance(); voice.Enqueue(true, null, "audio_changed");
         }
         private void SaveFailed()
@@ -684,6 +701,7 @@ namespace WonderSound
         }
         private void Update()
         {
+            UpdateLearningEcho();
             // Report after the current interaction so a following focus prompt cannot erase the warning.
             if (saveWarningPending && voice != null && !voice.IsSpeaking && guidance == null)
             {
@@ -696,6 +714,7 @@ namespace WonderSound
         private void OnDestroy()
         {
             if (input == null) return;
+            input.Letter -= OnLearningLetter; input.LearningCommand -= OnLearningInputCommand;
             input.Navigate -= Navigate; input.Note -= PlayNote; input.Command -= Command; input.GamepadConnectionChanged -= GamepadChanged; input.BindingChanged -= BindingChanged;
             voice.CaptionChanged -= view.Caption; audioService.DeviceChanged -= AudioChanged; save.SaveFailed -= SaveFailed;
             view.MenuPointer -= PointerMenu; view.CommandPointer -= Command; view.DirectionPointer -= Navigate; view.NotePointer -= PlayNote;

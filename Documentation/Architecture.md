@@ -23,7 +23,7 @@
 
 语音按短语 ID 组织于 `VoiceCatalog.json`，中文数字、坐标和百分比采用短语拼接。源音频均位于 Resources，运行不依赖系统 TTS。音频不存在时日志明确报错；资源验证和 Unity 编辑器内容验证负责提前发现缺失。
 
-当前进度存档 schemaVersion=2；设置仍为 schemaVersion=1。奖励账本是星星数量的唯一依据，恢复时去重并丢弃本版未知奖励；遇到更高版本存档先只读保护。寻宝保存每次有效移动，动物/音乐会保存已完成的轮次；未完成的当前音乐段从头继续。退出、暂停及设备切换不改变已完成奖励。
+当前进度存档 schemaVersion=3；设置仍为 schemaVersion=1。奖励账本是星星数量的唯一依据，恢复时去重并丢弃本版未知奖励；遇到更高版本存档先只读保护。寻宝保存每次有效移动，动物/音乐会保存已完成的轮次；未完成的当前音乐段从头继续。退出、暂停及设备切换不改变已完成奖励。
 
 修改公共接口时同步 `GameFlowManager`、`GameBootstrap`、测试和本文。当前没有工程外调用方。
 
@@ -44,3 +44,15 @@ RegionProgress 为每区保存关卡、介绍状态与 RegionCheckpoint。检查
 SaveService 在 v1 升级前保留原始主/备用档的 .v1.original 副本，再写入 v2。UnsupportedSaveVersionException 不被 AtomicStore 当成损坏档吞掉，避免未来档被默认存档覆盖。迁移失败或高版本档禁止覆盖，并在游戏内播报。
 
 InputService 仅在音乐模式实际变化时切换 ActionMap，避免地图重绘重置方向长按延迟。新任务示范期间阻止操作，暂停/退出清理协程与语音回调。页面列表分页保持文字大小与焦点同步。
+
+## 0.4.0 学习模块
+
+Core 增加 LearningSession、LearningQuestion/MathStep、Pinyin、LearningWord、LearningCheckpoint/Record。十五个 LearningLesson 与六十项 lexicon 存入 GameContent；JSON 为编辑器同步源，独立测试使用同源数据。数学题按配置验证算式与答案；拼音判定区分字母与声调；中文编辑仅使用明确的有限候选。
+
+LearningFlow/LearningView 接入原 partial 流程与界面。InputService 的 LearningInput partial 接收独立 Learning ActionMap；不直接在页面读 Keyboard，不通过系统 IME 输入。Shared 的键盘命令在学习模式被屏蔽，手柄命令保留。Music、Learning 模式互斥，切页抑制当帧遗留确认。
+
+每任务一个 LearningCheckpoint，保存三项难度、两套题之一、题目版本、轮次/小步、输入/正文、光标、提示与输入方式。LearningRecord 按题目和版本聚合记录；奖励仍由 completed 去重，十五个 advanced ID 将上限增至 111。旧 KingdomComplete 不包含新 ID，新 LearningComplete 单独触发纪念章和结尾。
+
+SaveService 接受 v1/v2/v3；迁移旧档前按原版本保留不可滚动覆盖的 .v1.original 或 .v2.original，再写 v3。高于 3 的版本只读保护，设置格式仍为 1。各调用方、独立测试、Unity 测试、内容/输入/语音校验已同步。
+
+VoiceService 对 teach_ 短语固定晓晓和 pitch=1，其他文案遵从音色/语速设置；学习长提示按当前短语更新字幕，避免整段串接字幕溢出。生成器临时音频放在 Temp/VoiceGeneration，避免 Unity 导入半成品。

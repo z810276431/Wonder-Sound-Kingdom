@@ -25,7 +25,8 @@ async def generate(selected,proxy):
         async with gate:
             for attempt in range(5):
                 try:
-                    temporary=path.with_suffix(".part")
+                    temporary=ROOT/"Temp"/"VoiceGeneration"/voice_id/(entry["id"]+".part")
+                    temporary.parent.mkdir(parents=True,exist_ok=True)
                     await edge_tts.Communicate(entry["text"],VOICES[voice_id],rate="-5%",proxy=proxy,connect_timeout=20,receive_timeout=45).save(str(temporary))
                     if temporary.stat().st_size<100:raise RuntimeError("Empty audio")
                     temporary.replace(path);cache[key]=fingerprint;finished+=1

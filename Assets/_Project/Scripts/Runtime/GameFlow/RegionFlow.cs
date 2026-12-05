@@ -52,6 +52,7 @@ namespace WonderSound
                     locked ? new[] { level.title, "reg_locked" } : done ? new[] { level.title, "reg_done" } : new[] { level.title },
                     () => StartRegionLevel(index, false), null, locked));
             }
+            entries.Add(Spoken("learn_adventure", () => ShowLearningList(region.id)));
             entries.Add(Spoken("reg_story", () => ShowRegion(region.id, true)));
             entries.Add(Entry("返回王国", "home_return", () => ShowHome()));
             Menu(KingdomScreen.RegionLevels, RegionTitle, "已完成 " + completed + " / 5 关 · 每关首次完成获得三颗星星", entries, region.id);

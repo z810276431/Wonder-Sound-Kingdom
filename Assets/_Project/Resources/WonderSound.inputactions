@@ -823,6 +823,1004 @@
           "isPartOfComposite": false
         }
       ]
+    },
+    {
+      "name": "Learning",
+      "id": "3c7eb68e-eee0-41b0-ae5a-c8971cb8a2a0",
+      "actions": [
+        {
+          "name": "LetterA",
+          "type": "Button",
+          "id": "3f246bdb-8655-4b8e-9d61-8cd686948f66",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "LetterB",
+          "type": "Button",
+          "id": "4d34a14a-c3c8-4e2d-81aa-5ecb4e08f0f5",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "LetterC",
+          "type": "Button",
+          "id": "a0c2915f-f15e-46ec-b628-d96198bb6a51",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "LetterD",
+          "type": "Button",
+          "id": "4f76b5a8-f6cb-48ab-8aea-58636471f094",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "LetterE",
+          "type": "Button",
+          "id": "fdd69ef1-27d7-4089-afd8-15e56a006a38",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "LetterF",
+          "type": "Button",
+          "id": "650da3f6-d31f-4b3f-ad2d-8b2d57a94d6e",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "LetterG",
+          "type": "Button",
+          "id": "5850dbca-44b2-461e-a552-3417a3649981",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "LetterH",
+          "type": "Button",
+          "id": "e6d6fb52-3a59-40ca-af2a-0578e98a52d0",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "LetterI",
+          "type": "Button",
+          "id": "0e9295f3-5bd3-4d39-8aaa-68c10d872368",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "LetterJ",
+          "type": "Button",
+          "id": "b4ba8d52-20e0-4758-a169-f648d78ad5ed",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "LetterK",
+          "type": "Button",
+          "id": "b2a6e742-d8f7-4c9d-8709-a30eb12c8d1a",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "LetterL",
+          "type": "Button",
+          "id": "66699515-d57a-4c92-9eb1-be30e0c78779",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "LetterM",
+          "type": "Button",
+          "id": "21e0adfb-0f84-45f9-861f-82ca0f234038",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "LetterN",
+          "type": "Button",
+          "id": "1cb3076c-5e45-42d4-8e67-85c6033efa9e",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "LetterO",
+          "type": "Button",
+          "id": "a6af6b86-58f1-43cf-8970-1fd67b5fef09",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "LetterP",
+          "type": "Button",
+          "id": "d7c2f172-330c-4282-8605-f7cda017c32d",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "LetterQ",
+          "type": "Button",
+          "id": "2e279b00-068a-4a6c-826c-0ed4897f5c17",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "LetterR",
+          "type": "Button",
+          "id": "8c1ad53b-f047-478e-8a95-a4336a0eab1a",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "LetterS",
+          "type": "Button",
+          "id": "514f8b87-d947-42c4-a6a2-8482b4f27597",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "LetterT",
+          "type": "Button",
+          "id": "fb399663-de2c-4c77-9dc1-e0a517112731",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "LetterU",
+          "type": "Button",
+          "id": "2a402e08-3d6d-4ea9-bdc4-609b4cd50362",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "LetterV",
+          "type": "Button",
+          "id": "6895562a-0e97-4fc5-b937-90101f268b47",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "LetterW",
+          "type": "Button",
+          "id": "1179e852-f566-4ca2-9aee-e828a9debc14",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "LetterX",
+          "type": "Button",
+          "id": "64e990f1-508d-47a1-b67b-f99e5055170e",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "LetterY",
+          "type": "Button",
+          "id": "530dff50-de93-4bd9-b385-9e6232199644",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "LetterZ",
+          "type": "Button",
+          "id": "aea1b264-99f8-413a-a294-2cd43a01e408",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Digit0",
+          "type": "Button",
+          "id": "1463c45f-df69-4b85-9b80-5a75b5bd3fe6",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Digit1",
+          "type": "Button",
+          "id": "c0336023-ad67-4b07-bef5-9c997a5a835e",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Digit2",
+          "type": "Button",
+          "id": "2a140493-3501-417e-83fa-21e59f6eca91",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Digit3",
+          "type": "Button",
+          "id": "faad7231-7c09-4da5-b858-1cfa774be5d3",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Digit4",
+          "type": "Button",
+          "id": "9404f37e-960a-42d1-808d-95862d02f1a8",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Digit5",
+          "type": "Button",
+          "id": "d54d9cfa-3212-49a9-8682-e4ce5cac5867",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Digit6",
+          "type": "Button",
+          "id": "4892ce27-907b-4150-bf5c-0626f68090ee",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Digit7",
+          "type": "Button",
+          "id": "809ebf06-d6b0-480b-964c-f553c19a73cf",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Digit8",
+          "type": "Button",
+          "id": "25b28057-c2c8-4ae6-a7f5-930b53c583c9",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Digit9",
+          "type": "Button",
+          "id": "a6b52d19-dc9a-4398-bf20-c35ef209dd58",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Submit",
+          "type": "Button",
+          "id": "6f749be6-1232-40ff-8efe-6c37365d1b4a",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Space",
+          "type": "Button",
+          "id": "47c22abe-c023-4f5b-b218-83a0e3c3a05c",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Delete",
+          "type": "Button",
+          "id": "e83b24e8-a050-42a3-96de-927f70be3cbc",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Focus",
+          "type": "Button",
+          "id": "dfb338fb-3e51-4195-b853-ec9f64d763fc",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Help",
+          "type": "Button",
+          "id": "05d3d1e0-bfff-4687-96eb-b326b411ba77",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Listen",
+          "type": "Button",
+          "id": "3b590518-3857-4926-b391-05b692102c51",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Read",
+          "type": "Button",
+          "id": "83873069-611e-44ec-8956-6dcbfb96adac",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "Cancel",
+          "type": "Button",
+          "id": "5e5d18c0-3252-4783-933a-4bfe08b6990f",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        }
+      ],
+      "bindings": [
+        {
+          "name": "",
+          "id": "3ee50d99-e435-4cb1-b713-b07f125e857d",
+          "path": "<Keyboard>/a",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "LetterA",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "69cd5ac1-6f6c-447a-8c93-0fae876250b0",
+          "path": "<Keyboard>/b",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "LetterB",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "2153ef51-7306-4746-b730-564887823912",
+          "path": "<Keyboard>/c",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "LetterC",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "25cc96f8-d527-4d81-b87d-2e8886313093",
+          "path": "<Keyboard>/d",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "LetterD",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "603700fc-bfca-42f0-b959-873229dbbf60",
+          "path": "<Keyboard>/e",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "LetterE",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "3cb5e136-22c0-4e28-85c8-dcf1998fec01",
+          "path": "<Keyboard>/f",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "LetterF",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "d139e232-e854-4887-a511-41cb9f610082",
+          "path": "<Keyboard>/g",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "LetterG",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "df1062f0-2ace-432d-8a28-7f4735827a25",
+          "path": "<Keyboard>/h",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "LetterH",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "77ce67c0-141f-499e-b08d-6e27b81f943e",
+          "path": "<Keyboard>/i",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "LetterI",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "cecf560d-55bc-4a21-82cf-8fcca14c9525",
+          "path": "<Keyboard>/j",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "LetterJ",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "f11d7cad-ea8b-48a3-8011-f41998ba696a",
+          "path": "<Keyboard>/k",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "LetterK",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "ad60b0e4-7ee9-4fe1-aac8-87611e09c48c",
+          "path": "<Keyboard>/l",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "LetterL",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "85586eae-cd29-41f8-aca1-943b3638d75d",
+          "path": "<Keyboard>/m",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "LetterM",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "6600e07f-1689-4d1e-b890-606f9d21f381",
+          "path": "<Keyboard>/n",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "LetterN",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "b5eb58ef-ae01-4c2a-a9c2-39a854b2550d",
+          "path": "<Keyboard>/o",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "LetterO",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "8e851224-146f-4406-b829-deabee9b9e1c",
+          "path": "<Keyboard>/p",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "LetterP",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "b869ac46-cf8d-4178-97a1-f5bede54f585",
+          "path": "<Keyboard>/q",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "LetterQ",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "904b9568-3480-404c-89ea-e8f309da6f9f",
+          "path": "<Keyboard>/r",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "LetterR",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "69d13a57-2241-47e1-8a74-129b36e9d1c7",
+          "path": "<Keyboard>/s",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "LetterS",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "5ed9dd2f-2d9f-4a30-a100-4e8d466a4b68",
+          "path": "<Keyboard>/t",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "LetterT",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "f64cc326-f5d5-46eb-8ea6-5caafad9d70b",
+          "path": "<Keyboard>/u",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "LetterU",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "13c1e1ec-ae5e-4849-a4ba-62543bfd27c7",
+          "path": "<Keyboard>/v",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "LetterV",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "d57f0d72-46dc-46a0-a817-357830aeea36",
+          "path": "<Keyboard>/w",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "LetterW",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "15477944-4467-450c-a588-9735ed2cbbb7",
+          "path": "<Keyboard>/x",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "LetterX",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "c50d3b82-0df0-4b9e-93ea-96058af0b2d4",
+          "path": "<Keyboard>/y",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "LetterY",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "5f51aa23-fac6-4fdb-a48f-cbf4d68c7e33",
+          "path": "<Keyboard>/z",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "LetterZ",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "c6aa2397-21be-4147-81d2-bac08306e645",
+          "path": "<Keyboard>/0",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Digit0",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "16f5e81b-6fb0-46a7-90b4-d48b7c7711fe",
+          "path": "<Keyboard>/numpad0",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Digit0",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "e8d9260d-7219-44a9-95b3-1f98f1de0a11",
+          "path": "<Keyboard>/1",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Digit1",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "72e0cb5e-f281-4502-979f-6ecf87da6970",
+          "path": "<Keyboard>/numpad1",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Digit1",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "5cdff07f-44e8-4309-9443-07c980dd5576",
+          "path": "<Keyboard>/2",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Digit2",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "fe2c71f4-63da-4cc5-9950-2bac34d4b0ad",
+          "path": "<Keyboard>/numpad2",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Digit2",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "60956ae7-748e-460c-be1a-114e18707a16",
+          "path": "<Keyboard>/3",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Digit3",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "66340cd7-cccc-4a66-8843-6e4fe19697e3",
+          "path": "<Keyboard>/numpad3",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Digit3",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "dc2a3880-859e-4911-90b8-77a7fa53b65d",
+          "path": "<Keyboard>/4",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Digit4",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "b61f85a4-c0b7-45e6-bea5-ae158466ed0b",
+          "path": "<Keyboard>/numpad4",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Digit4",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "3e04048d-3ecf-4fbb-b706-f7b7bf96ddac",
+          "path": "<Keyboard>/5",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Digit5",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "029e0fbf-2c89-4d41-9c80-706b3a1421e5",
+          "path": "<Keyboard>/numpad5",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Digit5",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "21515ca4-4f1c-4081-834a-e408397dbb4a",
+          "path": "<Keyboard>/6",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Digit6",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "dd27f946-384e-4142-bfda-835ae645c723",
+          "path": "<Keyboard>/numpad6",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Digit6",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "f3861eb3-66b2-4a01-af0f-ff7dbda33129",
+          "path": "<Keyboard>/7",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Digit7",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "df11fff4-da4b-4f37-b772-911508eee930",
+          "path": "<Keyboard>/numpad7",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Digit7",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "3a9e47c9-379c-434b-900f-7f36c272941f",
+          "path": "<Keyboard>/8",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Digit8",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "597fa8d7-f4c6-4a81-9186-1557dd6cd09b",
+          "path": "<Keyboard>/numpad8",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Digit8",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "5b0a1bd1-e244-4161-a51f-d2f1eb473362",
+          "path": "<Keyboard>/9",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Digit9",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "ce5c41a6-c71f-483c-8c07-6c4ea307c88d",
+          "path": "<Keyboard>/numpad9",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Digit9",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "80695192-e945-4b38-8ac4-aeb1546d537c",
+          "path": "<Keyboard>/enter",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Submit",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "d4e7ef0b-6279-470c-aba1-f24626555ccb",
+          "path": "<Keyboard>/space",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Space",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "8abdcb0b-1321-4a07-895e-0bbc7a4d495f",
+          "path": "<Keyboard>/backspace",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Delete",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "7e83fa96-f97f-4ddd-a6bc-143b6676c478",
+          "path": "<Keyboard>/tab",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Focus",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "22aae96e-4738-4def-b852-2bd1c9c5588b",
+          "path": "<Keyboard>/f1",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Help",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "5aa45dcf-c2c7-4601-a9db-f3366ce012b7",
+          "path": "<Keyboard>/f2",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Listen",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "a15db89c-ac24-4188-bc88-1338a5bd3ff3",
+          "path": "<Keyboard>/f3",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Read",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "63c3f1f0-9956-4555-a50a-95b9d7f321b8",
+          "path": "<Keyboard>/escape",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Cancel",
+          "isComposite": false,
+          "isPartOfComposite": false
+        }
+      ]
     }
   ],
   "controlSchemes": []

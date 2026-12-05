@@ -79,6 +79,44 @@ for path in (ROOT/'Assets/_Project/Scripts/Runtime').rglob('*.cs'):
  for key in re.findall(r'"((?:reg_|ocean_|castle_|friendship_|sound_)[a-z0-9_]+)"',path.read_text(encoding='utf-8-sig')):
   if key.endswith('_'):continue
   check(key in ids,'Unknown authored regional speech '+key+' in '+path.name)
+# Advanced tasks, finite Chinese lexicon and independent input map.
+lessons=content.get('lessons',[]);lexicon=content.get('lexicon',[])
+check(len(lessons)==15,'Expected 15 advanced lessons')
+check(len(lexicon)==60,'Expected 60 finite dictionary entries')
+check(len({w['id'] for w in lexicon})==len(lexicon),'Duplicate dictionary IDs')
+check(len({(w['code'],w['text']) for w in lexicon})==len(lexicon),'Duplicate dictionary candidates')
+for word in lexicon:
+ check(bool(re.fullmatch('[a-z]+',word['code'])),'Invalid candidate spelling '+word['id'])
+ check(word['speech'] in ids and word['pronunciation'] in ids,'Missing dictionary speech '+word['id'])
+question_ids=[]
+for lesson in lessons:
+ check(len(lesson['rounds'])==3,'Expected three rounds '+lesson['id'])
+ check(lesson['title'] in ids and lesson['description'] in ids,'Missing lesson speech')
+ for round in lesson['rounds']:
+  check(len(round['variants'])==6,'Expected three tiers with two question sets')
+  for q in round['variants']:
+   question_ids.append(q['id'])
+   for key in ['prompt','hint','feedback','model']:
+    if q[key]:check(q[key] in ids,'Missing advanced speech '+q[key])
+   for key in q['examples']:check(key in ids,'Missing teaching example '+key)
+   if q['kind']==0:
+    value=0
+    for step in q['calculation']:
+     a=value if step['usePrevious'] else step['left'];b=step['right'];op=step['operation']
+     check(op!=3 or b>0 and a%b==0,'Invalid division '+q['id'])
+     value=a+b if op==0 else a-b if op==1 else a*b if op==2 else a//b if b else -1
+     check(0<=value<=100,'Out-of-range math '+q['id'])
+    check(str(value)==q['answer'],'Math answer mismatch '+q['id'])
+   if q['kind']==4:
+    for c in q['answer']:check(c in '。，' or any(w['text']==c for w in lexicon),'Target cannot be typed: '+c)
+check(len(question_ids)==len(set(question_ids))==270,'Expected 270 distinct question variants')
+learning_map=next(m for m in load(RES/'WonderSound.inputactions')['maps'] if m['name']=='Learning')
+for c in 'abcdefghijklmnopqrstuvwxyz':check(any(b['action']=='Letter'+c.upper() and b['path']=='<Keyboard>/'+c for b in learning_map['bindings']),'Missing learning letter '+c)
+for n in range(10):
+ for path in ['<Keyboard>/'+str(n),'<Keyboard>/numpad'+str(n)]:check(any(b['action']=='Digit'+str(n) and b['path']==path for b in learning_map['bindings']),'Missing learning digit '+path)
+for action,key in [('Help','f1'),('Listen','f2'),('Read','f3'),('Delete','backspace'),('Focus','tab'),('Space','space'),('Submit','enter'),('Cancel','escape')]:
+ check(any(b['action']==action and b['path']=='<Keyboard>/'+key for b in learning_map['bindings']),'Missing learning control '+key)
+for n in range(101,112):check('n'+str(n) in ids,'Missing advanced reward number')
 actions=load(RES/'WonderSound.inputactions')['maps'][0]
 names=[a['name'] for a in actions['actions']]
 check(len(names)==len(set(names)),'Duplicate action names')
