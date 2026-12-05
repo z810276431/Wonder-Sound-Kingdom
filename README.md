@@ -18,6 +18,12 @@
 
 完整玩法见 [GameDesign.md](Documentation/GameDesign.md)，三区设计与实施范围见 [FutureRegions.md](Documentation/FutureRegions.md)，实际验证记录见 [Verification.md](Documentation/Verification.md)。实际儿童试玩、真实手柄与音频设备验收仍需继续。
 
+## 进阶内容规划（尚未实现）
+
+[智慧探险篇规划](Documentation/AdvancedLearningDesign.md) 将数学计算、拼音拼读和中文打字接到现有五区，每区三个进阶任务，共十五关。建议先做八关，验证数字答题、拼音输入、候选字朗读与修改；后续补乘除、两步问题与综合任务。全部实现后计划上限为 111 星。
+
+该文件目前是设计，0.3.0 的可玩内容和 66 星上限保持不变。
+
 ## 更新与存档
 
 下载正式版 Windows ZIP 后，完整解压到新文件夹，再运行 `WonderSoundKingdom.exe`。游戏数据和运行库必须和 EXE 一起保留。
