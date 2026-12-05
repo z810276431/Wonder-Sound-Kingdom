@@ -36,6 +36,7 @@ namespace WonderSound
             var view = gameObject.AddComponent<GameView>(); view.Initialize(save.Settings);
             var updates = gameObject.AddComponent<UpdateService>();
             var flow = gameObject.AddComponent<GameFlowManager>(); flow.Initialize(input, voice, audio, save, view, content, updates);
+            updates.AcknowledgeStartup(save, voice);
         }
     }
 }

@@ -68,10 +68,10 @@ namespace WonderSound.Tests
         [Test]
         public void ReleaseParserRejectsPrereleasesAndUntrustedLinks()
         {
-            string valid = "{\"tag_name\":\"v0.3.0\",\"html_url\":\"" + UpdatePolicy.ReleasesPage + "/tag/v0.3.0\",\"body\":\"New music\"}";
+            string valid = UpdateFixtures.Release("v0.3.0");
             Assert.That(UpdateService.Parse(valid, "0.2.0").status, Is.EqualTo(UpdateStatus.Available));
             Assert.That(UpdateService.Parse(valid, "0.3.0").status, Is.EqualTo(UpdateStatus.Current));
-            Assert.That(UpdateService.Parse(valid.Replace("{", "{\"prerelease\":true,"), "0.2.0").status, Is.EqualTo(UpdateStatus.Invalid));
+            Assert.That(UpdateService.Parse(valid.Replace("\"prerelease\":false", "\"prerelease\":true"), "0.2.0").status, Is.EqualTo(UpdateStatus.Invalid));
             Assert.That(UpdateService.Parse(valid.Replace("github.com", "github.com.evil.test"), "0.2.0").status, Is.EqualTo(UpdateStatus.Invalid));
             Assert.That(UpdateService.Parse("not json", "0.2.0").status, Is.EqualTo(UpdateStatus.Invalid));
         }

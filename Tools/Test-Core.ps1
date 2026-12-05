@@ -10,7 +10,7 @@ $files += Join-Path $ProjectRoot 'Assets\_Project\Tests\EditMode\RegionScenarios
 $files += Join-Path $ProjectRoot 'Assets\_Project\Tests\EditMode\LearningScenarios.cs'
 $files += Join-Path $ProjectRoot 'Tools\CoreTestRunner.cs'
 $exe = Join-Path $output 'CoreTests.exe'
-& $compiler /nologo /warnaserror /target:exe /r:System.Runtime.Serialization.dll "/out:$exe" $files
+& $compiler /nologo /warnaserror /target:exe /r:System.Runtime.Serialization.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll "/out:$exe" $files
 if ($LASTEXITCODE -ne 0) { throw 'Core compilation failed.' }
 & $exe (Join-Path $ProjectRoot 'Assets\_Project\Resources\Content.json') | Tee-Object -FilePath (Join-Path $output 'core-tests.txt')
 if ($LASTEXITCODE -ne 0) { throw 'Core tests failed.' }

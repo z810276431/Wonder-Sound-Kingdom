@@ -97,6 +97,12 @@ namespace WonderSound.Editor
                 scenes = new[] { ScenePath }, locationPathName = Path.Combine(buildDirectory, "WonderSoundKingdom.exe"), target = BuildTarget.StandaloneWindows64, options = BuildOptions.None
             });
             if (report.summary.result != BuildResult.Succeeded) throw new InvalidOperationException("Windows build failed: " + report.summary.result);
+            string output = Path.GetFullPath(buildDirectory);
+            File.WriteAllText(Path.Combine(output, "WonderSoundKingdom.version"), PlayerSettings.bundleVersion + "\n");
+            string updater = Path.GetFullPath("TestResults/UpdaterBuild/WonderSoundUpdater.exe");
+            if (!File.Exists(updater)) throw new FileNotFoundException("Build the updater with Tools/Updater/Build.ps1 before building Windows.");
+            Directory.CreateDirectory(Path.Combine(output, "UpdateTools"));
+            File.Copy(updater, Path.Combine(output, "UpdateTools/WonderSoundUpdater.exe"), true);
             Debug.Log("Windows build ready: " + Path.Combine(buildDirectory, "WonderSoundKingdom.exe"));
         }
     }

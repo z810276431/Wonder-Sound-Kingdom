@@ -30,3 +30,5 @@ Tools/generate_doubao_voice.py 使用火山引擎官方 HTTP Chunked API。维�
 教学示范以中文音节、汉字或词语为合成文本，不把拉丁拼音直接当 TTS 文本。teach_ 资源固定晓晓/原速，不随旁白选择和语速变化；题干、键名、候选释义仍使用玩家所选音色。原始文本、提供者和人工听审状态见 LearningPronunciationReview.json。所有条目目前仍标为 pending-human-listening-review，尚未获得专业发音审校或教学效果验收。
 
 新增文案后先更新目录，再运行自然配音生成和 Generate-Voice.ps1。-MissingOnly 仅适用于新增且已存在音频文本未改动的短语；修改已有文本需重新生成对应备用音频。临时自然语音写入 Temp/VoiceGeneration，避免把 .part 导入资源。
+
+0.4.1 新增 23 段更新确认、下载/校验/安装进度、失败与成功提示；当前每种音色共 1188 段，三套自然语音 3564 个 MP3、Huihui 1188 个 WAV。历史版本的数量说明保留。

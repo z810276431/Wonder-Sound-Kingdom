@@ -1,4 +1,4 @@
-﻿param(
+param(
     [ValidateSet('Prepare', 'Test', 'Build')][string]$Mode = 'Test',
     [string]$UnityPath = 'D:\Unity\Editors\6000.0.62f1\Editor\Unity.exe',
     [string]$ProjectRoot = (Split-Path -Parent $PSScriptRoot),
@@ -20,6 +20,8 @@ function Invoke-UnityStep([string]$Name, [string[]]$ExtraArguments) {
     if ($process.ExitCode -ne 0) { throw ('Unity step {0} failed with code {1}. See {2}' -f $Name, $process.ExitCode, $log) }
 }
 if ($Mode -eq 'Build') {
+    & (Join-Path $PSScriptRoot 'Updater\Build.ps1') -OutputDirectory (Join-Path $ProjectRoot 'TestResults\UpdaterBuild')
+    if (-not $?) { throw 'Updater build failed.' }
     Invoke-UnityStep 'build-windows' @('-executeMethod', 'WonderSound.Editor.ProjectSetup.BuildWindows', '-quit')
     $buildRoot = if ($env:WONDERSOUND_BUILD_OUTPUT) { $env:WONDERSOUND_BUILD_OUTPUT } else { Join-Path $ProjectRoot 'Builds\Windows' }
     $builtGame = Join-Path $buildRoot 'WonderSoundKingdom.exe'

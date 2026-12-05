@@ -56,3 +56,13 @@ LearningFlow/LearningView 接入原 partial 流程与界面。InputService 的 L
 SaveService 接受 v1/v2/v3；迁移旧档前按原版本保留不可滚动覆盖的 .v1.original 或 .v2.original，再写 v3。高于 3 的版本只读保护，设置格式仍为 1。各调用方、独立测试、Unity 测试、内容/输入/语音校验已同步。
 
 VoiceService 对 teach_ 短语固定晓晓和 pitch=1，其他文案遵从音色/语速设置；学习长提示按当前短语更新字幕，避免整段串接字幕溢出。生成器临时音频放在 Temp/VoiceGeneration，避免 Unity 导入半成品。
+
+## 0.4.1 自动更新
+
+UpdateService 只访问公开 GitHub release/asset URL，不使用账号或 token。UpdateResult 包含经过大小、digest 与地址验证的 ZIP/校验资产；DownloadHandlerFile 流式下载后由后台任务校验。UpdateFlow 提供检查、确认、下载、安装四种页面，进入其他页面取消未完成请求，更新期间保持后台运行并在结束时恢复设置。
+
+Core 的 UpdatePackage 负责版本包名、哈希、ZIP 路径/容量/必需文件和任务路径校验。Tools/Updater 的独立 .NET 进程编译进 Windows 输出，不依赖 Unity；它等待旧进程退出、保存存档快照、原子切换安装目录并等待启动确认。事务状态写入更新目录；失败恢复旧目录和旧存档，同时保留新版写过的存档。
+
+GameBootstrap 在初始化成功后由 UpdateService 检查更新任务参数并写 healthy 标记。运行游戏只使用自己的安装目录和当前用户固定存档目录；测试文件夹与实机程序测试分别记录。SaveService 接口和 v3 存档格式不变。
+
+构建脚本增加 updater 编译与版本标记，发布脚本强制核对远端 digest/大小，CI 增加独立回退回归。所有调用方、输入、配音与文档已同步。

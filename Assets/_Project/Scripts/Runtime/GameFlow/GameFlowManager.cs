@@ -6,7 +6,7 @@ using WonderSound.Core;
 
 namespace WonderSound
 {
-    public enum KingdomScreen { Home, Story, ForestRegion, MusicVillage, Levels, Tutorial, Forest, Animal, Concert, Pause, Settings, VoiceChoices, Controls, Updates, Collection, Reward, Exit, RegionIntro, RegionLevels, RegionTutorial, RegionPlay, RegionMusic, RegionHelp, Ending, LearningIntro, LearningHub, LearningList, LearningLesson, LearningSettings, LearningPlay, LearningCandidates, LearningPad, LearningHelp, LearningFeedback, LearningReward, LearningRecords, LearningEnding }
+    public enum KingdomScreen { Home, Story, ForestRegion, MusicVillage, Levels, Tutorial, Forest, Animal, Concert, Pause, Settings, VoiceChoices, Controls, Updates, Collection, Reward, Exit, RegionIntro, RegionLevels, RegionTutorial, RegionPlay, RegionMusic, RegionHelp, Ending, LearningIntro, LearningHub, LearningList, LearningLesson, LearningSettings, LearningPlay, LearningCandidates, LearningPad, LearningHelp, LearningFeedback, LearningReward, LearningRecords, LearningEnding, UpdateConfirm, UpdateDownload, UpdateInstalling }
 
     public sealed partial class GameFlowManager : MonoBehaviour
     {
@@ -81,7 +81,7 @@ namespace WonderSound
             StopGuidance(); voice.ClearScene(); screen = next;
             learningEchoPending = false;
             input.SetLearningMode(next == KingdomScreen.LearningPlay || next == KingdomScreen.LearningCandidates || next == KingdomScreen.LearningHelp || next == KingdomScreen.LearningPad);
-            if (updates != null) updates.Cancel();
+            if (updates != null && next != KingdomScreen.Updates && next != KingdomScreen.UpdateConfirm && next != KingdomScreen.UpdateDownload && next != KingdomScreen.UpdateInstalling) updates.Cancel();
             input.SetMusicMode(false);
             input.RepeatDirections = true;
             choices = entries; focus = Mathf.Clamp(selected, 0, entries.Count - 1);
@@ -460,31 +460,6 @@ namespace WonderSound
             save.Settings.voiceId = id; save.SaveSettings(); voice.Apply(save.Settings); ShowVoices();
             voice.Say("voice_" + id, "voice_preview");
         }
-        private void ShowUpdates(bool announce = true)
-        {
-            string description = "当前版本 " + Application.version + " · 手动检查更新，进度保留在本机。";
-            if (lastUpdate != null && lastUpdate.status == UpdateStatus.Available) description = "发现新版本 " + lastUpdate.version + " · 下载完整 Windows 游戏包后解压到新文件夹。";
-            Menu(KingdomScreen.Updates, "让王国继续长大", description, new List<MenuEntry> {
-                Entry("检查新版本", "update_check", CheckUpdates),
-                Entry("打开官方更新页面", "update_open", OpenUpdatePage),
-                Entry("返回王国", "back", () => ShowHome())
-            }, "forest", announce ? "update_intro" : null);
-        }
-        private void CheckUpdates()
-        {
-            voice.Say("update_checking");
-            updates.Check(result => {
-                if (screen != KingdomScreen.Updates) return;
-                lastUpdate = result; ShowUpdates(false);
-                voice.Say(result.status == UpdateStatus.Available ? "update_available" : result.status == UpdateStatus.Current ? "update_latest" :
-                    result.status == UpdateStatus.Unavailable ? "update_unavailable" : result.status == UpdateStatus.Invalid ? "update_invalid" : "update_network_error");
-            });
-        }
-        private void OpenUpdatePage()
-        {
-            string page = lastUpdate != null && UpdatePolicy.IsOfficialReleaseUrl(lastUpdate.page) ? lastUpdate.page : UpdatePolicy.ReleasesPage;
-            Application.OpenURL(page); voice.Say("update_opened");
-        }
         private static string Percent(float value) { return Mathf.RoundToInt(value * 100) + "%"; }
         private static string VolumeKey(float value) { return "volume_" + Mathf.RoundToInt(value * 100); }
         private static float Cycle(float value, float[] options, int step)
@@ -630,6 +605,7 @@ namespace WonderSound
         private void Command(GameCommand command)
         {
             if (input.IsRebinding) return;
+            if (HandleUpdateCommand(command)) return;
             if (HandleLearningCommand(command)) return;
             if (HandleRegionCommand(command)) return;
             if (command == GameCommand.Repeat)

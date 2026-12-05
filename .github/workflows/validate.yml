@@ -14,6 +14,9 @@ jobs:
       - name: Run core regression tests
         shell: pwsh
         run: ./Tools/Test-Core.ps1
+      - name: Run updater archive and rollback tests
+        shell: pwsh
+        run: ./Tools/Test-Updater.ps1
       - name: Validate offline assets and input mappings
         shell: pwsh
         run: python ./Tools/validate_assets.py
