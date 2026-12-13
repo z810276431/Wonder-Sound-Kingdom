@@ -428,7 +428,7 @@ namespace WonderSound
             if (command == LearningInputCommand.Space)
             {
                 if (learning.Question.kind == LearningKind.Chinese) OpenLearningCandidates();
-                else if (learning.Question.kind == LearningKind.Keys) OnLearningLetter(' ');
+                else if (learning.Question.kind == LearningKind.Keys || learning.Question.kind == LearningKind.Spelling) OnLearningLetter(' ');
                 return;
             }
             if (command == LearningInputCommand.Submit)

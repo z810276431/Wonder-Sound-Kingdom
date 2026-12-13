@@ -130,6 +130,38 @@ namespace WonderSound.Core
             wrongTone = actualTone != 0 && targetTone != 0 && actualTone != targetTone;
             return !wrongTone && (!requireTone || actualTone == targetTone);
         }
+        public static bool MatchesSyllables(string raw, string[] expected, out bool wrongTone)
+        {
+            wrongTone = false;
+            if (expected == null || expected.Length < 2 || string.IsNullOrEmpty(raw)) return false;
+            if (raw.IndexOf(' ') < 0) return MatchSequence(raw, expected, 0, out wrongTone) && !wrongTone;
+            string[] entered = raw.Split(new[] { ' ' }, StringSplitOptions.None);
+            if (entered.Length != expected.Length) return false;
+            bool spellingMatches = true;
+            for (int i = 0; i < expected.Length; i++)
+            {
+                bool syllableWrongTone;
+                bool matches = Matches(entered[i], expected[i], false, out syllableWrongTone);
+                spellingMatches &= matches || syllableWrongTone;
+                wrongTone |= syllableWrongTone;
+            }
+            wrongTone &= spellingMatches;
+            return spellingMatches && !wrongTone;
+        }
+        private static bool MatchSequence(string raw, string[] expected, int index, out bool wrongTone)
+        {
+            wrongTone = false;
+            if (index == expected.Length) return raw.Length == 0;
+            // Segment against the task's fixed syllables; never guess or correct a spelling.
+            for (int length = 1; length <= Math.Min(13, raw.Length); length++)
+            {
+                bool currentWrongTone, restWrongTone;
+                if (!Matches(raw.Substring(0, length), expected[index], false, out currentWrongTone) && !currentWrongTone) continue;
+                if (!MatchSequence(raw.Substring(length), expected, index + 1, out restWrongTone)) continue;
+                wrongTone = currentWrongTone || restWrongTone; return true;
+            }
+            return false;
+        }
     }
     [Serializable] public sealed class LearningCheckpoint
     {
@@ -205,6 +237,7 @@ namespace WonderSound.Core
             if (c >= 'a' && c <= 'z') return true;
             if (Question.kind == LearningKind.Keys) return c == ' ';
             if (Question.kind == LearningKind.Chinese) return false;
+            if (Question.kind == LearningKind.Spelling && c == ' ') return true;
             return "üāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ12345".IndexOf(c) >= 0;
         }
         public bool Insert(char raw, bool selection = false)
@@ -293,9 +326,12 @@ namespace WonderSound.Core
                     break;
                 case LearningKind.Chinese: correct = value == question.answer; break;
                 case LearningKind.Spelling:
-                    bool wrong; correct = Pinyin.Matches(value, question.syllables[State.part], false, out wrong);
+                    bool wrong;
+                    bool wholeWord = Pinyin.MatchesSyllables(value, question.syllables, out wrong);
+                    if (wholeWord || wrong) correct = wholeWord;
+                    else correct = Pinyin.Matches(value, question.syllables[State.part], false, out wrong);
                     if (wrong) return Error(LearningCheck.WrongTone);
-                    if (correct && State.part + 1 < question.syllables.Length) { State.part++; State.buffer = ""; State.cursor = 0; return LearningCheck.PartComplete; }
+                    if (correct && !wholeWord && State.part + 1 < question.syllables.Length) { State.part++; State.buffer = ""; State.cursor = 0; return LearningCheck.PartComplete; }
                     break;
                 case LearningKind.Tone:
                     string code; int tone; Pinyin.TryParse(question.answer, out code, out tone);

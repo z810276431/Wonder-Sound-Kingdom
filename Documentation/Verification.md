@@ -2,6 +2,26 @@
 
 更新日期：2026-12-05（Asia/Shanghai）；首轮离线检查于 2026-12-03 完成。工作目录：`E:/personal_file/study/Wonder-Sound-Kingdom`。
 
+## 双击发布脚本验证（2026-12-13）
+
+新增根目录 `发布游戏.cmd` 和 `Tools/Start-Release.ps1`，复用 `Tools/Publish-Release.ps1` 完成工具准备、版本/说明输入、测试构建、源码提交推送、草稿上传校验和正式发布；窗口保留结果，日志写入忽略的 `TestResults`。修正根目录发布产物的忽略范围，避免忽略 `Documentation/Releases` 中应提交的版本说明。
+
+`Tools/Test-Release.ps1` 使用独立临时 Git 工作区、本地 bare 远端及模拟 GitHub CLI，验证只检查不修改、版本与说明提交、测试构建顺序、main 推送、标签对应提交、打包及附件校验、草稿转正式、拒绝重复版本、测试失败阻止提交/发布、同版本重试和 digest 不符阻止发布。PowerShell 语法解析和 diff 空白检查通过。CI 接入此隔离回归。
+
+本次未上传真实 GitHub 版本；首次官方 CLI 下载、浏览器登录及真实上传需在实际发布时执行，隔离测试不代表这些网络步骤已完成。
+
+## 森林投递员拼音输入修复（2026-12-13）
+
+原拼写题只判定当前单个音节，空格输入被忽略，导致完整词语拼音无法通过。现保留逐音节提交，并支持整词连写及空格分隔；主动输入的错误声调仍拒绝，错误输入保留供修改。输入面板显示当前音节与提交方式。
+
+| 检查 | 实际结果 |
+| --- | --- |
+| `Tools/Test-Core.ps1` | 48 组通过，0 失败；新增全部拼写题的整词连写/空格、无调/数字声调、大小写与草稿恢复，以及错拼、错调、逐音节续答回归 |
+| `Tools/Unity.ps1 -Mode Test` | EditMode 44 通过；PlayMode 23 通过；实际键盘事件完成森林投递员，覆盖空格输入、暂停恢复、逐音节与整词提交、三题记录和奖励 |
+| `Tools/Unity.ps1 -Mode Build -OutputDirectory Builds/Windows-pinyin-fix` | Windows 构建成功，入口 `Builds/Windows-pinyin-fix/WonderSoundKingdom.exe`；本地修复构建，尚未发布 |
+
+本次未进行实体键盘人工试玩或独立程序运行验收。构建日志与 Unity 测试报告位于 `TestResults`。
+
 ## 0.4.1 公开仓库自动更新验证（2026-12-05）
 
 用户确认仓库已公开后，匿名 API 实际返回 public/private=false。运行时代码去掉登录方案，不保存 token、不附带 GitHub CLI。新增更新确认、流式下载、双重 SHA-256、ZIP 校验、独立安装/回退和新版启动确认；现有存档仍为 v3。

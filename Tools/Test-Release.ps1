@@ -1,0 +1,123 @@
+param([string]$ProjectRoot = (Split-Path -Parent $PSScriptRoot))
+$ErrorActionPreference = 'Stop'
+$root = Join-Path $ProjectRoot ('TestResults\ReleaseTests\' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $root -Force | Out-Null
+$publisher = Join-Path $ProjectRoot 'Tools\Publish-Release.ps1'
+$previousFixture = $env:WSK_RELEASE_FIXTURE
+$previousFailure = $env:WSK_RELEASE_FAILURE
+function Assert-Release([bool]$Condition, [string]$Message) { if (-not $Condition) { throw $Message } }
+function Fixture-Git([string]$Directory, [string[]]$Arguments) {
+    $output = & git -C $Directory @Arguments
+    if ($LASTEXITCODE -ne 0) { throw ('Fixture git failed: ' + ($Arguments -join ' ')) }
+    return $output
+}
+function New-ReleaseFixture([string]$Name) {
+    $directory = Join-Path $root $Name
+    New-Item -ItemType Directory -Path $directory -Force | Out-Null
+    $remote = Join-Path $directory 'remote.git'
+    $null = & git init --bare --quiet $remote
+    if ($LASTEXITCODE -ne 0) { throw 'Could not create local bare fixture.' }
+    $work = Join-Path $directory 'work'
+    New-Item -ItemType Directory -Path $work | Out-Null
+    $null = Fixture-Git $work @('init', '--quiet', '-b', 'main')
+    $null = Fixture-Git $work @('config', 'user.name', 'Release test')
+    $null = Fixture-Git $work @('config', 'user.email', 'release-test@example.invalid')
+    $official = 'https://github.com/z810276431/Wonder-Sound-Kingdom.git'
+    $null = Fixture-Git $work @('remote', 'add', 'origin', 'git@github.com:z810276431/Wonder-Sound-Kingdom.git')
+    # Every fetch/push goes to this local bare repository, never GitHub.
+    $null = Fixture-Git $work @('config', '--add', ('url.' + $remote.Replace('\', '/') + '.insteadOf'), $official)
+    $null = Fixture-Git $work @('config', '--add', ('url.' + $remote.Replace('\', '/') + '.insteadOf'), 'git@github.com:z810276431/Wonder-Sound-Kingdom.git')
+    $null = Fixture-Git $work @('config', 'protocol.allow', 'never')
+    $null = Fixture-Git $work @('config', 'protocol.file.allow', 'always')
+    New-Item -ItemType Directory -Path (Join-Path $work 'Tools'), (Join-Path $work 'Documentation\Releases') | Out-Null
+    Set-Content -LiteralPath (Join-Path $work 'VERSION') -Value '0.4.1'
+    Set-Content -LiteralPath (Join-Path $work '.gitignore') -Value "TestResults/`nBuilds/`n/Releases/`ncalls.txt`npublished"
+    Set-Content -LiteralPath (Join-Path $work 'game.txt') -Value 'original'
+    foreach ($name in @('Test-Core.ps1', 'Test-Updater.ps1')) {
+        Set-Content -LiteralPath (Join-Path $work ('Tools\' + $name)) -Value @'
+param($ProjectRoot)
+Add-Content -LiteralPath (Join-Path $env:WSK_RELEASE_FIXTURE 'calls.txt') -Value $MyInvocation.MyCommand.Name
+if ($env:WSK_RELEASE_FAILURE -eq $MyInvocation.MyCommand.Name) { throw 'Deliberate verification failure.' }
+'@
+    }
+    Set-Content -LiteralPath (Join-Path $work 'Tools\Unity.ps1') -Value @'
+param($Mode, $UnityPath, $ProjectRoot, $OutputDirectory)
+Add-Content -LiteralPath (Join-Path $env:WSK_RELEASE_FIXTURE 'calls.txt') -Value ('Unity-' + $Mode)
+if ($Mode -eq 'Build') {
+    foreach ($file in @('WonderSoundKingdom.exe','UnityPlayer.dll','WonderSoundKingdom_Data\globalgamemanagers','UpdateTools\WonderSoundUpdater.exe')) {
+        $path = Join-Path $OutputDirectory $file
+        New-Item -ItemType Directory -Path (Split-Path -Parent $path) -Force | Out-Null
+        Set-Content -LiteralPath $path -Value 'Fixture game file'
+    }
+    Copy-Item -LiteralPath (Join-Path $ProjectRoot 'VERSION') -Destination (Join-Path $OutputDirectory 'WonderSoundKingdom.version')
+}
+'@
+    Set-Content -LiteralPath (Join-Path $work 'Tools\validate_assets.py') -Value 'print("Fixture asset check passed")'
+    Set-Content -LiteralPath (Join-Path $directory 'Unity.exe') -Value 'Fixture only; never executed'
+    $null = Fixture-Git $work @('add', '.')
+    $null = Fixture-Git $work @('commit', '--quiet', '-m', 'Fixture initial source')
+    $null = Fixture-Git $work @('push', '--quiet', '-u', 'origin', 'main')
+    return $work
+}
+$cli = Join-Path $root 'gh-fixture.ps1'
+Set-Content -LiteralPath $cli -Value @'
+$global:LASTEXITCODE = 0
+Add-Content -LiteralPath (Join-Path $env:WSK_RELEASE_FIXTURE 'calls.txt') -Value ('gh ' + ($args -join ' '))
+if ($args[0] -eq 'api') {
+    if ($args[1] -eq 'repos/z810276431/Wonder-Sound-Kingdom') { '{"permissions":{"push":true}}'; return }
+    $assets = @(Get-ChildItem -LiteralPath (Join-Path $env:WSK_RELEASE_FIXTURE 'Releases\0.4.2') -File | ForEach-Object {
+        @{ name = $_.Name; size = $_.Length; digest = 'sha256:' + (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant() }
+    })
+    if ($env:WSK_RELEASE_FAILURE -eq 'digest') { $assets[0].digest = 'sha256:incorrect' }
+    @{ tag_name = 'v0.4.2'; draft = -not (Test-Path -LiteralPath (Join-Path $env:WSK_RELEASE_FIXTURE 'published')); prerelease = $false; assets = $assets } | ConvertTo-Json -Depth 5 -Compress
+}
+if ($args[0] -eq 'release' -and $args[1] -eq 'edit') { Set-Content -LiteralPath (Join-Path $env:WSK_RELEASE_FIXTURE 'published') -Value 'published' }
+'@
+function Run-Fixture([string]$Work, [switch]$CheckOnly) {
+    $env:WSK_RELEASE_FIXTURE = $Work
+    & $publisher -ProjectRoot $Work -UnityPath (Join-Path (Split-Path $Work -Parent) 'Unity.exe') -GitHubCli $cli -PrepareSource -Version '0.4.2' -ReleaseNotes 'Fixture release notes.' -CheckOnly:$CheckOnly
+}
+try {
+    $env:WSK_RELEASE_FAILURE = ''
+    $work = New-ReleaseFixture 'success'
+    $before = Fixture-Git $work @('rev-parse', 'HEAD')
+    Run-Fixture $work -CheckOnly
+    Assert-Release ((Fixture-Git $work @('rev-parse', 'HEAD')) -eq $before) 'Preflight changed HEAD.'
+    Assert-Release ((Get-Content -LiteralPath (Join-Path $work 'VERSION') -Raw).Trim() -eq '0.4.1') 'Preflight changed VERSION.'
+    Assert-Release (-not (Test-Path -LiteralPath (Join-Path $work 'Releases'))) 'Preflight packaged a release.'
+    Run-Fixture $work
+    Assert-Release ((Fixture-Git $work @('show', 'HEAD:VERSION')) -eq '0.4.2') 'Release version was not committed.'
+    Assert-Release (((Fixture-Git $work @('show', 'HEAD:Documentation/Releases/0.4.2.md')) -join "`n") -match 'Fixture release notes') 'Release notes were not committed.'
+    Assert-Release ((Fixture-Git $work @('rev-parse', 'HEAD')) -eq (Fixture-Git $work @('rev-parse', 'origin/main'))) 'Release commit not pushed.'
+    Assert-Release ((Fixture-Git $work @('rev-parse', 'v0.4.2^{}')) -eq (Fixture-Git $work @('rev-parse', 'HEAD'))) 'Tag does not match release source.'
+    Assert-Release (Test-Path -LiteralPath (Join-Path $work 'published')) 'Verified release was not published.'
+    $calls = Get-Content -LiteralPath (Join-Path $work 'calls.txt')
+    Assert-Release (($calls -join "`n") -match 'Test-Core.ps1\nTest-Updater.ps1\nUnity-Test\nUnity-Build') 'Verification order changed.'
+    $rejected = $false
+    try { Run-Fixture $work } catch { $rejected = $true }
+    Assert-Release $rejected 'Existing version was overwritten.'
+    Write-Output 'PASS preflight, version/notes, verification order, source commit/push, package/digest, draft publication and duplicate refusal'
+    foreach ($failure in @('Test-Core.ps1', 'digest')) {
+        $work = New-ReleaseFixture $failure.Replace('.', '-')
+        $env:WSK_RELEASE_FAILURE = $failure
+        $rejected = $false
+        try { Run-Fixture $work } catch { $rejected = $true }
+        Assert-Release $rejected ('Failure was not propagated: ' + $failure)
+        Assert-Release (-not (Test-Path -LiteralPath (Join-Path $work 'published'))) ('Release published after failure: ' + $failure)
+        if ($failure -eq 'Test-Core.ps1') {
+            Assert-Release (-not (Fixture-Git $work @('tag', '-l', 'v0.4.2'))) 'Failed tests created a tag.'
+            Assert-Release ((Fixture-Git $work @('show', 'HEAD:VERSION')) -eq '0.4.1') 'Failed tests committed source.'
+        }
+        Write-Output ('PASS failure stops publication: ' + $failure)
+        if ($failure -eq 'Test-Core.ps1') {
+            $env:WSK_RELEASE_FAILURE = ''
+            Run-Fixture $work
+            Assert-Release (Test-Path -LiteralPath (Join-Path $work 'published')) 'Retry with the same version failed after fixing verification.'
+            Write-Output 'PASS retry after verification failure reuses the prepared version'
+        }
+    }
+    Write-Output 'RESULT: release integration fixtures passed; no real GitHub release created.'
+} finally {
+    $env:WSK_RELEASE_FIXTURE = $previousFixture
+    $env:WSK_RELEASE_FAILURE = $previousFailure
+}

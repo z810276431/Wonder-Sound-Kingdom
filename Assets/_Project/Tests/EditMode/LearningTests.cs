@@ -11,6 +11,7 @@ namespace WonderSound.Tests
     {
         private GameContent Content { get { return Resources.Load<GameContent>("GameContent"); } }
         [Test] public void EveryAdvancedVariantCompletesAndRestores() { LearningScenarios.CompleteAll(Content.lessons, Content.lexicon); }
+        [Test] public void WholeWordAndSyllableSpellingBothWork() { LearningScenarios.WholeWordSpelling(Content.lessons, Content.lexicon); }
         [Test] public void PinyinAndChineseEditingKeepTheirContracts() { LearningScenarios.PinyinAndEditing(Content.lessons, Content.lexicon); }
         [Test] public void LearningRecordsAndRewardsDoNotChangeOriginalEnding() { LearningScenarios.SavesRecordsAndRewards(Content.lessons, Content.lexicon); }
         [Test]

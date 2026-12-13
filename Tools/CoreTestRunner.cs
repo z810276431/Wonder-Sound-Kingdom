@@ -22,6 +22,7 @@ public static class CoreTestRunner
                 var content = (ContentFile)new DataContractJsonSerializer(typeof(ContentFile)).ReadObject(stream);
                 LearningScenarios.CompleteAll(content.lessons, content.lexicon); passed++; Console.WriteLine("PASS 15 advanced lessons / 270 variants complete and restore");
                 LearningScenarios.PinyinAndEditing(content.lessons, content.lexicon); passed++; Console.WriteLine("PASS pinyin tones, Chinese candidate editing and pause guards");
+                LearningScenarios.WholeWordSpelling(content.lessons, content.lexicon); passed++; Console.WriteLine("PASS whole-word pinyin, syllable input, errors and draft recovery");
                 LearningScenarios.SavesRecordsAndRewards(content.lessons, content.lexicon); passed++; Console.WriteLine("PASS learning records, content migration, isolated drafts and 111 stars");
                 foreach (var region in content.regions)
                 {

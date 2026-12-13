@@ -24,4 +24,4 @@
 *.key
 Tools/voice-generation-cache.json
 *.part
-Releases/
+/Releases/

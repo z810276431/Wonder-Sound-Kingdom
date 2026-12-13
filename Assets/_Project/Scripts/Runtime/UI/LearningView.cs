@@ -19,7 +19,7 @@ namespace WonderSound
                 Label(board, "拼音：" + typed, 24, 376, 720, 70, 33, ink);
             }
             else Label(board, "输入：" + typed, 24, 278, 720, 130, 42, ink, true);
-            Label(board, "当前题和草稿会保存 · 提示不扣星", 24, 465, 720, 42, 25, muted);
+            Label(board, kind == LearningKind.Spelling ? "第 " + (state.part + 1) + " 个音节 · 逐个回车或整词输入后回车" : "当前题和草稿会保存 · 提示不扣星", 24, 465, 720, 42, 25, muted);
             footer.text = "F1 帮助  F2 重听  F3 回读  Tab 输入/操作  退格修改  Esc 暂停";
         }
     }

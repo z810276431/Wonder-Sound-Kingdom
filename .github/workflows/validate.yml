@@ -17,6 +17,9 @@ jobs:
       - name: Run updater archive and rollback tests
         shell: pwsh
         run: ./Tools/Test-Updater.ps1
+      - name: Test release automation with local fixtures
+        shell: pwsh
+        run: ./Tools/Test-Release.ps1
       - name: Validate offline assets and input mappings
         shell: pwsh
         run: python ./Tools/validate_assets.py

@@ -32,7 +32,7 @@
 
 数学包含非负整数加减、表内乘除和逐步保存的两步题；拼音支持多音节、声调、ü/v 与常见规范拼写；中文输入使用 60 项离线有限词库，可拼音选字、编辑汉字、输入标点和短句。它不是系统通用输入法。
 
-输入页：F1 帮助、F2 重听、F3 回读、Tab 切换输入/操作、退格修改、Esc 暂停。R/H/L 在输入页只作为字母；音乐村庄的 1—8 演奏保留。中文候选用空格或确认选定，整句需要单独检查。
+输入页：F1 帮助、F2 重听、F3 回读、Tab 切换输入/操作、退格修改、Esc 暂停。R/H/L 在输入页只作为字母；音乐村庄的 1—8 演奏保留。拼音拼写可逐音节按回车，也可输入完整词语后按回车，例如“小鸟”可输入 `xiaoniao` 或 `xiao niao`；带声调输入仍会检查声调。中文候选用空格或确认选定，整句需要单独检查。
 
 十五关首次完成各得 3 星，合计上限 **111 星**。提示不扣星；本地练习卡区分独立、辅助和选项输入。旧声音树结局与新智慧庆典分别记录。详细实现与限制见 [AdvancedLearningDesign.md](Documentation/AdvancedLearningDesign.md)；拼音发音素材的人工教学听审状态见 [LearningPronunciationReview.json](Documentation/LearningPronunciationReview.json)，尚未完成真人听审或儿童效果验证。
 
@@ -46,4 +46,4 @@
 
 安装时保留上一版目录与更新前存档；新版启动失败会尝试回退。下载或准备解压时可取消。0.4.0 及更旧版本需要先手动完整解压一次 0.4.1，之后更新即可在游戏内自动完成。详见 [更新与恢复说明](Documentation/Updates.md)。
 
-维护流程见 [Updates.md](Documentation/Updates.md)；文案生成见 [Voices.md](Documentation/Voices.md)。
+维护者发布：保存修改、关闭 Unity 后，双击根目录 [发布游戏.cmd](发布游戏.cmd)，填写版本号与更新说明，即可自动检查、构建、打包、提交全部项目改动并发布到 GitHub。首次运行按提示完成 GitHub 登录。详细依赖、日志与失败重试说明见 [Updates.md](Documentation/Updates.md)；文案生成见 [Voices.md](Documentation/Voices.md)。

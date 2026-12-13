@@ -87,6 +87,26 @@ namespace WonderSound.Tests
             Assert.That(FlowField<KingdomScreen>("screen"), Is.EqualTo(KingdomScreen.Exit));
         }
         [UnityTest]
+        public IEnumerator ForestPostmanAcceptsWholeWordsAndKeepsSyllableProgress()
+        {
+            yield return Press(Key.Escape); FlowCall("StartLearning", "advanced-forest-3", false, false); yield return null;
+            var session = FlowField<LearningSession>("learning");
+            yield return TypeLearning("xiao niao");
+            Assert.That(session.State.buffer, Is.EqualTo("xiao niao"));
+            yield return Press(Key.Escape); yield return Press(Key.Enter);
+            Assert.That(session.State.buffer, Is.EqualTo("xiao niao"));
+            yield return Press(Key.Enter);
+            Assert.That(session.State.round, Is.EqualTo(1));
+            Assert.That(FlowField<KingdomScreen>("screen"), Is.EqualTo(KingdomScreen.LearningFeedback));
+            yield return Press(Key.Enter); yield return TypeLearning("da"); yield return Press(Key.Enter);
+            Assert.That(session.State.part, Is.EqualTo(1)); Assert.That(session.State.buffer, Is.Empty);
+            yield return TypeLearning("shu"); yield return Press(Key.Enter);
+            Assert.That(session.State.round, Is.EqualTo(2));
+            yield return Press(Key.Enter); yield return TypeLearning("xiaoniu"); yield return Press(Key.Enter);
+            Assert.That(session.Finished, Is.True); Assert.That(save.Progress.stars, Is.EqualTo(3));
+            Assert.That(save.Progress.learningRecords.Count, Is.EqualTo(3));
+        }
+        [UnityTest]
         public IEnumerator ChineseCandidateCommitIsSeparateFromWholeAnswerAndCanBeDeleted()
         {
             yield return Press(Key.Escape); FlowCall("StartLearning", "advanced-castle-3", false, false); yield return null;

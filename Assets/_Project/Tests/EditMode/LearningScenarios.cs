@@ -82,6 +82,46 @@ namespace WonderSound.Tests
             Check(reloaded.State.candidates && reloaded.Candidates().Length > 0, "Candidates could not be regenerated.");
             session.Suspended = true; Check(!session.Insert('a') && !session.CommitCandidate(0) && session.Backspace() == "", "Paused typing changed state.");
         }
+        public static void WholeWordSpelling(LearningLesson[] lessons, LearningWord[] words)
+        {
+            foreach (var lesson in lessons) for (int tier = 0; tier < 3; tier++) for (int set = 0; set < 2; set++)
+                for (int round = 0; round < lesson.rounds.Length; round++)
+                {
+                    var question = lesson.rounds[round].variants[tier * 2 + set];
+                    if (question.kind != LearningKind.Spelling) continue;
+                    foreach (bool spaced in new[] { false, true }) foreach (bool numbered in new[] { false, true })
+                    {
+                        var session = new LearningSession(lesson, words, new LearningCheckpoint { lessonId = lesson.id, round = round, pinyinTier = tier, set = set });
+                        string answer = "";
+                        foreach (string syllable in question.syllables)
+                        {
+                            string code; int tone; Pinyin.TryParse(syllable, out code, out tone);
+                            if (spaced && answer.Length > 0) answer += " ";
+                            answer += numbered ? syllable : code.ToUpperInvariant();
+                        }
+                        foreach (char c in answer) Check(session.Insert(c), "Whole-word character rejected: " + question.id);
+                        session = new LearningSession(lesson, words, session.State);
+                        Check(!session.Recovered && session.State.buffer == answer.ToLowerInvariant(), "Whole-word draft lost on restore.");
+                        var records = new List<LearningRecord>();
+                        LearningCheck result = session.Check(records);
+                        Check(result == (round == 2 ? LearningCheck.Finished : LearningCheck.RoundComplete) && records.Count == 1,
+                            "Whole-word spelling rejected: " + question.id + " / " + answer + " / " + result);
+                    }
+                }
+            var forest = Array.Find(lessons, item => item.id == "advanced-forest-3");
+            var exercise = new LearningSession(forest, words, null); var practice = new List<LearningRecord>();
+            foreach (char c in "xiao niao4") Check(exercise.Insert(c), "Wrong-tone input rejected.");
+            Check(exercise.Check(practice) == LearningCheck.WrongTone && exercise.State.part == 0 && exercise.State.buffer == "xiao niao4" && practice.Count == 0, "Wrong tone advanced or discarded a word.");
+            exercise.ClearDraft(); foreach (char c in "xiao niao extra") exercise.Insert(c);
+            Check(exercise.Check(practice) == LearningCheck.Incorrect && exercise.State.part == 0, "Extra syllables accepted.");
+            exercise.ClearDraft(); foreach (char c in "xiaonio") exercise.Insert(c);
+            Check(exercise.Check(practice) == LearningCheck.Incorrect && exercise.State.part == 0, "Misspelled word accepted.");
+            exercise.ClearDraft(); foreach (char c in "xiao") exercise.Insert(c);
+            Check(exercise.Check(practice) == LearningCheck.PartComplete && exercise.State.part == 1, "Single-syllable progress changed.");
+            exercise = new LearningSession(forest, words, exercise.State);
+            foreach (char c in "niǎo") Check(exercise.Insert(c), "Marked syllable rejected.");
+            Check(exercise.Check(practice) == LearningCheck.RoundComplete && practice.Count == 1, "Remaining syllable failed after resume.");
+        }
         public static void SavesRecordsAndRewards(LearningLesson[] lessons, LearningWord[] words)
         {
             var lesson = Array.Find(lessons, item => item.id == "advanced-forest-2");

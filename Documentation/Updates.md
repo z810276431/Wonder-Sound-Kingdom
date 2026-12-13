@@ -38,11 +38,15 @@
 
 ## 维护者发布
 
-1. 更新 VERSION 和 Documentation/Releases/<版本>.md，新文案生成全部离线音色。
-2. 运行 Tools/Test-Core.ps1、Tools/Test-Updater.ps1 和 Tools/validate_assets.py；执行 Unity EditMode / PlayMode。
-3. Tools/Unity.ps1 -Mode Build 先编译 Tools/Updater 中的独立 .NET 更新程序，再构建游戏；包内增加 WonderSoundKingdom.version 与 UpdateTools/WonderSoundUpdater.exe。
-4. 提交并推送 main 后运行 Tools/Publish-Release.ps1。脚本验证工作区/远端、运行安装器回归及 Unity 测试/构建，压缩完整目录并生成 SHA-256。
-5. 发布脚本上传草稿，核对远端附件 digest 和大小后才正式发布。不得覆盖已有版本标签或附件；自动更新的新版本包必须包含版本标记和更新器。
+1. 保存当前项目修改，关闭打开此项目的 Unity 编辑器，然后双击根目录的 [发布游戏.cmd](../发布游戏.cmd)。需要 PowerShell 7、Git、Python 和 Unity 6000.0.62f1；Unity 默认路径为 `D:\Unity\Editors\6000.0.62f1\Editor\Unity.exe`。新文案仍需预先生成全部离线音色。
+2. 首次运行自动下载并校验 GitHub 官方便携 CLI，保存在忽略的 `TestResults/ReleaseTools`。未登录时按浏览器提示授权拥有仓库写权限的 GitHub 账号。Git 推送使用同一 CLI 凭证，无需另外配置 SSH 密钥。
+3. 输入版本号（回车接受默认补丁版本）和逐行更新说明，空行结束；已有对应版本说明时可直接空行复用。测试失败留下未发布版本时，默认继续该版本。版本号不能降低，已有标签不能覆盖。
+4. 脚本自动运行核心回归、更新器回归、资源校验、Unity EditMode / PlayMode 和 Windows 构建，检查包内版本标记及更新器；然后将**当前项目全部未忽略改动**提交为版本提交并推送 main。请在运行前保存并检查准备发布的改动。远端 main 领先时停止，需先合并远端修改。
+5. 完整游戏压缩包及 SHA-256 写入 `Releases/<版本>`，上传草稿并核对 GitHub 附件 digest 和大小，全部一致后正式发布为 latest。游戏中的“检查游戏更新”随后可发现新版。
+
+窗口在成功或失败后保留，日志位于 `TestResults/publish-<时间>.log`。失败时按日志修复；测试或构建失败可用同一版本重试。若已产生 ZIP、标签或上传附件，脚本停止并要求先检查本地包及 GitHub 状态，不自动覆盖或重复上传。
+
+命令行可运行 `pwsh -File Tools/Start-Release.ps1 -CheckOnly`，只检查现有工具、登录、版本和仓库状态，不测试、构建、提交或发布；该模式不自动下载 CLI 或发起登录。Unity 安装位置不同时用 `-UnityPath <路径>` 指定。原 `Tools/Publish-Release.ps1` 保留已手动提交并推送源码的维护者用法；双击入口通过 `-PrepareSource` 启用自动版本、说明、提交与推送。
 
 CI 在 main/PR 上执行核心测试、更新器路径/校验/回退测试和资源检查；Unity 测试与 Windows 构建由本机执行。生成附件、更新测试目录、日志与用户存档不进入 Git。
 
