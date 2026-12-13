@@ -2,6 +2,10 @@
 
 更新日期：2026-12-05（Asia/Shanghai）；首轮离线检查于 2026-12-03 完成。工作目录：`E:/personal_file/study/Wonder-Sound-Kingdom`。
 
+## 发布推送权限修复（2026-12-13）
+
+真实 0.4.2 发布尝试完成核心 48 组、更新器 11 组、Unity EditMode 44 项、PlayMode 23 项和 Windows 构建，但推送 main 被 GitHub 拒绝：OAuth 凭证缺少 `workflow` scope，提交包含 CI 工作流变更。未创建 0.4.2 发布标签。新增共享的权限检查，双击入口在构建前提示补充浏览器授权，非交互入口在缺权时提前停止；Git 失败信息同时写入日志和异常详情。实际 API 头检查复现当前账号缺权；隔离回归覆盖缺权时不运行测试、不修改版本，原发布和失败重试回归通过。真实授权仍需用户在 GitHub 浏览器页面完成。
+
 ## 双击发布脚本验证（2026-12-13）
 
 新增根目录 `发布游戏.cmd` 和 `Tools/Start-Release.ps1`，复用 `Tools/Publish-Release.ps1` 完成工具准备、版本/说明输入、测试构建、源码提交推送、草稿上传校验和正式发布；窗口保留结果，日志写入忽略的 `TestResults`。修正根目录发布产物的忽略范围，避免忽略 `Documentation/Releases` 中应提交的版本说明。

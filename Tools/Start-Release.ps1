@@ -42,6 +42,13 @@ try {
         & $GitHubCli auth login --hostname github.com --web --git-protocol https
         if ($LASTEXITCODE -ne 0) { throw 'GitHub 登录未完成。' }
     }
+    . (Join-Path $PSScriptRoot 'Release-Auth.ps1')
+    if (-not (Test-ReleaseWorkflowScope $GitHubCli)) {
+        if ($CheckOnly) { throw 'GitHub 登录缺少 workflow 权限。请正常运行发布入口以补充授权。' }
+        Write-Host '本次发布包含 CI 工作流，需要补充 workflow 权限。请在浏览器确认 GitHub 授权。' -ForegroundColor Yellow
+        & $GitHubCli auth refresh --hostname github.com --scopes workflow
+        if ($LASTEXITCODE -ne 0 -or -not (Test-ReleaseWorkflowScope $GitHubCli)) { throw 'workflow 授权未完成。重新双击脚本可继续使用当前版本号。' }
+    }
     $current = (Get-Content -LiteralPath (Join-Path $ProjectRoot 'VERSION') -Raw).Trim()
     $parsed = [version]$current
     $next = '{0}.{1}.{2}' -f $parsed.Major, $parsed.Minor, ($parsed.Build + 1)

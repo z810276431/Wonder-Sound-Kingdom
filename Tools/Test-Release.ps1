@@ -64,6 +64,11 @@ Set-Content -LiteralPath $cli -Value @'
 $global:LASTEXITCODE = 0
 Add-Content -LiteralPath (Join-Path $env:WSK_RELEASE_FIXTURE 'calls.txt') -Value ('gh ' + ($args -join ' '))
 if ($args[0] -eq 'api') {
+    if ($args -contains 'user') {
+        if ($env:WSK_RELEASE_FAILURE -eq 'scope') { 'X-OAuth-Scopes: repo, read:org' }
+        else { 'X-OAuth-Scopes: repo, workflow' }
+        return
+    }
     if ($args[1] -eq 'repos/z810276431/Wonder-Sound-Kingdom') { '{"permissions":{"push":true}}'; return }
     $assets = @(Get-ChildItem -LiteralPath (Join-Path $env:WSK_RELEASE_FIXTURE 'Releases\0.4.2') -File | ForEach-Object {
         @{ name = $_.Name; size = $_.Length; digest = 'sha256:' + (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant() }
@@ -97,13 +102,17 @@ try {
     try { Run-Fixture $work } catch { $rejected = $true }
     Assert-Release $rejected 'Existing version was overwritten.'
     Write-Output 'PASS preflight, version/notes, verification order, source commit/push, package/digest, draft publication and duplicate refusal'
-    foreach ($failure in @('Test-Core.ps1', 'digest')) {
+    foreach ($failure in @('scope', 'Test-Core.ps1', 'digest')) {
         $work = New-ReleaseFixture $failure.Replace('.', '-')
         $env:WSK_RELEASE_FAILURE = $failure
         $rejected = $false
         try { Run-Fixture $work } catch { $rejected = $true }
         Assert-Release $rejected ('Failure was not propagated: ' + $failure)
         Assert-Release (-not (Test-Path -LiteralPath (Join-Path $work 'published'))) ('Release published after failure: ' + $failure)
+        if ($failure -eq 'scope') {
+            Assert-Release (-not ((Get-Content -LiteralPath (Join-Path $work 'calls.txt') -Raw) -match 'Test-Core.ps1|Unity-')) 'Missing workflow permission was detected after tests started.'
+            Assert-Release ((Get-Content -LiteralPath (Join-Path $work 'VERSION') -Raw).Trim() -eq '0.4.1') 'Missing workflow permission changed VERSION.'
+        }
         if ($failure -eq 'Test-Core.ps1') {
             Assert-Release (-not (Fixture-Git $work @('tag', '-l', 'v0.4.2'))) 'Failed tests created a tag.'
             Assert-Release ((Fixture-Git $work @('show', 'HEAD:VERSION')) -eq '0.4.1') 'Failed tests committed source.'

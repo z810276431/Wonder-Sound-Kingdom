@@ -10,11 +10,15 @@ param(
 $ErrorActionPreference = 'Stop'
 $ProjectRoot = (Resolve-Path -LiteralPath $ProjectRoot).Path
 $repository = 'z810276431/Wonder-Sound-Kingdom'
+. (Join-Path $PSScriptRoot 'Release-Auth.ps1')
 function Invoke-Git {
     # Use the same GitHub CLI credentials as the release API, including SSH origins.
     $helper = '!"' + $GitHubCli.Replace('\', '/') + '" auth git-credential'
-    & git -C $ProjectRoot -c 'url.https://github.com/.insteadOf=git@github.com:' -c credential.helper= -c ('credential.https://github.com.helper=' + $helper) @args
-    if ($LASTEXITCODE -ne 0) { throw ('Git command failed: ' + ($args -join ' ')) }
+    $output = & git -C $ProjectRoot -c 'url.https://github.com/.insteadOf=git@github.com:' -c credential.helper= -c ('credential.https://github.com.helper=' + $helper) @args 2>&1
+    $gitExit = $LASTEXITCODE
+    $messages = @($output | ForEach-Object { $_.ToString() })
+    foreach ($line in $output) { if ($line -is [System.Management.Automation.ErrorRecord]) { Write-Host $line.ToString() } else { Write-Output $line } }
+    if ($gitExit -ne 0) { throw (('Git command failed: ' + ($args -join ' ')) + "`n" + ($messages -join "`n")) }
 }
 function Invoke-GitHub {
     & $GitHubCli @args
@@ -45,6 +49,7 @@ $conflicts = Invoke-Git diff --name-only --diff-filter=U
 if ($conflicts) { throw 'Resolve merge conflicts before publishing.' }
 $null = Invoke-Git var GIT_AUTHOR_IDENT
 Invoke-GitHub auth status --hostname github.com
+if (-not (Test-ReleaseWorkflowScope $GitHubCli)) { throw 'GitHub 登录缺少 workflow 权限。请双击发布游戏.cmd，按浏览器提示补充授权后重试；不需要更改版本号。' }
 $access = (Invoke-GitHub api ('repos/' + $repository)) | ConvertFrom-Json
 if (-not $access.permissions.push) { throw 'The signed-in GitHub account cannot publish to this repository.' }
 $existingTag = Invoke-Git tag -l $tag
