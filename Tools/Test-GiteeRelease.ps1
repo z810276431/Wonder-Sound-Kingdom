@@ -4,6 +4,9 @@ $ErrorActionPreference = 'Stop'
 $testRoot = Join-Path $ProjectRoot ('TestResults/GiteeReleaseTests/' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $testRoot -Force | Out-Null
 try {
+    $tokens = $null; $parseErrors = $null
+    [System.Management.Automation.Language.Parser]::ParseFile((Join-Path $PSScriptRoot 'Publish-GiteeRelease.ps1'), [ref]$tokens, [ref]$parseErrors) | Out-Null
+    if ($parseErrors.Count -gt 0) { throw 'Gitee publisher has PowerShell syntax errors.' }
     $zip = Join-Path $testRoot 'fixture.zip'
     $bytes = New-Object byte[] (2MB + 17)
     for ($i = 0; $i -lt $bytes.Length; $i++) { $bytes[$i] = [byte]($i % 251) }
