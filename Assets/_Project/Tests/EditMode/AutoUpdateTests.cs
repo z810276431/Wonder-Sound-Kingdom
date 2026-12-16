@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
 using WonderSound.Core;
@@ -54,6 +56,38 @@ namespace WonderSound.Tests
             Assert.That(UpdateService.Parse(good.Replace("v0.4.3", "v0.4.3-preview"), attachments, "0.4.2").status, Is.EqualTo(UpdateStatus.Invalid));
             Assert.That(UpdateService.Parse(good.Replace("\"id\":42", "\"id\":0"), attachments, "0.4.2").status, Is.EqualTo(UpdateStatus.Invalid));
             Assert.That(UpdateService.Parse(good.Replace("\"prerelease\":false", "\"prerelease\":true"), attachments, "0.4.2").status, Is.EqualTo(UpdateStatus.Invalid));
+        }
+        [Test]
+        public void FailedUpdateCleanupRemovesChecksumAndAllDownloadedParts()
+        {
+            string directory = Path.Combine(Path.GetTempPath(), "wsk-update-cleanup-" + Guid.NewGuid().ToString("N"));
+            GameObject owner = null;
+            try
+            {
+                Directory.CreateDirectory(directory);
+                string[] files = { "package.zip", "SHA256SUMS.txt", "package.part001", "package.part002" };
+                foreach (string file in files) File.WriteAllText(Path.Combine(directory, file), "downloaded payload");
+                owner = new GameObject("update-cleanup-test");
+                var service = owner.AddComponent<UpdateService>();
+                var payloads = (List<string>)typeof(UpdateService).GetField("activeDownloadFiles", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(service);
+                foreach (string file in files) payloads.Add(Path.Combine(directory, file));
+                typeof(UpdateService).GetMethod("CleanupDownloadPayload", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(service, null);
+                foreach (string file in files) Assert.That(File.Exists(Path.Combine(directory, file)), Is.False, file + " was left behind after a failed update.");
+                string lockedPath = Path.Combine(directory, "package.part003"); File.WriteAllText(lockedPath, "validation is reading this part");
+                var cleanupFiles = typeof(UpdateService).GetMethod("CleanupFiles", BindingFlags.Static | BindingFlags.NonPublic);
+                using (var locked = new FileStream(lockedPath, FileMode.Open, FileAccess.Read, FileShare.Read))
+                {
+                    cleanupFiles.Invoke(null, new object[] { new[] { lockedPath } });
+                    Assert.That(File.Exists(lockedPath), Is.True, "Cleanup ignored the open validation stream.");
+                }
+                cleanupFiles.Invoke(null, new object[] { new[] { lockedPath } });
+                Assert.That(File.Exists(lockedPath), Is.False, "A retry after validation released the part did not delete it.");
+            }
+            finally
+            {
+                if (owner != null) UnityEngine.Object.DestroyImmediate(owner);
+                if (Directory.Exists(directory)) Directory.Delete(directory, true);
+            }
         }
     }
 }

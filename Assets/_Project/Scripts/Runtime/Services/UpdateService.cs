@@ -241,12 +241,28 @@ namespace WonderSound
             }
             changed(new UpdateProgress { phase = UpdatePhase.Verifying, percent = 100 });
             Task validation = Task.Run(() => {
-                UpdatePackage.AssembleGiteeParts(partPaths, release.packageParts.ToArray(), zip, release.version, release.package.size, release.package.digest, cancel);
-                UpdatePackage.VerifyGiteeDownload(zip, sums, release.version, release.package, release.checksum, cancel);
-                UpdatePackage.InspectZip(zip);
-                string helperSource = Path.Combine(target, "UpdateTools", "WonderSoundUpdater.exe");
-                if (!File.Exists(helperSource)) throw new FileNotFoundException("Updater missing.");
-                File.Copy(helperSource, Path.Combine(root, "WonderSoundUpdater.exe"), false);
+                bool validated = false;
+                string updater = Path.Combine(root, "WonderSoundUpdater.exe");
+                try
+                {
+                    UpdatePackage.AssembleGiteeParts(partPaths, release.packageParts.ToArray(), zip, release.version, release.package.size, release.package.digest, cancel);
+                    UpdatePackage.VerifyGiteeDownload(zip, sums, release.version, release.package, release.checksum, cancel);
+                    UpdatePackage.InspectZip(zip);
+                    string helperSource = Path.Combine(target, "UpdateTools", "WonderSoundUpdater.exe");
+                    if (!File.Exists(helperSource)) throw new FileNotFoundException("Updater missing.");
+                    File.Copy(helperSource, updater, false);
+                    validated = true;
+                }
+                finally
+                {
+                    // Cancellation can stop the coroutine while this worker still owns an input stream.
+                    // Delete again here, after validation has closed every stream.
+                    if (!validated || cancel.IsCancellationRequested)
+                    {
+                        var cleanupPaths = new List<string> { zip, sums, updater }; cleanupPaths.AddRange(partPaths);
+                        CleanupFiles(cleanupPaths);
+                    }
+                }
             });
             while (!validation.IsCompleted) yield return null;
             if (validation.IsFaulted || validation.IsCanceled) { FinishDownload(changed, UpdatePhase.Failed, root, "VerificationFailed"); yield break; }
@@ -254,8 +270,22 @@ namespace WonderSound
         }
         private void FinishDownload(Action<UpdateProgress> changed, UpdatePhase phase, string root, string error)
         {
+            if (phase != UpdatePhase.Ready) CleanupDownloadPayload();
             IsDownloading = false; operation = null; EndBackground(); activeDownloadFiles.Clear();
             changed(new UpdateProgress { phase = phase, percent = phase == UpdatePhase.Ready ? 100 : 0, jobFile = root == null ? null : Path.Combine(root, "job.json"), error = error });
+        }
+        private void CleanupDownloadPayload()
+        {
+            CleanupFiles(activeDownloadFiles);
+        }
+        private static void CleanupFiles(IEnumerable<string> paths)
+        {
+            foreach (string path in paths)
+            {
+                try { if (File.Exists(path)) File.Delete(path); }
+                catch (IOException) { }
+                catch (UnauthorizedAccessException) { }
+            }
         }
         public void Install(string jobFile, Action<bool> ready)
         {
@@ -310,8 +340,7 @@ namespace WonderSound
             if (helper != null) { helper.Dispose(); helper = null; }
             if (wasDownloading && downloadRoot != null)
             {
-                foreach (string path in activeDownloadFiles)
-                { try { if (File.Exists(path)) File.Delete(path); } catch (IOException) { } catch (UnauthorizedAccessException) { } }
+                CleanupDownloadPayload();
                 activeDownloadFiles.Clear();
             }
         }

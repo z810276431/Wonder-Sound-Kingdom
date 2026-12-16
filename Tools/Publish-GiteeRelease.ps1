@@ -70,12 +70,15 @@ function Get-GiteeAttachments([long]$ReleaseId) {
     return @($response)
 }
 function Assert-GiteeStorageQuota([long]$CurrentReleaseId, [object[]]$CurrentFiles) {
+    $plannedNames = @($CurrentFiles | ForEach-Object { $_.Name })
     $otherBytes = 0L; $page = 1
     while ($true) {
         $releases = @(Invoke-GiteeApi ($apiRoot + '/releases?per_page=100&page=' + $page))
         foreach ($item in $releases) {
-            if ($item.id -eq $CurrentReleaseId) { continue }
-            foreach ($asset in (Get-GiteeAttachments ([long]$item.id))) { $otherBytes += [long]$asset.size }
+            foreach ($asset in (Get-GiteeAttachments ([long]$item.id))) {
+                if ($item.id -eq $CurrentReleaseId -and $asset.name -in $plannedNames) { continue }
+                $otherBytes += [long]$asset.size
+            }
         }
         if ($releases.Count -lt 100) { break }
         $page++
@@ -128,9 +131,6 @@ if ($giteeBranch) {
     & git -C $ProjectRoot merge-base --is-ancestor $giteeHead $TargetCommit
     if ($LASTEXITCODE -ne 0) { throw 'Gitee main contains commits not present in this release. Merge gitee/main into main before publishing.' }
 }
-Invoke-GiteeGit @('push', 'gitee', ($TargetCommit + ':refs/heads/main')) | Out-Null
-$localTagCommit = (Invoke-GiteeGit @('rev-parse', ('refs/tags/' + $tag + '^{}'))).Trim()
-if ($localTagCommit -ne $TargetCommit) { throw ('Local release tag does not resolve to source commit ' + $TargetCommit + '.') }
 $remoteTagLines = Invoke-GiteeGit @('ls-remote', 'gitee', ('refs/tags/' + $tag), ('refs/tags/' + $tag + '^{}'))
 $remoteTagCommit = $null
 foreach ($line in $remoteTagLines) {
@@ -140,9 +140,20 @@ foreach ($line in $remoteTagLines) {
 }
 if ($remoteTagCommit) {
     if ($remoteTagCommit -ne $TargetCommit) { throw ('Gitee already has a different tag for ' + $tag + '. Nothing was overwritten.') }
-} else {
-    Invoke-GiteeGit @('push', 'gitee', ('refs/tags/' + $tag + ':refs/tags/' + $tag)) | Out-Null
 }
+& git -C $ProjectRoot show-ref --verify --quiet ('refs/tags/' + $tag)
+$localTagExit = $LASTEXITCODE
+if ($localTagExit -eq 0) {
+    $localTagCommit = (Invoke-GiteeGit @('rev-parse', ('refs/tags/' + $tag + '^{}'))).Trim()
+    if ($localTagCommit -ne $TargetCommit) { throw ('Local release tag resolves to a different source commit than ' + $TargetCommit + '.') }
+} elseif ($localTagExit -eq 1) {
+    & git -C $ProjectRoot tag -a $tag $TargetCommit -m ('Release ' + $Version)
+    if ($LASTEXITCODE -ne 0) { throw ('Could not create the local release tag ' + $tag + '.') }
+} else {
+    throw ('Could not inspect the local release tag ' + $tag + '.')
+}
+if (-not $remoteTagCommit) { Invoke-GiteeGit @('push', 'gitee', ('refs/tags/' + $tag + ':refs/tags/' + $tag)) | Out-Null }
+Invoke-GiteeGit @('push', 'gitee', ($TargetCommit + ':refs/heads/main')) | Out-Null
 
 $files = @($parts | ForEach-Object { @{ Name = $_.Name; Path = $_.Path; Size = $_.Size; Hash = $_.Hash } }) + @(@{ Name = 'SHA256SUMS.txt'; Path = $checksum; Size = $checksumItem.Length; Hash = $checksumHash })
 $releaseUri = $apiRoot + '/releases/tags/' + [uri]::EscapeDataString($tag)

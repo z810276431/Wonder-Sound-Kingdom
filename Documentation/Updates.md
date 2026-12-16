@@ -31,7 +31,7 @@ Get-Content .\SHA256SUMS.txt
 
 **首次启用：** 0.4.0 及更旧版本只支持打开发布页，不能自行获得不存在的安装器。需要先下载并完整解压一次 0.4.1，运行其中的 WonderSoundKingdom.exe；从 0.4.1 更新到以后版本才可全程自动完成。
 
-公开发布页：`https://gitee.com/zhao-yuhai/Wonder-Sound-Kingdom/releases`。API 公开读取和附件下载不需要仓库登录。Gitee 社区版仓库附件总量有限，发布工具会在上传前检查仓库累计附件大小；超配额时需要维护者先清理旧 Release 附件。
+公开发布页：`https://gitee.com/zhao-yuhai/Wonder-Sound-Kingdom/releases`。API 公开读取和附件下载不需要仓库登录。Gitee 社区版仓库附件总量有限，发布工具会根据可查询的 Release 附件估算剩余额度；仓库其他类型附件也可能占用配额，Gitee 服务端最终校验为准。若上传因超配额失败，先清理旧附件，再运行发布脚本即可续传已验证的部分。
 
 ## 备份与恢复
 
