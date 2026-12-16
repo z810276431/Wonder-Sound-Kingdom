@@ -33,7 +33,7 @@ function New-ReleaseFixture([string]$Name) {
     Set-Content -LiteralPath (Join-Path $work 'VERSION') -Value '0.4.1'
     Set-Content -LiteralPath (Join-Path $work '.gitignore') -Value "TestResults/`nBuilds/`n/Releases/`ncalls.txt`npublished"
     Set-Content -LiteralPath (Join-Path $work 'game.txt') -Value 'original'
-    foreach ($name in @('Test-Core.ps1', 'Test-Updater.ps1')) {
+    foreach ($name in @('Test-Core.ps1', 'Test-Updater.ps1', 'Test-GiteeRelease.ps1')) {
         Set-Content -LiteralPath (Join-Path $work ('Tools\' + $name)) -Value @'
 param($ProjectRoot)
 Add-Content -LiteralPath (Join-Path $env:WSK_RELEASE_FIXTURE 'calls.txt') -Value $MyInvocation.MyCommand.Name
@@ -106,7 +106,7 @@ try {
     Assert-Release ((Fixture-Git $work @('rev-parse', 'v0.4.2^{}')) -eq (Fixture-Git $work @('rev-parse', 'HEAD'))) 'Tag does not match release source.'
     Assert-Release (Test-Path -LiteralPath (Join-Path $work 'published')) 'Verified release was not published.'
     $calls = Get-Content -LiteralPath (Join-Path $work 'calls.txt')
-    Assert-Release (($calls -join "`n") -match 'Test-Core.ps1\nTest-Updater.ps1\nUnity-Test\nUnity-Build') 'Verification order changed.'
+    Assert-Release (($calls -join "`n") -match 'Test-Core.ps1\nTest-Updater.ps1\nTest-GiteeRelease.ps1\nUnity-Test\nUnity-Build') 'Verification order changed.'
     $rejected = $false
     try { Run-Fixture $work } catch { $rejected = $true }
     Assert-Release $rejected 'Existing version was overwritten.'

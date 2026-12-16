@@ -58,7 +58,7 @@ Get-Content .\SHA256SUMS.txt
 1. 保存当前项目修改，关闭打开此项目的 Unity 编辑器，然后双击根目录的 [发布游戏.cmd](../发布游戏.cmd)。需要 PowerShell 7、Git、Python 和 Unity 6000.0.62f1；Unity 默认路径为 `D:\Unity\Editors\6000.0.62f1\Editor\Unity.exe`。新文案仍需预先生成全部离线音色。
 2. 首次运行自动下载并校验 GitHub 官方便携 CLI，保存在忽略的 `TestResults/ReleaseTools`。未登录时按浏览器提示授权拥有仓库写权限的 GitHub 账号。Git 推送使用同一 CLI 凭证，无需另外配置 SSH 密钥。发布前检查 OAuth 的 `workflow` 权限，缺少时在构建前提示浏览器补充授权，避免包含 CI 修改的提交被 GitHub 拒绝；授权完成后可继续使用未发布的当前版本号。
 3. 输入版本号（回车接受默认补丁版本）和逐行更新说明，空行结束；已有对应版本说明时可直接空行复用。测试失败留下未发布版本时，默认继续该版本。版本号不能降低，已有标签不能覆盖。
-4. 脚本自动运行核心回归、更新器回归、资源校验、Unity EditMode / PlayMode 和 Windows 构建，检查包内版本标记及更新器；然后将**当前项目全部未忽略改动**提交为版本提交并推送 main。请在运行前保存并检查准备发布的改动。远端 main 领先时停止，需先合并远端修改。
+4. 脚本自动运行核心回归、更新器回归、Gitee 分卷清单回归、资源校验、Unity EditMode / PlayMode 和 Windows 构建，检查包内版本标记及更新器；然后将**当前项目全部未忽略改动**提交为版本提交并推送 main。请在运行前保存并检查准备发布的改动。远端 main 领先时停止，需先合并远端修改。
 5. 完整游戏压缩包及 SHA-256 写入 `Releases/<版本>`。先创建 GitHub 草稿以兼容旧客户端，再推送 Gitee 源码、以 90 MiB 分卷上传 Gitee 附件并逐个下载校验；Gitee Release 完整后，才正式发布 GitHub 版本。Gitee 侧保存总包及各分卷 SHA-256 的隐藏清单，游戏中的“检查游戏更新”随后可发现新版。
 
 6. Gitee 发布需要有该仓库写权限的个人令牌（Gitee API 的 `projects` 是推荐授权范围）。维护者可将 `GITEE_TOKEN` 配置为自己的 Windows 用户环境变量，或在发布窗口出现安全输入提示时输入；令牌不会显示，也不会写入项目文件、命令行参数或发布日志。Gitee Git 如弹出凭据管理器，请使用 Gitee 用户名和该令牌完成 HTTPS 认证。Gitee API 读取和玩家下载均匿名进行。

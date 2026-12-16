@@ -75,6 +75,7 @@ if ($PrepareSource) {
 }
 Invoke-ProjectStep 'Tools\Test-Core.ps1' @{ ProjectRoot = $ProjectRoot }
 Invoke-ProjectStep 'Tools\Test-Updater.ps1' @{ ProjectRoot = $ProjectRoot }
+Invoke-ProjectStep 'Tools\Test-GiteeRelease.ps1' @{ ProjectRoot = $ProjectRoot }
 & python (Join-Path $ProjectRoot 'Tools\validate_assets.py')
 if ($LASTEXITCODE -ne 0) { throw 'Offline asset validation failed.' }
 Invoke-ProjectStep 'Tools\Unity.ps1' @{ Mode = 'Test'; UnityPath = $UnityPath; ProjectRoot = $ProjectRoot }
