@@ -4,7 +4,7 @@
 
 ## 旧版迁移
 
-0.4.3 及更早版本的更新器仍固定访问 GitHub，不能远程改成 Gitee。0.4.4 同时发布到 GitHub 和 Gitee：旧客户端可先按原有方式从 GitHub 自动更新到 0.4.4；安装 0.4.4 后，后续更新就走 Gitee。若 GitHub 不可访问，可从 Gitee Release 下载全部 `.partNNN` 分卷和 `SHA256SUMS.txt`，在分卷目录用 PowerShell 按名称顺序合并，再将生成的 ZIP SHA-256 与 `SHA256SUMS.txt` 对照：
+0.4.2 及更早版本仍使用 GitHub 更新源；0.4.4 同时发布到 GitHub 和 Gitee，旧客户端可按原方式从 GitHub 自动更新到 0.4.4，之后改走 Gitee。0.4.3 是早期过渡构建，检查更新仍可能遇到 Gitee Release API 限流；若已安装 0.4.3，请从 Gitee 手动安装 0.4.4。若 GitHub 不可访问，也可从 Gitee Release 下载全部 `.partNNN` 分卷和 `SHA256SUMS.txt`，在分卷目录用 PowerShell 按名称顺序合并，再将生成的 ZIP SHA-256 与 `SHA256SUMS.txt` 对照：
 
 ```powershell
 $zip = 'WonderSoundKingdom-0.4.4-Windows-x64.zip'
