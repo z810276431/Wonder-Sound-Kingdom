@@ -119,7 +119,8 @@ function Assert-RemoteAsset([object]$Asset, [long]$ReleaseId, [string]$Name, [st
 }
 
 $giteeRemote = (& git -C $ProjectRoot config --get remote.gitee.url)
-if ($LASTEXITCODE -ne 0 -or $giteeRemote.TrimEnd('/') -notin @('https://gitee.com/' + $repository + '.git', 'https://gitee.com/' + $repository)) { throw 'The gitee remote must point to https://gitee.com/zhao-yuhai/Wonder-Sound-Kingdom.git.' }
+$expectedGiteeRemotes = @(('https://gitee.com/' + $repository + '.git'), ('https://gitee.com/' + $repository))
+if ($LASTEXITCODE -ne 0 -or $giteeRemote.TrimEnd('/') -notin $expectedGiteeRemotes) { throw 'The gitee remote must point to https://gitee.com/zhao-yuhai/Wonder-Sound-Kingdom.git.' }
 $giteeBranch = Invoke-GiteeGit @('ls-remote', 'gitee', 'refs/heads/main')
 if ($giteeBranch) {
     $giteeHead = (($giteeBranch | Select-Object -First 1).ToString() -split '\s+')[0]
