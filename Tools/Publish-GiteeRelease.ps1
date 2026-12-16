@@ -33,6 +33,7 @@ if ($CheckOnly) {
     return
 }
 $token = $env:GITEE_TOKEN
+if ([string]::IsNullOrWhiteSpace($token)) { $token = [Environment]::GetEnvironmentVariable('GITEE_TOKEN', 'User') }
 if ([string]::IsNullOrWhiteSpace($token)) {
     $secureToken = Read-Host '请输入 Gitee 项目写入令牌（安全输入，不会显示）' -AsSecureString
     if ($null -eq $secureToken -or $secureToken.Length -eq 0) { throw 'Gitee token was not provided. No release was published.' }
