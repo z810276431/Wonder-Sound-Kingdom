@@ -9,10 +9,9 @@ namespace WonderSound.Core
         public const string GiteeRepository = "zhao-yuhai/Wonder-Sound-Kingdom";
         public const string GiteeReleasesPage = "https://gitee.com/" + GiteeRepository + "/releases";
         public const string ReleasesPage = GiteeReleasesPage;
-        public const string LatestApi = "https://gitee.com/api/v5/repos/" + GiteeRepository + "/releases/latest";
+        public const string LatestManifest = "https://gitee.com/" + GiteeRepository + "/raw/main/Updates/latest.json";
         public static string GiteeReleasePage(string tag) { return GiteeReleasesPage + "/tag/" + Uri.EscapeDataString(tag); }
-        public static string GiteeAttachmentsApi(long releaseId) { return "https://gitee.com/api/v5/repos/" + GiteeRepository + "/releases/" + releaseId + "/attach_files?per_page=100"; }
-        public static string GiteeAttachmentDownloadApi(long releaseId, long attachmentId) { return "https://gitee.com/api/v5/repos/" + GiteeRepository + "/releases/" + releaseId + "/attach_files/" + attachmentId + "/download"; }
+        public static string GiteeAttachmentDownload(string version, string name) { return "https://gitee.com/" + GiteeRepository + "/releases/download/" + Uri.EscapeDataString(version) + "/" + Uri.EscapeDataString(name); }
         public static bool TryVersion(string text, out Version version)
         {
             version = null;

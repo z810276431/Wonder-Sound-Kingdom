@@ -34,7 +34,7 @@ if ((Get-Content -LiteralPath (Join-Path $directory 'SHA256SUMS.txt') -Raw).Trim
 if ($CheckOnly) { Write-Output ('Verified existing release ' + $tag + ', ID ' + $draft.id + '. No publication performed.'); return }
 $targetCommit = (& git -C $ProjectRoot rev-parse ($tag + '^{}')).Trim()
 if ($LASTEXITCODE -ne 0 -or $targetCommit -notmatch '^[0-9a-fA-F]{40}$') { throw 'Could not resolve the release tag to a source commit.' }
-& $GiteePublisher -Version $Version -ProjectRoot $ProjectRoot -TargetCommit $targetCommit
+& $GiteePublisher -Version $Version -ProjectRoot $ProjectRoot -TargetCommit $targetCommit -GitHubCli $GitHubCli
 if (-not $?) { throw 'Gitee release did not finish. The GitHub release remains a draft and can be resumed after fixing the Gitee error.' }
 if ($draft.draft) {
     $null = Invoke-ReleaseApi --method PATCH $endpoint -F draft=false -f make_latest=true

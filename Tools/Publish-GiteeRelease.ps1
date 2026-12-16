@@ -2,6 +2,7 @@ param(
     [Parameter(Mandatory)][string]$Version,
     [string]$ProjectRoot = (Split-Path -Parent $PSScriptRoot),
     [string]$TargetCommit,
+    [string]$GitHubCli = 'gh',
     [switch]$CheckOnly
 )
 $ErrorActionPreference = 'Stop'
@@ -52,15 +53,17 @@ if ($TargetCommit -notmatch '^[0-9a-fA-F]{40}$') { throw 'Release source must be
 
 function Invoke-GiteeApi([string]$Uri, [string]$Method = 'GET', [hashtable]$Form = $null, [switch]$AllowNotFound) {
     $request = @{ Uri = $Uri; Method = $Method; TimeoutSec = 180; SkipHttpErrorCheck = $true; Headers = @{ Accept = 'application/json'; 'User-Agent' = 'WonderSoundKingdom-release' } }
+    $separator = if ($Uri.Contains('?')) { '&' } else { '?' }
+    $request.Uri = $Uri + $separator + 'access_token=' + [uri]::EscapeDataString([string]$token)
     if ($Form) {
-        if ($Form.ContainsKey('file')) { $request.Form = $Form }
-        else { $request.Body = $Form }
+        if ($Form.ContainsKey('file')) { $request.Form = @{ file = $Form.file } }
+        else { $request.Body = $Form; $request.ContentType = 'application/x-www-form-urlencoded' }
     }
     try { $response = Invoke-WebRequest @request }
     catch { throw 'Gitee API request failed. Check network access and retry; no existing asset was overwritten.' }
     $status = [int]$response.StatusCode
     if ($AllowNotFound -and $status -eq 404) { return $null }
-    if ($status -ge 400) { throw ('Gitee API request failed with HTTP ' + $status + '. Check repository access and retry; no existing asset was overwritten.') }
+    if ($status -ge 400) { throw ('Gitee API ' + $Method + ' ' + ([Uri]$Uri).AbsolutePath + ' failed with HTTP ' + $status + '. Check repository access and retry; no existing asset was overwritten.') }
     if ([string]::IsNullOrWhiteSpace($response.Content)) { return $null }
     try { return ConvertFrom-Json -InputObject $response.Content }
     catch { throw ('Gitee API returned invalid JSON for HTTP ' + $status + '.') }
@@ -109,13 +112,21 @@ function Invoke-GiteeGit([string[]]$GitArguments) {
     if ($exitCode -ne 0) { throw ('Gitee Git operation failed: git ' + ($GitArguments -join ' ') + '. Verify the Gitee token has project write access; no existing asset was overwritten.') }
     return $output
 }
+function Invoke-GitHubGit([string[]]$GitArguments) {
+    $ghPath = (Resolve-Path -LiteralPath $GitHubCli).Path
+    $helper = '!' + '"' + $ghPath.Replace('\', '/') + '" auth git-credential'
+    $output = & git -C $ProjectRoot -c 'url.https://github.com/.insteadOf=git@github.com:' -c credential.helper= -c ('credential.https://github.com.helper=' + $helper) @GitArguments 2>&1
+    $exitCode = $LASTEXITCODE
+    if ($exitCode -ne 0) { throw ('GitHub source synchronization failed: git ' + ($GitArguments -join ' ') + '. Gitee release is intact; rerun to resume.') }
+    return $output
+}
 function Assert-RemoteAsset([object]$Asset, [long]$ReleaseId, [string]$Name, [string]$Path, [string]$ExpectedHash) {
     if ($Asset.size -ne (Get-Item -LiteralPath $Path).Length -or $Asset.id -le 0) { throw ('Existing Gitee asset does not match local size: ' + $Name + '. Nothing was overwritten.') }
     $tempRoot = Join-Path $ProjectRoot 'TestResults/GiteeReleaseVerification'
     New-Item -ItemType Directory -Path $tempRoot -Force | Out-Null
     $temp = Join-Path $tempRoot ([guid]::NewGuid().ToString('N') + '.download')
     try {
-        $downloadUri = $apiRoot + '/releases/' + $ReleaseId + '/attach_files/' + $Asset.id + '/download'
+        $downloadUri = 'https://gitee.com/' + $repository + '/releases/download/' + [uri]::EscapeDataString($tag) + '/' + [uri]::EscapeDataString($Name)
         Invoke-WebRequest -Uri $downloadUri -OutFile $temp -TimeoutSec 1800 -Headers @{ 'User-Agent' = 'WonderSoundKingdom-release' }
         if ((Get-Item -LiteralPath $temp).Length -ne (Get-Item -LiteralPath $Path).Length -or (Get-FileHash -LiteralPath $temp -Algorithm SHA256).Hash.ToLowerInvariant() -ne $ExpectedHash) {
             throw ('Existing Gitee asset contents do not match local file: ' + $Name + '. Nothing was overwritten.')
@@ -133,12 +144,16 @@ function Assert-RemoteAsset([object]$Asset, [long]$ReleaseId, [string]$Name, [st
 $giteeRemote = (& git -C $ProjectRoot config --get remote.gitee.url)
 $expectedGiteeRemotes = @(('https://gitee.com/' + $repository + '.git'), ('https://gitee.com/' + $repository))
 if ($LASTEXITCODE -ne 0 -or $giteeRemote.TrimEnd('/') -notin $expectedGiteeRemotes) { throw 'The gitee remote must point to https://gitee.com/zhao-yuhai/Wonder-Sound-Kingdom.git.' }
+$localHead = (& git -C $ProjectRoot rev-parse HEAD).Trim()
+if ($LASTEXITCODE -ne 0 -or $localHead -notmatch '^[0-9a-fA-F]{40}$') { throw 'Could not determine local main commit.' }
+& git -C $ProjectRoot merge-base --is-ancestor $TargetCommit $localHead
+if ($LASTEXITCODE -ne 0) { throw 'The release tag commit must be an ancestor of local main.' }
 $giteeBranch = Invoke-GiteeGit @('ls-remote', 'gitee', 'refs/heads/main')
 if ($giteeBranch) {
     $giteeHead = (($giteeBranch | Select-Object -First 1).ToString() -split '\s+')[0]
     Invoke-GiteeGit @('fetch', 'gitee', 'main') | Out-Null
-    & git -C $ProjectRoot merge-base --is-ancestor $giteeHead $TargetCommit
-    if ($LASTEXITCODE -ne 0) { throw 'Gitee main contains commits not present in this release. Merge gitee/main into main before publishing.' }
+    & git -C $ProjectRoot merge-base --is-ancestor $giteeHead $localHead
+    if ($LASTEXITCODE -ne 0) { throw 'Gitee main contains commits not present in local main. Merge gitee/main before publishing.' }
 }
 $remoteTagLines = Invoke-GiteeGit @('ls-remote', 'gitee', ('refs/tags/' + $tag), ('refs/tags/' + $tag + '^{}'))
 $remoteTagCommit = $null
@@ -150,6 +165,8 @@ foreach ($line in $remoteTagLines) {
 if ($remoteTagCommit) {
     if ($remoteTagCommit -ne $TargetCommit) { throw ('Gitee already has a different tag for ' + $tag + '. Nothing was overwritten.') }
 }
+& git -C $ProjectRoot merge-base --is-ancestor $TargetCommit HEAD
+if ($LASTEXITCODE -ne 0) { throw 'The release tag commit is not an ancestor of local main.' }
 & git -C $ProjectRoot show-ref --verify --quiet ('refs/tags/' + $tag)
 $localTagExit = $LASTEXITCODE
 if ($localTagExit -eq 0) {
@@ -162,7 +179,7 @@ if ($localTagExit -eq 0) {
     throw ('Could not inspect the local release tag ' + $tag + '.')
 }
 if (-not $remoteTagCommit) { Invoke-GiteeGit @('push', 'gitee', ('refs/tags/' + $tag + ':refs/tags/' + $tag)) | Out-Null }
-Invoke-GiteeGit @('push', 'gitee', ($TargetCommit + ':refs/heads/main')) | Out-Null
+Invoke-GiteeGit @('push', 'gitee', ($localHead + ':refs/heads/main')) | Out-Null
 
 $files = @($parts | ForEach-Object { @{ Name = $_.Name; Path = $_.Path; Size = $_.Size; Hash = $_.Hash } }) + @(@{ Name = 'SHA256SUMS.txt'; Path = $checksum; Size = $checksumItem.Length; Hash = $checksumHash })
 $releaseUri = $apiRoot + '/releases/tags/' + [uri]::EscapeDataString($tag)
@@ -199,7 +216,14 @@ foreach ($file in $files) {
     Assert-RemoteAsset $matches[0] $releaseId $file.Name $file.Path $file.Hash
 }
 if ($release.prerelease) {
-    $null = Invoke-GiteeApi ($apiRoot + '/releases/' + $releaseId) 'PATCH' @{ access_token = $token; prerelease = 'false' }
+    $null = Invoke-GiteeApi ($apiRoot + '/releases/' + $releaseId) 'PATCH' @{
+        access_token = $token
+        tag_name = $release.tag_name
+        name = $release.name
+        body = $release.body
+        target_commitish = $release.target_commitish
+        prerelease = 'false'
+    }
 }
 $published = Invoke-GiteeApi ($apiRoot + '/releases/' + $releaseId)
 if ($published.tag_name -ne $tag -or $published.prerelease -or ([string]$published.body).IndexOf($manifest, [StringComparison]::Ordinal) -lt 0) { throw 'Could not confirm the Gitee release is final. Inspect it before retrying.' }
@@ -209,5 +233,19 @@ foreach ($file in $files) {
     if ($matches.Count -ne 1) { throw ('Could not confirm published Gitee asset: ' + $file.Name) }
     Assert-RemoteAsset $matches[0] $releaseId $file.Name $file.Path $file.Hash
 }
+$manifestPath = Join-Path $ProjectRoot 'Updates/latest.json'
+$publicManifest = New-GiteePublicUpdateManifest $Version $notes $zipName $zipItem.Length $zipHash $checksumItem.Length $checksumHash $parts
+New-Item -ItemType Directory -Path (Split-Path -Parent $manifestPath) -Force | Out-Null
+[IO.File]::WriteAllText($manifestPath, $publicManifest + "`n", [Text.UTF8Encoding]::new($false))
+& git -C $ProjectRoot add -- Updates/latest.json
+if ($LASTEXITCODE -ne 0) { throw 'Could not stage the public Gitee update manifest.' }
+& git -C $ProjectRoot diff --cached --quiet
+if ($LASTEXITCODE -eq 1) {
+    & git -C $ProjectRoot commit -m ('Update Gitee manifest ' + $tag)
+    if ($LASTEXITCODE -ne 0) { throw 'Could not commit the public Gitee update manifest.' }
+} elseif ($LASTEXITCODE -ne 0) { throw 'Could not inspect staged Gitee manifest changes.' }
+$manifestCommit = (& git -C $ProjectRoot rev-parse HEAD).Trim()
+Invoke-GiteeGit @('push', 'gitee', ($manifestCommit + ':refs/heads/main')) | Out-Null
+Invoke-GitHubGit @('push', 'origin', ($manifestCommit + ':refs/heads/main')) | Out-Null
 Write-Output ('Published and SHA-256 verified Gitee release ' + $tag)
 Write-Output ('https://gitee.com/' + $repository + '/releases/tag/' + $tag)

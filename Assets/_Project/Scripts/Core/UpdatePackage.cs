@@ -41,8 +41,8 @@ namespace WonderSound.Core
             if (asset == null || asset.id <= 0 || asset.name != name || asset.state != "uploaded" || !ValidDigest(asset.digest) || asset.size <= 0 || asset.size > maxAssetSize) return false;
             if (asset.provider == "gitee")
             {
-                string giteeDownload = UpdatePolicy.GiteeAttachmentDownloadApi(asset.release_id, asset.id);
-                return asset.release_id > 0 && string.Equals(asset.url, giteeDownload, StringComparison.Ordinal) && string.Equals(asset.browser_download_url, giteeDownload, StringComparison.Ordinal);
+                string giteeDownload = UpdatePolicy.GiteeAttachmentDownload(version, name);
+                return string.Equals(asset.url, giteeDownload, StringComparison.Ordinal) && string.Equals(asset.browser_download_url, giteeDownload, StringComparison.Ordinal);
             }
             if (!string.IsNullOrEmpty(asset.provider)) return false;
             string api = "https://api.github.com/repos/" + UpdatePolicy.Repository + "/releases/assets/" + asset.id;

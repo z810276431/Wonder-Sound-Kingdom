@@ -49,3 +49,17 @@ function New-GiteeUpdateManifest([string]$PackageName, [long]$PackageSize, [stri
     if ($total -ne $PackageSize) { throw 'Gitee package parts do not match the full package size.' }
     return '<!--WSK-UPDATE-V2|' + $PackageName + '|' + $PackageSize + '|' + $PackageHash.ToLowerInvariant() + '|' + $ChecksumSize + '|' + $ChecksumHash.ToLowerInvariant() + '|' + $Parts.Count + '|' + ($fields -join '|') + '-->'
 }
+
+function New-GiteePublicUpdateManifest([string]$Version, [string]$Notes, [string]$PackageName, [long]$PackageSize, [string]$PackageHash, [long]$ChecksumSize, [string]$ChecksumHash, [object[]]$Parts) {
+    if ($Version -notmatch '^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$') { throw 'Invalid public manifest version.' }
+    $null = New-GiteeUpdateManifest $PackageName $PackageSize $PackageHash $ChecksumSize $ChecksumHash $Parts
+    $tag = 'v' + $Version
+    $base = 'https://gitee.com/zhao-yuhai/Wonder-Sound-Kingdom/releases/download/' + $tag + '/'
+    $publicParts = @($Parts | ForEach-Object { @{ name = $_.Name; size = [long]$_.Size; sha256 = $_.Hash.ToLowerInvariant(); url = $base + [uri]::EscapeDataString($_.Name) } })
+    return @{
+        tag_name = $tag; notes = $Notes; releaseUrl = 'https://gitee.com/zhao-yuhai/Wonder-Sound-Kingdom/releases/tag/' + $tag; prerelease = $false
+        packageName = $PackageName; packageSize = $PackageSize; packageSha256 = $PackageHash.ToLowerInvariant()
+        checksumName = 'SHA256SUMS.txt'; checksumSize = $ChecksumSize; checksumSha256 = $ChecksumHash.ToLowerInvariant()
+        checksumUrl = $base + 'SHA256SUMS.txt'; parts = $publicParts
+    } | ConvertTo-Json -Depth 8
+}

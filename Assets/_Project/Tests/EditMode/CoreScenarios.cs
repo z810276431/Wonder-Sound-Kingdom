@@ -177,6 +177,7 @@ namespace WonderSound.Tests
         }
         private static void ReleaseLinks()
         {
+            Require(UpdatePolicy.LatestManifest == "https://gitee.com/" + UpdatePolicy.GiteeRepository + "/raw/main/Updates/latest.json", "Gitee update manifest escaped the public raw branch.");
             Require(UpdatePolicy.IsOfficialReleaseUrl(UpdatePolicy.ReleasesPage + "/tag/v0.2.0"), "Official release rejected.");
             Require(UpdatePolicy.IsOfficialReleaseUrl("https://github.com/" + UpdatePolicy.Repository + "/releases/tag/v0.4.2"), "Legacy GitHub release page rejected.");
             foreach (string url in new[] { "http://gitee.com/" + UpdatePolicy.GiteeRepository + "/releases", "https://gitee.com.evil.example/" + UpdatePolicy.GiteeRepository + "/releases", "https://gitee.com/another/repository/releases", "file:///C:/game.exe", "https://gitee.com/" + UpdatePolicy.GiteeRepository + "/releases-evil", "https://user@gitee.com/" + UpdatePolicy.GiteeRepository + "/releases", "http://github.com/" + UpdatePolicy.Repository + "/releases", "https://github.com.evil.example/" + UpdatePolicy.Repository + "/releases", "https://github.com/another/repository/releases", "https://github.com/" + UpdatePolicy.Repository + "/releases-evil", "https://user@github.com/" + UpdatePolicy.Repository + "/releases" })

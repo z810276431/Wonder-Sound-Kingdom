@@ -1,13 +1,13 @@
-# 检查、下载与自动安装更新（0.4.3）
+# 检查、下载与自动安装更新（0.4.4）
 
-客户端从 0.4.3 起通过 Gitee 公共 API 检查新版并下载 Gitee Release 附件，不需要登录或保存任何访问令牌。Gitee 单附件按 90 MiB 分卷上传，客户端逐片校验 SHA-256 后重组完整 ZIP，再校验整包及 SHA256SUMS.txt；更新安装与回滚流程不变。发布用 Gitee API token 仅供维护者使用，不会进入客户端或安装包。
+客户端从 0.4.4 起匿名读取 Gitee 仓库 Raw 分支的 `Updates/latest.json`，并通过公开 Release 直链下载附件；不调用有共享请求频率限制的 Gitee Release API，也不需要保存令牌。Gitee 单附件按 90 MiB 分卷上传，客户端逐片校验 SHA-256 后重组完整 ZIP，再校验整包及 SHA256SUMS.txt；更新安装与回滚流程不变。发布用 Gitee API token 仅供维护者使用，不会进入客户端或安装包。正式发布并校验附件后，公开更新清单会提交到 Gitee `main`。
 
 ## 旧版迁移
 
-0.4.2 及更早版本的更新器仍固定访问 GitHub，不能远程改成 Gitee。0.4.3 同时发布到 GitHub 和 Gitee：旧客户端可先按原有方式从 GitHub 自动更新到 0.4.3；安装 0.4.3 后，后续更新就走 Gitee。若 GitHub 不可访问，可从 Gitee Release 下载全部 `.partNNN` 分卷和 `SHA256SUMS.txt`，在分卷目录用 PowerShell 按名称顺序合并，再将生成的 ZIP SHA-256 与 `SHA256SUMS.txt` 对照：
+0.4.3 及更早版本的更新器仍固定访问 GitHub，不能远程改成 Gitee。0.4.4 同时发布到 GitHub 和 Gitee：旧客户端可先按原有方式从 GitHub 自动更新到 0.4.4；安装 0.4.4 后，后续更新就走 Gitee。若 GitHub 不可访问，可从 Gitee Release 下载全部 `.partNNN` 分卷和 `SHA256SUMS.txt`，在分卷目录用 PowerShell 按名称顺序合并，再将生成的 ZIP SHA-256 与 `SHA256SUMS.txt` 对照：
 
 ```powershell
-$zip = 'WonderSoundKingdom-0.4.3-Windows-x64.zip'
+$zip = 'WonderSoundKingdom-0.4.4-Windows-x64.zip'
 $parts = Get-ChildItem "$zip.part*" | Sort-Object Name
 if ($parts.Count -eq 0 -or (Test-Path $zip)) { throw 'Missing parts or output ZIP already exists; inspect the folder first.' }
 $output = [IO.File]::Create($zip)
@@ -31,7 +31,7 @@ Get-Content .\SHA256SUMS.txt
 
 **首次启用：** 0.4.0 及更旧版本只支持打开发布页，不能自行获得不存在的安装器。需要先下载并完整解压一次 0.4.1，运行其中的 WonderSoundKingdom.exe；从 0.4.1 更新到以后版本才可全程自动完成。
 
-公开发布页：`https://gitee.com/zhao-yuhai/Wonder-Sound-Kingdom/releases`。API 公开读取和附件下载不需要仓库登录。Gitee 社区版仓库附件总量有限，发布工具会根据可查询的 Release 附件估算剩余额度；仓库其他类型附件也可能占用配额，Gitee 服务端最终校验为准。若上传因超配额失败，先清理旧附件，再运行发布脚本即可续传已验证的部分。
+公开发布页：`https://gitee.com/zhao-yuhai/Wonder-Sound-Kingdom/releases`。Raw 清单和 Release 附件下载均公开读取，不需要仓库登录。Gitee 社区版仓库附件总量有限，发布工具会根据可查询的 Release 附件估算剩余额度；仓库其他类型附件也可能占用配额，Gitee 服务端最终校验为准。若上传因超配额失败，先清理旧附件，再运行发布脚本即可续传已验证的部分。
 
 ## 备份与恢复
 
@@ -45,13 +45,13 @@ Get-Content .\SHA256SUMS.txt
 
 ## 校验与边界
 
-- 只读取指定仓库的 latest 正式发布，比较数字版本，拒绝草稿/预发布、其他仓库和错误下载地址。
-- 包名必须是 `WonderSoundKingdom-<版本>-Windows-x64.zip`，同时存在 `SHA256SUMS.txt`。Gitee 的分卷 ID、名称、大小和 SHA-256、总包清单及 checksum 均验证；每个附件控制在 90 MiB 以内。
+- 只读取固定 Gitee Raw 分支的公开更新清单，比较数字版本，并验证固定发布页与每个附件的 HTTPS 直链；拒绝预发布、其他仓库和不可信地址。
+- 包名必须是 `WonderSoundKingdom-<版本>-Windows-x64.zip`，同时存在 `SHA256SUMS.txt`。分卷名称、直链、大小和 SHA-256、总包清单及 checksum 均验证；每个附件控制在 90 MiB 以内。
 - 流式写入文件，不把整个 ZIP 常驻内存；检查总时限、120 秒无进度超时、超出预期大小和可用空间。
 - ZIP 与 SHA256SUMS 双重匹配后检查必要运行文件；拒绝目录穿越、绝对路径、盘符/NTFS 数据流、设备文件名、链接、大小写重名、文件目录冲突和异常膨胀包。
 - 同盘目录重命名保存旧版，独立进程不尝试覆盖仍运行的游戏。进程 ID、启动时间、路径、同目录互斥和第二游戏进程检查防止交叉安装。
 - 新版通过 `--wsk-update-job` 回传启动结果，确认当前版本、安装路径、用户存档路径与 job 一致后才写入 healthy 标记。
-- Gitee HTTPS、发布清单和 SHA256SUMS 用于传输完整性与来源限制；这些不等同于开发者 Authenticode 代码签名。
+- 固定 Gitee Raw HTTPS 清单、Gitee Release HTTPS 直链和 SHA-256 用于传输完整性与来源限制；这些不等同于开发者 Authenticode 代码签名。
 
 ## 维护者发布
 
@@ -59,9 +59,9 @@ Get-Content .\SHA256SUMS.txt
 2. 首次运行自动下载并校验 GitHub 官方便携 CLI，保存在忽略的 `TestResults/ReleaseTools`。未登录时按浏览器提示授权拥有仓库写权限的 GitHub 账号。Git 推送使用同一 CLI 凭证，无需另外配置 SSH 密钥。发布前检查 OAuth 的 `workflow` 权限，缺少时在构建前提示浏览器补充授权，避免包含 CI 修改的提交被 GitHub 拒绝；授权完成后可继续使用未发布的当前版本号。
 3. 输入版本号（回车接受默认补丁版本）和逐行更新说明，空行结束；已有对应版本说明时可直接空行复用。测试失败留下未发布版本时，默认继续该版本。版本号不能降低，已有标签不能覆盖。
 4. 脚本自动运行核心回归、更新器回归、Gitee 分卷清单回归、资源校验、Unity EditMode / PlayMode 和 Windows 构建，检查包内版本标记及更新器；然后将**当前项目全部未忽略改动**提交为版本提交并推送 main。请在运行前保存并检查准备发布的改动。远端 main 领先时停止，需先合并远端修改。
-5. 完整游戏压缩包及 SHA-256 写入 `Releases/<版本>`。先创建 GitHub 草稿以兼容旧客户端，再推送 Gitee 源码、以 90 MiB 分卷上传 Gitee 附件并逐个下载校验；Gitee Release 完整后，才正式发布 GitHub 版本。Gitee 侧保存总包及各分卷 SHA-256 的隐藏清单，游戏中的“检查游戏更新”随后可发现新版。
+5. 完整游戏压缩包及 SHA-256 写入 `Releases/<版本>`。先创建 GitHub 草稿以兼容旧客户端，再推送 Gitee 源码、以 90 MiB 分卷上传 Gitee 附件并从公开直链逐个下载校验；Gitee Release 完整后，生成 `Updates/latest.json` 并推送到 Gitee 主线，最后正式发布 GitHub 版本。旧版客户端从 GitHub 过渡更新；Gitee 新版客户端读取 Raw 清单发现新版。
 
-6. Gitee 发布需要有该仓库写权限的个人令牌（Gitee API 的 `projects` 是推荐授权范围）。维护者可将 `GITEE_TOKEN` 配置为自己的 Windows 用户环境变量，或在发布窗口出现安全输入提示时输入；令牌不会显示，也不会写入项目文件、命令行参数或发布日志。Gitee Git 如弹出凭据管理器，请使用 Gitee 用户名和该令牌完成 HTTPS 认证。Gitee API 读取和玩家下载均匿名进行。
+6. Gitee 发布需要有该仓库写权限的个人令牌（Gitee API 的 `projects` 是推荐授权范围）。维护者可将 `GITEE_TOKEN` 配置为自己的 Windows 用户环境变量，或在发布窗口出现安全输入提示时输入；令牌不会显示，也不会写入项目文件、命令行参数或发布日志。Gitee Git 如弹出凭据管理器，请使用 Gitee 用户名和该令牌完成 HTTPS 认证。玩家读取 Raw 清单和下载附件均匿名进行。
 
 窗口在成功或失败后保留，日志位于 `TestResults/publish-<时间>.log`。失败时按日志修复；测试或构建失败可用同一版本重试。若当前版本已有上传草稿，再次双击会读取原始 ZIP 和校验文件，验证远端附件的大小与 SHA-256 后继续正式发布，不重新构建、提交或上传。草稿从分页列表查找，再按发布 ID 访问，避免按标签查询草稿返回 404。缺少原始文件或校验不一致时停止；只有标签或 ZIP 而没有草稿时仍需检查之前的操作。
 

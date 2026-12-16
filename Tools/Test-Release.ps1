@@ -87,7 +87,7 @@ if ($args[0] -eq 'api') {
 '@
 $giteePublisher = Join-Path $root 'gitee-fixture.ps1'
 Set-Content -LiteralPath $giteePublisher -Value @'
-param($Version, $ProjectRoot, $TargetCommit)
+param($Version, $ProjectRoot, $TargetCommit, $GitHubCli)
 Add-Content -LiteralPath (Join-Path $env:WSK_RELEASE_FIXTURE 'calls.txt') -Value ('gitee ' + $Version + ' ' + $TargetCommit)
 if ($env:WSK_RELEASE_FAILURE -eq 'GiteeRelease') { throw 'Deliberate Gitee publication failure.' }
 '@

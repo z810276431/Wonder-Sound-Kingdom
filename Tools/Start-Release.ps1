@@ -13,7 +13,7 @@ try {
     if ($PSVersionTable.PSVersion.Major -lt 7) { throw 'Please install PowerShell 7 before using this launcher: https://aka.ms/powershell-release?tag=stable' }
     Set-Location -LiteralPath $ProjectRoot
     Write-Host '奇妙声音王国 · 一键发布' -ForegroundColor Cyan
-    Write-Host '将检查、测试和构建当前项目，自动提交全部项目改动、推送 main，并发布到 GitHub 与 Gitee。'
+    Write-Host '将检查、测试和构建当前项目，自动提交全部项目改动、同步到 GitHub 与 Gitee，并发布双平台客户端。'
     Write-Host '请先保存编辑器中的修改，并关闭打开此项目的 Unity 编辑器。'
     foreach ($tool in @('git', 'python')) { $null = Get-Command $tool -ErrorAction Stop }
     if (-not (Test-Path -LiteralPath $UnityPath -PathType Leaf)) { throw ('找不到 Unity，请在 Tools/Start-Release.ps1 中设置 UnityPath，或通过参数指定。当前路径：' + $UnityPath) }
