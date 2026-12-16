@@ -29,7 +29,7 @@ function New-ReleaseFixture([string]$Name) {
     $null = Fixture-Git $work @('config', '--add', ('url.' + $remote.Replace('\', '/') + '.insteadOf'), 'git@github.com:z810276431/Wonder-Sound-Kingdom.git')
     $null = Fixture-Git $work @('config', 'protocol.allow', 'never')
     $null = Fixture-Git $work @('config', 'protocol.file.allow', 'always')
-    New-Item -ItemType Directory -Path (Join-Path $work 'Tools'), (Join-Path $work 'Documentation\Releases') | Out-Null
+    New-Item -ItemType Directory -Path (Join-Path $work 'Tools'), (Join-Path $work 'Documentation\Releases'), (Join-Path $work 'Assets') | Out-Null
     Set-Content -LiteralPath (Join-Path $work 'VERSION') -Value '0.4.1'
     Set-Content -LiteralPath (Join-Path $work '.gitignore') -Value "TestResults/`nBuilds/`n/Releases/`ncalls.txt`npublished"
     Set-Content -LiteralPath (Join-Path $work 'game.txt') -Value 'original'
@@ -50,6 +50,10 @@ if ($Mode -eq 'Build') {
         Set-Content -LiteralPath $path -Value 'Fixture game file'
     }
     Copy-Item -LiteralPath (Join-Path $ProjectRoot 'VERSION') -Destination (Join-Path $OutputDirectory 'WonderSoundKingdom.version')
+} elseif ($Mode -eq 'Test') {
+    $scene = Join-Path $ProjectRoot 'Assets/InitTestScene11111111-2222-3333-4444-555555555555.unity'
+    Set-Content -LiteralPath $scene -Value "%YAML 1.1`nm_SceneGUID: 00000000000000000000000000000000"
+    Set-Content -LiteralPath ($scene + '.meta') -Value 'generated fixture'
 }
 '@
     Set-Content -LiteralPath (Join-Path $work 'Tools\validate_assets.py') -Value 'print("Fixture asset check passed")'
@@ -100,6 +104,8 @@ try {
     Assert-Release ((Get-Content -LiteralPath (Join-Path $work 'VERSION') -Raw).Trim() -eq '0.4.1') 'Preflight changed VERSION.'
     Assert-Release (-not (Test-Path -LiteralPath (Join-Path $work 'Releases'))) 'Preflight packaged a release.'
     Run-Fixture $work
+    Assert-Release (-not (Test-Path -LiteralPath (Join-Path $work 'Assets/InitTestScene11111111-2222-3333-4444-555555555555.unity'))) 'Generated Unity test scene was not cleaned before committing.'
+    Assert-Release (-not (Test-Path -LiteralPath (Join-Path $work 'Assets/InitTestScene11111111-2222-3333-4444-555555555555.unity.meta'))) 'Generated Unity test scene metadata was not cleaned before committing.'
     Assert-Release ((Fixture-Git $work @('show', 'HEAD:VERSION')) -eq '0.4.2') 'Release version was not committed.'
     Assert-Release (((Fixture-Git $work @('show', 'HEAD:Documentation/Releases/0.4.2.md')) -join "`n") -match 'Fixture release notes') 'Release notes were not committed.'
     Assert-Release ((Fixture-Git $work @('rev-parse', 'HEAD')) -eq (Fixture-Git $work @('rev-parse', 'origin/main'))) 'Release commit not pushed.'

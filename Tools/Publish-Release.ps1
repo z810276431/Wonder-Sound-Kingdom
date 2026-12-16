@@ -79,6 +79,18 @@ Invoke-ProjectStep 'Tools\Test-GiteeRelease.ps1' @{ ProjectRoot = $ProjectRoot }
 & python (Join-Path $ProjectRoot 'Tools\validate_assets.py')
 if ($LASTEXITCODE -ne 0) { throw 'Offline asset validation failed.' }
 Invoke-ProjectStep 'Tools\Unity.ps1' @{ Mode = 'Test'; UnityPath = $UnityPath; ProjectRoot = $ProjectRoot }
+# Unity Test Framework leaves an empty InitTestScene fixture in Assets. Do not
+# accidentally include that generated scene in the release commit.
+$assetsRoot = [IO.Path]::GetFullPath((Join-Path $ProjectRoot 'Assets')).TrimEnd([IO.Path]::DirectorySeparatorChar) + [IO.Path]::DirectorySeparatorChar
+foreach ($scene in Get-ChildItem -LiteralPath (Join-Path $ProjectRoot 'Assets') -Filter 'InitTestScene*.unity' -File) {
+    if ($scene.Name -notmatch '^InitTestScene[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\.unity$') { continue }
+    if ($scene.DirectoryName + [IO.Path]::DirectorySeparatorChar -ne $assetsRoot) { continue }
+    $text = Get-Content -LiteralPath $scene.FullName -Raw
+    if ($text -notmatch '(?m)^\s*m_SceneGUID: 0{32}\s*$') { continue }
+    $meta = $scene.FullName + '.meta'
+    Remove-Item -LiteralPath $scene.FullName -Force
+    if (Test-Path -LiteralPath $meta -PathType Leaf) { Remove-Item -LiteralPath $meta -Force }
+}
 $build = Join-Path $ProjectRoot ('Builds\Windows-' + $Version)
 Invoke-ProjectStep 'Tools\Unity.ps1' @{ Mode = 'Build'; UnityPath = $UnityPath; ProjectRoot = $ProjectRoot; OutputDirectory = $build }
 $marker = Join-Path $build 'WonderSoundKingdom.version'
