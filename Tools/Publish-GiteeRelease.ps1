@@ -50,19 +50,20 @@ if (-not $TargetCommit) {
 }
 if ($TargetCommit -notmatch '^[0-9a-fA-F]{40}$') { throw 'Release source must be a full commit SHA.' }
 
-function Get-HttpStatus($ErrorRecord) {
-    try { return [int]$ErrorRecord.Exception.Response.StatusCode } catch { return 0 }
-}
 function Invoke-GiteeApi([string]$Uri, [string]$Method = 'GET', [hashtable]$Form = $null, [switch]$AllowNotFound) {
-    try {
-        if ($Form) { return Invoke-RestMethod -Uri $Uri -Method $Method -Form $Form -TimeoutSec 180 }
-        return Invoke-RestMethod -Uri $Uri -Method $Method -TimeoutSec 180 -Headers @{ Accept = 'application/json'; 'User-Agent' = 'WonderSoundKingdom-release' }
-    } catch {
-        $status = Get-HttpStatus $_
-        if ($AllowNotFound -and $status -eq 404) { return $null }
-        if ($status -gt 0) { throw ('Gitee API request failed with HTTP ' + $status + '. Check repository access and retry; no existing asset was overwritten.') }
-        throw 'Gitee API request failed. Check network access and retry; no existing asset was overwritten.'
+    $request = @{ Uri = $Uri; Method = $Method; TimeoutSec = 180; SkipHttpErrorCheck = $true; Headers = @{ Accept = 'application/json'; 'User-Agent' = 'WonderSoundKingdom-release' } }
+    if ($Form) {
+        if ($Form.ContainsKey('file')) { $request.Form = $Form }
+        else { $request.Body = $Form }
     }
+    try { $response = Invoke-WebRequest @request }
+    catch { throw 'Gitee API request failed. Check network access and retry; no existing asset was overwritten.' }
+    $status = [int]$response.StatusCode
+    if ($AllowNotFound -and $status -eq 404) { return $null }
+    if ($status -ge 400) { throw ('Gitee API request failed with HTTP ' + $status + '. Check repository access and retry; no existing asset was overwritten.') }
+    if ([string]::IsNullOrWhiteSpace($response.Content)) { return $null }
+    try { return ConvertFrom-Json -InputObject $response.Content }
+    catch { throw ('Gitee API returned invalid JSON for HTTP ' + $status + '.') }
 }
 function Get-GiteeAttachments([long]$ReleaseId) {
     $response = Invoke-GiteeApi ($apiRoot + '/releases/' + $ReleaseId + '/attach_files?per_page=100')
