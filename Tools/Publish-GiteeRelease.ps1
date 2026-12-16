@@ -165,7 +165,12 @@ Invoke-GiteeGit @('push', 'gitee', ($TargetCommit + ':refs/heads/main')) | Out-N
 
 $files = @($parts | ForEach-Object { @{ Name = $_.Name; Path = $_.Path; Size = $_.Size; Hash = $_.Hash } }) + @(@{ Name = 'SHA256SUMS.txt'; Path = $checksum; Size = $checksumItem.Length; Hash = $checksumHash })
 $releaseUri = $apiRoot + '/releases/tags/' + [uri]::EscapeDataString($tag)
-$release = Invoke-GiteeApi $releaseUri -AllowNotFound
+try { $release = Invoke-GiteeApi $releaseUri -AllowNotFound }
+catch {
+    $status = Get-HttpStatus $_
+    if ($status -eq 404) { $release = $null }
+    else { throw }
+}
 Assert-GiteeStorageQuota $(if ($release) { [long]$release.id } else { 0L }) $files
 if ($null -eq $release) {
     $form = @{ access_token = $token; tag_name = $tag; name = '奇妙声音王国 ' + $Version; body = $body; target_commitish = $TargetCommit; prerelease = 'true' }

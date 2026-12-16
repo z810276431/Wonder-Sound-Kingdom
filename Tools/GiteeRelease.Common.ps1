@@ -23,10 +23,11 @@ function Split-GiteePackage([string]$ZipPath, [string]$PackageName, [string]$Out
             $hash = (Get-FileHash -LiteralPath $temp -Algorithm SHA256).Hash.ToLowerInvariant()
             if (Test-Path -LiteralPath $path -PathType Leaf) {
                 if ((Get-Item -LiteralPath $path).Length -ne $length -or (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() -ne $hash) {
+                    Remove-Item -LiteralPath $path -Force
+                    Move-Item -LiteralPath $temp -Destination $path
+                } else {
                     Remove-Item -LiteralPath $temp -Force
-                    throw ('A previous Gitee part differs from the package: ' + $name)
                 }
-                Remove-Item -LiteralPath $temp -Force
             } else { Move-Item -LiteralPath $temp -Destination $path }
             $parts.Add(@{ Name = $name; Path = $path; Size = $length; Hash = $hash })
             $remaining -= $length; $index++

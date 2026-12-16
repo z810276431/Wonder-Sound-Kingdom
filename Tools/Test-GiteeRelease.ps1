@@ -23,7 +23,12 @@ try {
     $rejected = $false
     try { New-GiteeUpdateManifest $zipName $bytes.Length $zipHash 10 $checksumHash $badParts | Out-Null } catch { $rejected = $true }
     if (-not $rejected) { throw 'Manifest accepted an out-of-order package part.' }
+    [IO.File]::WriteAllBytes($zip, [byte[]]::new($bytes.Length))
+    $rebuilt = Split-GiteePackage $zip $zipName (Join-Path $testRoot 'parts') 1MB
+    $rebuiltHash = (Get-FileHash -LiteralPath $rebuilt[0].Path -Algorithm SHA256).Hash.ToLowerInvariant()
+    if ($rebuiltHash -eq $parts[0].Hash) { throw 'A new Windows build did not refresh an outdated cached package part.' }
     Write-Output 'PASS Gitee release splitting, part hashes, manifest contract and invalid part rejection.'
+    Write-Output 'PASS Gitee retry regenerates stale local part cache after rebuild.'
 } finally {
     $allowedRoot = [IO.Path]::GetFullPath((Join-Path $ProjectRoot 'TestResults/GiteeReleaseTests')).TrimEnd([IO.Path]::DirectorySeparatorChar) + [IO.Path]::DirectorySeparatorChar
     $targetFull = [IO.Path]::GetFullPath($testRoot)
