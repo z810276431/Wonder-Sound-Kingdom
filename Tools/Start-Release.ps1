@@ -13,7 +13,7 @@ try {
     if ($PSVersionTable.PSVersion.Major -lt 7) { throw 'Please install PowerShell 7 before using this launcher: https://aka.ms/powershell-release?tag=stable' }
     Set-Location -LiteralPath $ProjectRoot
     Write-Host '奇妙声音王国 · 一键发布' -ForegroundColor Cyan
-    Write-Host '将检查、测试和构建当前项目，自动提交全部项目改动、推送 main，并发布到 GitHub。'
+    Write-Host '将检查、测试和构建当前项目，自动提交全部项目改动、推送 main，并发布到 GitHub 与 Gitee。'
     Write-Host '请先保存编辑器中的修改，并关闭打开此项目的 Unity 编辑器。'
     foreach ($tool in @('git', 'python')) { $null = Get-Command $tool -ErrorAction Stop }
     if (-not (Test-Path -LiteralPath $UnityPath -PathType Leaf)) { throw ('找不到 Unity，请在 Tools/Start-Release.ps1 中设置 UnityPath，或通过参数指定。当前路径：' + $UnityPath) }
@@ -58,7 +58,14 @@ try {
     if ($LASTEXITCODE -ne 0) { throw '无法读取远端版本标签。' }
     $currentRemoteTag = @($remoteTag | ConvertFrom-Json) | Where-Object { $_.ref -eq ('refs/tags/v' + $current) }
     if (-not $currentTag -and -not $currentRemoteTag) { $next = $current }
-    if ($CheckOnly) {
+    $releasePages = & $GitHubCli api --paginate --slurp 'repos/z810276431/Wonder-Sound-Kingdom/releases?per_page=100'
+    if ($LASTEXITCODE -ne 0) { throw '无法检查已有发布草稿。' }
+    $pending = @(foreach ($page in ($releasePages | ConvertFrom-Json)) { foreach ($release in $page) { if ($release.tag_name -eq ('v' + $current) -and $release.draft) { $release } } })
+    if ($pending.Count -eq 1) {
+        Write-Host ('继续已上传的 ' + $current + ' 草稿：校验原始附件后完成发布，不重新构建或上传。') -ForegroundColor Cyan
+        & (Join-Path $PSScriptRoot 'Complete-Release.ps1') -Version $current -GitHubCli $GitHubCli -ProjectRoot $ProjectRoot -CheckOnly:$CheckOnly
+        if (-not $?) { throw '草稿继续发布失败。' }
+    } elseif ($CheckOnly) {
         & (Join-Path $PSScriptRoot 'Publish-Release.ps1') -ProjectRoot $ProjectRoot -UnityPath $UnityPath -GitHubCli $GitHubCli -PrepareSource -Version $next -ReleaseNotes 'Preflight check only.' -CheckOnly
     } else {
         $version = Read-Host ('发布版本号，直接回车使用 ' + $next)

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.IO.Compression;
 using System.Security.Cryptography;
@@ -12,7 +13,8 @@ namespace WonderSound.Core
     [Serializable] public sealed class ReleaseAsset
     {
         public long id, size;
-        public string name, url, browser_download_url, digest, state;
+        public long release_id;
+        public string name, url, browser_download_url, digest, state, provider;
     }
     [Serializable] public sealed class UpdateJob
     {
@@ -26,13 +28,23 @@ namespace WonderSound.Core
         public const string Executable = "WonderSoundKingdom.exe";
         public const string VersionFile = "WonderSoundKingdom.version";
         public const long MaxDownloadBytes = 1024L * 1024 * 1024;
+        public const long MaxGiteePartBytes = 90L * 1024 * 1024;
         public const long MaxExpandedBytes = 4L * 1024 * 1024 * 1024;
         public static string ZipName(string version)
         { Version parsed; if (!UpdatePolicy.TryVersion(version, out parsed)) throw new InvalidDataException("Invalid version."); return "WonderSoundKingdom-" + parsed + "-Windows-x64.zip"; }
+        public static string PartName(string version, int index)
+        { if (index < 1 || index > 999) throw new InvalidDataException("Invalid package part index."); return ZipName(version) + ".part" + index.ToString("D3", CultureInfo.InvariantCulture); }
         public static bool ValidDigest(string digest) { return digest != null && Regex.IsMatch(digest, "^sha256:[a-fA-F0-9]{64}\\z"); }
         public static bool ValidAsset(ReleaseAsset asset, string version, string name)
         {
-            if (asset == null || asset.id <= 0 || asset.name != name || asset.state != "uploaded" || !ValidDigest(asset.digest) || asset.size <= 0 || asset.size > (name == "SHA256SUMS.txt" ? 16384 : MaxDownloadBytes)) return false;
+            long maxAssetSize = name == "SHA256SUMS.txt" ? 16384 : asset != null && asset.provider == "gitee" ? MaxGiteePartBytes : MaxDownloadBytes;
+            if (asset == null || asset.id <= 0 || asset.name != name || asset.state != "uploaded" || !ValidDigest(asset.digest) || asset.size <= 0 || asset.size > maxAssetSize) return false;
+            if (asset.provider == "gitee")
+            {
+                string giteeDownload = UpdatePolicy.GiteeAttachmentDownloadApi(asset.release_id, asset.id);
+                return asset.release_id > 0 && string.Equals(asset.url, giteeDownload, StringComparison.Ordinal) && string.Equals(asset.browser_download_url, giteeDownload, StringComparison.Ordinal);
+            }
+            if (!string.IsNullOrEmpty(asset.provider)) return false;
             string api = "https://api.github.com/repos/" + UpdatePolicy.Repository + "/releases/assets/" + asset.id;
             string download = "https://github.com/" + UpdatePolicy.Repository + "/releases/download/" + version + "/" + name;
             return string.Equals(asset.url, api, StringComparison.Ordinal) && string.Equals(asset.browser_download_url, download, StringComparison.Ordinal);
@@ -49,15 +61,59 @@ namespace WonderSound.Core
         public static void VerifyDownload(string zip, string checksum, string version, ReleaseAsset package, ReleaseAsset sums, CancellationToken cancel)
         {
             if (!ValidAsset(package, version, ZipName(version)) || !ValidAsset(sums, version, "SHA256SUMS.txt")) throw new InvalidDataException("Untrusted release assets.");
-            if (new FileInfo(zip).Length != package.size || new FileInfo(checksum).Length != sums.size || "sha256:" + Hash(zip, cancel) != package.digest.ToLowerInvariant() || "sha256:" + Hash(checksum, cancel) != sums.digest.ToLowerInvariant()) throw new InvalidDataException("Downloaded file checksum differs.");
+            VerifyPackageContents(zip, checksum, package.name, package.size, package.digest, sums.size, sums.digest, cancel);
+        }
+        public static void VerifyGiteeDownload(string zip, string checksum, string version, ReleaseAsset package, ReleaseAsset sums, CancellationToken cancel)
+        {
+            if (package == null || package.name != ZipName(version) || package.provider != "gitee-package" || package.size <= 0 || package.size > MaxDownloadBytes || !ValidDigest(package.digest) || !ValidAsset(sums, version, "SHA256SUMS.txt")) throw new InvalidDataException("Untrusted Gitee package metadata.");
+            VerifyPackageContents(zip, checksum, package.name, package.size, package.digest, sums.size, sums.digest, cancel);
+        }
+        private static void VerifyPackageContents(string zip, string checksum, string packageName, long packageSize, string packageDigest, long checksumSize, string checksumDigest, CancellationToken cancel)
+        {
+            if (new FileInfo(zip).Length != packageSize || new FileInfo(checksum).Length != checksumSize || "sha256:" + Hash(zip, cancel) != packageDigest.ToLowerInvariant() || "sha256:" + Hash(checksum, cancel) != checksumDigest.ToLowerInvariant()) throw new InvalidDataException("Downloaded file checksum differs.");
             string found = null;
             foreach (string line in File.ReadAllLines(checksum))
             {
                 Match match = Regex.Match(line.TrimEnd(), "^([a-fA-F0-9]{64}) [ *](.+)\\z");
-                if (!match.Success || match.Groups[2].Value != package.name) continue;
+                if (!match.Success || match.Groups[2].Value != packageName) continue;
                 if (found != null) throw new InvalidDataException("Duplicate checksum."); found = match.Groups[1].Value.ToLowerInvariant();
             }
-            if (found == null || "sha256:" + found != package.digest.ToLowerInvariant()) throw new InvalidDataException("Package is absent from checksum list.");
+            if (found == null || "sha256:" + found != packageDigest.ToLowerInvariant()) throw new InvalidDataException("Package is absent from checksum list.");
+        }
+        public static void AssembleGiteeParts(string[] paths, ReleaseAsset[] assets, string output, string version, long expectedSize, string expectedDigest, CancellationToken cancel)
+        {
+            if (paths == null || assets == null || paths.Length == 0 || paths.Length != assets.Length || expectedSize <= 0 || expectedSize > MaxDownloadBytes || !ValidDigest(expectedDigest)) throw new InvalidDataException("Invalid Gitee package parts.");
+            if (File.Exists(output) || Directory.Exists(output)) throw new IOException("Assembled package already exists.");
+            long total = 0; bool created = false;
+            try
+            {
+                using (var destination = new FileStream(output, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                {
+                    created = true; var buffer = new byte[131072];
+                    for (int i = 0; i < paths.Length; i++)
+                    {
+                        cancel.ThrowIfCancellationRequested();
+                        string name = PartName(version, i + 1); ReleaseAsset asset = assets[i];
+                        if (!ValidAsset(asset, version, name)) throw new InvalidDataException("Untrusted Gitee package part.");
+                        NoLinks(paths[i]);
+                        var info = new FileInfo(paths[i]);
+                        if (info.Length != asset.size || "sha256:" + Hash(paths[i], cancel) != asset.digest.ToLowerInvariant() || info.Length > expectedSize - total) throw new InvalidDataException("Gitee package part failed verification.");
+                        total += info.Length;
+                        using (var source = new FileStream(paths[i], FileMode.Open, FileAccess.Read, FileShare.Read))
+                        {
+                            int count;
+                            while ((count = source.Read(buffer, 0, buffer.Length)) > 0) { cancel.ThrowIfCancellationRequested(); destination.Write(buffer, 0, count); }
+                        }
+                    }
+                    destination.Flush();
+                }
+                if (total != expectedSize || new FileInfo(output).Length != expectedSize || "sha256:" + Hash(output, cancel) != expectedDigest.ToLowerInvariant()) throw new InvalidDataException("Assembled Gitee package failed verification.");
+            }
+            catch
+            {
+                if (created && File.Exists(output)) File.Delete(output);
+                throw;
+            }
         }
         public static string CanonicalDirectory(string path)
         {

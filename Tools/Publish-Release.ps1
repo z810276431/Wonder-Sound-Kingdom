@@ -1,6 +1,7 @@
 param(
     [string]$UnityPath = 'D:\Unity\Editors\6000.0.62f1\Editor\Unity.exe',
     [string]$GitHubCli = 'gh',
+    [string]$GiteePublisher = (Join-Path $PSScriptRoot 'Publish-GiteeRelease.ps1'),
     [string]$ProjectRoot = (Split-Path -Parent $PSScriptRoot),
     [switch]$PrepareSource,
     [string]$Version,
@@ -103,16 +104,5 @@ $checksum = Join-Path $releaseDirectory 'SHA256SUMS.txt'
 Invoke-Git tag -a $tag $commit -m ('Release ' + $Version)
 Invoke-Git push origin $tag
 Invoke-GitHub release create $tag $zip $checksum --repo $repository --verify-tag --draft --title ('奇妙声音王国 ' + $Version) --notes-file $notes
-$draft = (Invoke-GitHub api ('repos/' + $repository + '/releases/tags/' + $tag)) | ConvertFrom-Json
-if ($draft.tag_name -ne $tag -or -not $draft.draft) { throw 'Expected the draft for this exact release tag.' }
-foreach ($localPath in @($zip, $checksum)) {
-    $name = [IO.Path]::GetFileName($localPath)
-    $remoteAsset = @($draft.assets | Where-Object { $_.name -eq $name })
-    $digest = 'sha256:' + (Get-FileHash -LiteralPath $localPath -Algorithm SHA256).Hash.ToLowerInvariant()
-    if ($remoteAsset.Count -ne 1 -or $remoteAsset[0].digest -ne $digest -or $remoteAsset[0].size -ne (Get-Item -LiteralPath $localPath).Length) { throw ('Uploaded asset verification failed: ' + $name + '. The release remains a draft.') }
-}
-Invoke-GitHub release edit $tag --repo $repository --draft=false --latest
-$published = (Invoke-GitHub api ('repos/' + $repository + '/releases/tags/' + $tag)) | ConvertFrom-Json
-if ($published.draft -or $published.prerelease -or $published.tag_name -ne $tag) { throw 'Could not confirm the published release state. Inspect GitHub before retrying.' }
-Write-Output ('Published ' + $tag + ' with a verified Windows package and checksums.')
-Write-Output ('https://github.com/' + $repository + '/releases/tag/' + $tag)
+& (Join-Path $PSScriptRoot 'Complete-Release.ps1') -Version $Version -GitHubCli $GitHubCli -ProjectRoot $ProjectRoot -GiteePublisher $GiteePublisher
+if (-not $?) { throw 'Could not complete the uploaded release. Use the launcher to resume the existing draft.' }

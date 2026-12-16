@@ -6,8 +6,13 @@ namespace WonderSound.Core
     public static class UpdatePolicy
     {
         public const string Repository = "z810276431/Wonder-Sound-Kingdom";
-        public const string ReleasesPage = "https://github.com/" + Repository + "/releases";
-        public const string LatestApi = "https://api.github.com/repos/" + Repository + "/releases/latest";
+        public const string GiteeRepository = "zhao-yuhai/Wonder-Sound-Kingdom";
+        public const string GiteeReleasesPage = "https://gitee.com/" + GiteeRepository + "/releases";
+        public const string ReleasesPage = GiteeReleasesPage;
+        public const string LatestApi = "https://gitee.com/api/v5/repos/" + GiteeRepository + "/releases/latest";
+        public static string GiteeReleasePage(string tag) { return GiteeReleasesPage + "/tag/" + Uri.EscapeDataString(tag); }
+        public static string GiteeAttachmentsApi(long releaseId) { return "https://gitee.com/api/v5/repos/" + GiteeRepository + "/releases/" + releaseId + "/attach_files?per_page=100"; }
+        public static string GiteeAttachmentDownloadApi(long releaseId, long attachmentId) { return "https://gitee.com/api/v5/repos/" + GiteeRepository + "/releases/" + releaseId + "/attach_files/" + attachmentId + "/download"; }
         public static bool TryVersion(string text, out Version version)
         {
             version = null;
@@ -22,9 +27,11 @@ namespace WonderSound.Core
         public static bool IsOfficialReleaseUrl(string text)
         {
             Uri uri;
-            return Uri.TryCreate(text, UriKind.Absolute, out uri) && uri.Scheme == "https" &&
-                uri.Host == "github.com" && uri.IsDefaultPort && string.IsNullOrEmpty(uri.UserInfo) &&
-                (uri.AbsolutePath == "/" + Repository + "/releases" || uri.AbsolutePath.StartsWith("/" + Repository + "/releases/", StringComparison.Ordinal));
+            if (!Uri.TryCreate(text, UriKind.Absolute, out uri) || uri.Scheme != "https" || !uri.IsDefaultPort || !string.IsNullOrEmpty(uri.UserInfo)) return false;
+            string githubPath = "/" + Repository + "/releases";
+            string giteePath = "/" + GiteeRepository + "/releases";
+            return (uri.Host == "github.com" && (uri.AbsolutePath == githubPath || uri.AbsolutePath.StartsWith(githubPath + "/", StringComparison.Ordinal))) ||
+                (uri.Host == "gitee.com" && (uri.AbsolutePath == giteePath || uri.AbsolutePath.StartsWith(giteePath + "/", StringComparison.Ordinal)));
         }
     }
 }

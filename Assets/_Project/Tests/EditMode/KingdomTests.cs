@@ -66,14 +66,13 @@ namespace WonderSound.Tests
             settings.Normalize(); Assert.That(settings.voiceId, Is.EqualTo("xiaoxiao")); Assert.That(settings.musicVolume, Is.Zero);
         }
         [Test]
-        public void ReleaseParserRejectsPrereleasesAndUntrustedLinks()
+        public void ReleaseParserRejectsPrereleasesAndMalformedData()
         {
-            string valid = UpdateFixtures.Release("v0.3.0");
-            Assert.That(UpdateService.Parse(valid, "0.2.0").status, Is.EqualTo(UpdateStatus.Available));
-            Assert.That(UpdateService.Parse(valid, "0.3.0").status, Is.EqualTo(UpdateStatus.Current));
-            Assert.That(UpdateService.Parse(valid.Replace("\"prerelease\":false", "\"prerelease\":true"), "0.2.0").status, Is.EqualTo(UpdateStatus.Invalid));
-            Assert.That(UpdateService.Parse(valid.Replace("github.com", "github.com.evil.test"), "0.2.0").status, Is.EqualTo(UpdateStatus.Invalid));
-            Assert.That(UpdateService.Parse("not json", "0.2.0").status, Is.EqualTo(UpdateStatus.Invalid));
+            string valid = UpdateFixtures.Release("v0.4.3"), attachments = UpdateFixtures.Attachments("v0.4.3");
+            Assert.That(UpdateService.Parse(valid, attachments, "0.4.2").status, Is.EqualTo(UpdateStatus.Available));
+            Assert.That(UpdateService.Parse(valid, attachments, "0.4.3").status, Is.EqualTo(UpdateStatus.Current));
+            Assert.That(UpdateService.Parse(valid.Replace("\"prerelease\":false", "\"prerelease\":true"), attachments, "0.4.2").status, Is.EqualTo(UpdateStatus.Invalid));
+            Assert.That(UpdateService.Parse("not json", attachments, "0.4.2").status, Is.EqualTo(UpdateStatus.Invalid));
         }
         [Test]
         public void SaveServiceRoundTripsRealJsonAndSettings()

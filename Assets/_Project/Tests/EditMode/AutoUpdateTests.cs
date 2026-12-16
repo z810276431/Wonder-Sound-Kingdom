@@ -8,17 +8,20 @@ namespace WonderSound.Tests
 {
     public static class UpdateFixtures
     {
-        public static ReleaseAsset Asset(string tag, string name, long id)
-        {
-            return new ReleaseAsset { id = id, name = name, state = "uploaded", size = 100, digest = "sha256:" + new string('a', 64),
-                url = "https://api.github.com/repos/" + UpdatePolicy.Repository + "/releases/assets/" + id,
-                browser_download_url = "https://github.com/" + UpdatePolicy.Repository + "/releases/download/" + tag + "/" + name };
-        }
+        public const string PackageHash = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+        public const string SumsHash = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
+        public const string PartOneHash = "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc";
+        public const string PartTwoHash = "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd";
         public static string Release(string tag)
         {
-            return JsonUtility.ToJson(new GitHubRelease { tag_name = tag, html_url = UpdatePolicy.ReleasesPage + "/tag/" + tag, body = "Update notes", assets = new[] {
-                Asset(tag, UpdatePackage.ZipName(tag), 123), Asset(tag, "SHA256SUMS.txt", 124)
-            } });
+            string package = UpdatePackage.ZipName(tag);
+            string body = "Gitee update notes.\n<!--WSK-UPDATE-V2|" + package + "|100|" + PackageHash + "|100|" + SumsHash + "|2|" + package + ".part001~60~" + PartOneHash + "|" + package + ".part002~40~" + PartTwoHash + "-->";
+            return JsonUtility.ToJson(new GiteeRelease { id = 42, tag_name = tag, body = body });
+        }
+        public static string Attachments(string tag)
+        {
+            string package = UpdatePackage.ZipName(tag);
+            return "[{\"id\":123,\"name\":\"" + package + ".part001\",\"size\":60,\"browser_download_url\":\"https://gitee.com/attachments/123\"},{\"id\":125,\"name\":\"" + package + ".part002\",\"size\":40,\"browser_download_url\":\"https://gitee.com/attachments/125\"},{\"id\":124,\"name\":\"SHA256SUMS.txt\",\"size\":100,\"browser_download_url\":\"https://gitee.com/attachments/124\"}]";
         }
     }
     public sealed class AutoUpdateTests
@@ -26,25 +29,31 @@ namespace WonderSound.Tests
         [Test]
         public void LatestReleaseRequiresBothTrustedDigestBoundAssets()
         {
-            string good = UpdateFixtures.Release("v0.4.2"); var parsed = UpdateService.Parse(good, "0.4.1");
-            Assert.That(parsed.status, Is.EqualTo(UpdateStatus.Available)); Assert.That(parsed.package.name, Is.EqualTo("WonderSoundKingdom-0.4.2-Windows-x64.zip"));
-            Assert.That(UpdateService.Parse(good.Replace("sha256:", "md5:"), "0.4.1").status, Is.EqualTo(UpdateStatus.Invalid));
-            Assert.That(UpdateService.Parse(good.Replace("releases/assets/123", "releases/assets/999"), "0.4.1").status, Is.EqualTo(UpdateStatus.Invalid));
-            Assert.That(UpdateService.Parse(good.Replace("SHA256SUMS.txt", "other.txt"), "0.4.1").status, Is.EqualTo(UpdateStatus.Invalid));
-            var release = JsonUtility.FromJson<GitHubRelease>(good); release.assets = new[] { release.assets[0], release.assets[0], release.assets[1] };
-            Assert.That(UpdateService.Parse(JsonUtility.ToJson(release), "0.4.1").status, Is.EqualTo(UpdateStatus.Invalid));
-            release.assets = new ReleaseAsset[] { null }; Assert.That(UpdateService.Parse(JsonUtility.ToJson(release), "0.4.1").status, Is.EqualTo(UpdateStatus.Invalid));
+            string release = UpdateFixtures.Release("v0.4.3"), attachments = UpdateFixtures.Attachments("v0.4.3");
+            var parsed = UpdateService.Parse(release, attachments, "0.4.2");
+            Assert.That(parsed.status, Is.EqualTo(UpdateStatus.Available));
+            Assert.That(parsed.package.name, Is.EqualTo("WonderSoundKingdom-0.4.3-Windows-x64.zip"));
+            Assert.That(parsed.packageParts.Count, Is.EqualTo(2));
+            Assert.That(parsed.packageParts[0].browser_download_url, Is.EqualTo(UpdatePolicy.GiteeAttachmentDownloadApi(42, 123)));
+            Assert.That(parsed.packageParts[1].browser_download_url, Is.EqualTo(UpdatePolicy.GiteeAttachmentDownloadApi(42, 125)));
+            Assert.That(parsed.page, Is.EqualTo("https://gitee.com/" + UpdatePolicy.GiteeRepository + "/releases/tag/v0.4.3"));
+            Assert.That(parsed.notes, Is.EqualTo("Gitee update notes."));
+            Assert.That(UpdateService.Parse(release.Replace(UpdateFixtures.PackageHash, "md5"), attachments, "0.4.2").status, Is.EqualTo(UpdateStatus.Invalid));
+            Assert.That(UpdateService.Parse(release, attachments.Replace("\"size\":60", "\"size\":59"), "0.4.2").status, Is.EqualTo(UpdateStatus.Invalid));
+            Assert.That(UpdateService.Parse(release, attachments.Replace("SHA256SUMS.txt", "other.txt"), "0.4.2").status, Is.EqualTo(UpdateStatus.Invalid));
+            Assert.That(UpdateService.Parse(release, attachments.Replace("]", "," + attachments.Substring(1, attachments.Length - 2) + "]"), "0.4.2").status, Is.EqualTo(UpdateStatus.Invalid));
+            Assert.That(UpdateService.Parse(release.Replace("<!--WSK-UPDATE-V2|", "<!--WSK-UPDATE-BAD|"), attachments, "0.4.2").status, Is.EqualTo(UpdateStatus.Invalid));
         }
         [Test]
         public void InvalidVersionsPrereleasesAndOtherRepositoriesCannotInstall()
         {
-            string good = UpdateFixtures.Release("v0.4.2");
-            Assert.That(UpdateService.Parse(good, "0.4.2").status, Is.EqualTo(UpdateStatus.Current));
-            Assert.That(UpdateService.Parse(good, "0.4.10").status, Is.EqualTo(UpdateStatus.Current));
-            Assert.That(UpdateService.Parse(good, "not-a-version").status, Is.EqualTo(UpdateStatus.Invalid));
-            Assert.That(UpdateService.Parse(good.Replace("v0.4.2", "v0.4.2-preview"), "0.4.1").status, Is.EqualTo(UpdateStatus.Invalid));
-            Assert.That(UpdateService.Parse(good.Replace(UpdatePolicy.Repository, "other/repo"), "0.4.1").status, Is.EqualTo(UpdateStatus.Invalid));
-            Assert.That(UpdateService.Parse(good.Replace("\"prerelease\":false", "\"prerelease\":true"), "0.4.1").status, Is.EqualTo(UpdateStatus.Invalid));
+            string good = UpdateFixtures.Release("v0.4.3"), attachments = UpdateFixtures.Attachments("v0.4.3");
+            Assert.That(UpdateService.Parse(good, attachments, "0.4.3").status, Is.EqualTo(UpdateStatus.Current));
+            Assert.That(UpdateService.Parse(good, attachments, "0.4.10").status, Is.EqualTo(UpdateStatus.Current));
+            Assert.That(UpdateService.Parse(good, attachments, "not-a-version").status, Is.EqualTo(UpdateStatus.Invalid));
+            Assert.That(UpdateService.Parse(good.Replace("v0.4.3", "v0.4.3-preview"), attachments, "0.4.2").status, Is.EqualTo(UpdateStatus.Invalid));
+            Assert.That(UpdateService.Parse(good.Replace("\"id\":42", "\"id\":0"), attachments, "0.4.2").status, Is.EqualTo(UpdateStatus.Invalid));
+            Assert.That(UpdateService.Parse(good.Replace("\"prerelease\":false", "\"prerelease\":true"), attachments, "0.4.2").status, Is.EqualTo(UpdateStatus.Invalid));
         }
     }
 }

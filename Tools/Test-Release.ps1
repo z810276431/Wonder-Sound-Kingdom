@@ -74,13 +74,22 @@ if ($args[0] -eq 'api') {
         @{ name = $_.Name; size = $_.Length; digest = 'sha256:' + (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant() }
     })
     if ($env:WSK_RELEASE_FAILURE -eq 'digest') { $assets[0].digest = 'sha256:incorrect' }
-    @{ tag_name = 'v0.4.2'; draft = -not (Test-Path -LiteralPath (Join-Path $env:WSK_RELEASE_FIXTURE 'published')); prerelease = $false; assets = $assets } | ConvertTo-Json -Depth 5 -Compress
+    if (($args -join ' ') -match '/releases/tags/') { $global:LASTEXITCODE = 1; throw 'Draft tag endpoint returns HTTP 404.' }
+    if ($args -contains 'PATCH') { Set-Content -LiteralPath (Join-Path $env:WSK_RELEASE_FIXTURE 'published') -Value 'published' }
+    $release = @{ id = 123; tag_name = 'v0.4.2'; html_url = 'https://github.com/z810276431/Wonder-Sound-Kingdom/releases/tag/v0.4.2'; draft = -not (Test-Path -LiteralPath (Join-Path $env:WSK_RELEASE_FIXTURE 'published')); prerelease = $false; assets = $assets }
+    if ($args -contains '--slurp') { ConvertTo-Json -InputObject @(,@($release)) -Depth 6 -Compress }
+    else { $release | ConvertTo-Json -Depth 5 -Compress }
 }
-if ($args[0] -eq 'release' -and $args[1] -eq 'edit') { Set-Content -LiteralPath (Join-Path $env:WSK_RELEASE_FIXTURE 'published') -Value 'published' }
+'@
+$giteePublisher = Join-Path $root 'gitee-fixture.ps1'
+Set-Content -LiteralPath $giteePublisher -Value @'
+param($Version, $ProjectRoot, $TargetCommit)
+Add-Content -LiteralPath (Join-Path $env:WSK_RELEASE_FIXTURE 'calls.txt') -Value ('gitee ' + $Version + ' ' + $TargetCommit)
+if ($env:WSK_RELEASE_FAILURE -eq 'GiteeRelease') { throw 'Deliberate Gitee publication failure.' }
 '@
 function Run-Fixture([string]$Work, [switch]$CheckOnly) {
     $env:WSK_RELEASE_FIXTURE = $Work
-    & $publisher -ProjectRoot $Work -UnityPath (Join-Path (Split-Path $Work -Parent) 'Unity.exe') -GitHubCli $cli -PrepareSource -Version '0.4.2' -ReleaseNotes 'Fixture release notes.' -CheckOnly:$CheckOnly
+    & $publisher -ProjectRoot $Work -UnityPath (Join-Path (Split-Path $Work -Parent) 'Unity.exe') -GitHubCli $cli -GiteePublisher $giteePublisher -PrepareSource -Version '0.4.2' -ReleaseNotes 'Fixture release notes.' -CheckOnly:$CheckOnly
 }
 try {
     $env:WSK_RELEASE_FAILURE = ''
@@ -102,7 +111,7 @@ try {
     try { Run-Fixture $work } catch { $rejected = $true }
     Assert-Release $rejected 'Existing version was overwritten.'
     Write-Output 'PASS preflight, version/notes, verification order, source commit/push, package/digest, draft publication and duplicate refusal'
-    foreach ($failure in @('scope', 'Test-Core.ps1', 'digest')) {
+    foreach ($failure in @('scope', 'Test-Core.ps1', 'digest', 'GiteeRelease')) {
         $work = New-ReleaseFixture $failure.Replace('.', '-')
         $env:WSK_RELEASE_FAILURE = $failure
         $rejected = $false
@@ -125,7 +134,15 @@ try {
             Write-Output 'PASS retry after verification failure reuses the prepared version'
         }
     }
-    Write-Output 'RESULT: release integration fixtures passed; no real GitHub release created.'
+    $env:WSK_RELEASE_FAILURE = ''
+    $env:WSK_RELEASE_FIXTURE = $work
+    & (Join-Path $PSScriptRoot 'Complete-Release.ps1') -Version '0.4.2' -GitHubCli $cli -ProjectRoot $work -CheckOnly
+    Assert-Release (-not (Test-Path -LiteralPath (Join-Path $work 'published'))) 'CheckOnly published an existing draft.'
+    & (Join-Path $PSScriptRoot 'Complete-Release.ps1') -Version '0.4.2' -GitHubCli $cli -ProjectRoot $work -GiteePublisher $giteePublisher
+    Assert-Release (Test-Path -LiteralPath (Join-Path $work 'published')) 'Existing draft could not resume.'
+    & (Join-Path $PSScriptRoot 'Complete-Release.ps1') -Version '0.4.2' -GitHubCli $cli -ProjectRoot $work -GiteePublisher $giteePublisher
+    Write-Output 'PASS existing draft verification, resume and already-published verification'
+    Write-Output 'RESULT: release integration fixtures passed; no real Gitee or GitHub release created.'
 } finally {
     $env:WSK_RELEASE_FIXTURE = $previousFixture
     $env:WSK_RELEASE_FAILURE = $previousFailure

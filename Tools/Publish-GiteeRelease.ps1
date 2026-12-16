@@ -1,0 +1,166 @@
+param(
+    [Parameter(Mandatory)][string]$Version,
+    [string]$ProjectRoot = (Split-Path -Parent $PSScriptRoot),
+    [string]$TargetCommit,
+    [switch]$CheckOnly
+)
+$ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'GiteeRelease.Common.ps1')
+$repository = 'zhao-yuhai/Wonder-Sound-Kingdom'
+$apiRoot = 'https://gitee.com/api/v5/repos/' + $repository
+if ($Version -notmatch '^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$') { throw 'Invalid release version.' }
+$ProjectRoot = (Resolve-Path -LiteralPath $ProjectRoot).Path
+$tag = 'v' + $Version
+$directory = Join-Path $ProjectRoot ('Releases/' + $Version)
+$zipName = 'WonderSoundKingdom-' + $Version + '-Windows-x64.zip'
+$zip = Join-Path $directory $zipName
+$checksum = Join-Path $directory 'SHA256SUMS.txt'
+$notesPath = Join-Path $ProjectRoot ('Documentation/Releases/' + $Version + '.md')
+foreach ($path in @($zip, $checksum, $notesPath)) {
+    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw ('Missing Gitee release input: ' + $path) }
+}
+$chunkLimit = 90L * 1024 * 1024
+$zipItem = Get-Item -LiteralPath $zip
+$checksumItem = Get-Item -LiteralPath $checksum
+if ($zipItem.Length -le 0 -or $zipItem.Length -gt 1073741824 -or $checksumItem.Length -le 0 -or $checksumItem.Length -gt 16384) { throw 'Release asset size is outside the supported range.' }
+$zipHash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+$checksumHash = (Get-FileHash -LiteralPath $checksum -Algorithm SHA256).Hash.ToLowerInvariant()
+if ((Get-Content -LiteralPath $checksum -Raw).Trim() -ne ($zipHash + '  ' + $zipName)) { throw 'Local checksum file does not match the Windows package.' }
+$notes = (Get-Content -LiteralPath $notesPath -Raw).TrimEnd()
+if ($notes.Contains('<!--WSK-UPDATE-V1|') -or $notes.Contains('<!--WSK-UPDATE-V2|')) { throw 'Release notes already contain an update manifest.' }
+if ($CheckOnly) {
+    Write-Output ('Local Gitee release inputs are verified for ' + $tag + '. No network writes performed.')
+    return
+}
+$token = $env:GITEE_TOKEN
+if ([string]::IsNullOrWhiteSpace($token)) { throw 'Gitee publication requires a local GITEE_TOKEN with project write access. Do not paste the token into chat.' }
+$parts = Split-GiteePackage $zip $zipName (Join-Path $ProjectRoot ('TestResults/GiteeReleaseParts/' + $Version)) $chunkLimit
+$manifest = New-GiteeUpdateManifest $zipName $zipItem.Length $zipHash $checksumItem.Length $checksumHash $parts
+$body = $notes + "`n`n" + $manifest
+if (-not $TargetCommit) {
+    $TargetCommit = (& git -C $ProjectRoot rev-parse HEAD).Trim()
+    if ($LASTEXITCODE -ne 0) { throw 'Could not determine the release source commit.' }
+}
+if ($TargetCommit -notmatch '^[0-9a-fA-F]{40}$') { throw 'Release source must be a full commit SHA.' }
+
+function Get-HttpStatus($ErrorRecord) {
+    try { return [int]$ErrorRecord.Exception.Response.StatusCode } catch { return 0 }
+}
+function Invoke-GiteeApi([string]$Uri, [string]$Method = 'GET', [hashtable]$Form = $null, [switch]$AllowNotFound) {
+    try {
+        if ($Form) { return Invoke-RestMethod -Uri $Uri -Method $Method -Form $Form -TimeoutSec 180 }
+        return Invoke-RestMethod -Uri $Uri -Method $Method -TimeoutSec 180 -Headers @{ Accept = 'application/json'; 'User-Agent' = 'WonderSoundKingdom-release' }
+    } catch {
+        $status = Get-HttpStatus $_
+        if ($AllowNotFound -and $status -eq 404) { return $null }
+        if ($status -gt 0) { throw ('Gitee API request failed with HTTP ' + $status + '. Check repository access and retry; no existing asset was overwritten.') }
+        throw 'Gitee API request failed. Check network access and retry; no existing asset was overwritten.'
+    }
+}
+function Get-GiteeAttachments([long]$ReleaseId) {
+    $response = Invoke-GiteeApi ($apiRoot + '/releases/' + $ReleaseId + '/attach_files?per_page=100')
+    if ($null -eq $response) { return @() }
+    return @($response)
+}
+function Assert-GiteeStorageQuota([long]$CurrentReleaseId, [object[]]$CurrentFiles) {
+    $otherBytes = 0L; $page = 1
+    while ($true) {
+        $releases = @(Invoke-GiteeApi ($apiRoot + '/releases?per_page=100&page=' + $page))
+        foreach ($item in $releases) {
+            if ($item.id -eq $CurrentReleaseId) { continue }
+            foreach ($asset in (Get-GiteeAttachments ([long]$item.id))) { $otherBytes += [long]$asset.size }
+        }
+        if ($releases.Count -lt 100) { break }
+        $page++
+    }
+    $currentBytes = 0L
+    foreach ($file in $CurrentFiles) { $currentBytes += [long]$file.Size }
+    if ($otherBytes + $currentBytes -gt 1073741824) { throw ('Gitee repository attachment quota would exceed 1 GiB; current releases use ' + $otherBytes + ' bytes and this package needs ' + $currentBytes + ' bytes.') }
+}
+function Invoke-GiteeGit([string[]]$GitArguments) {
+    $previousPrompt = $env:GIT_TERMINAL_PROMPT
+    $env:GIT_TERMINAL_PROMPT = '0'
+    try {
+        $output = & git -C $ProjectRoot @GitArguments 2>&1
+        $exitCode = $LASTEXITCODE
+    } finally {
+        if ($null -eq $previousPrompt) { Remove-Item Env:GIT_TERMINAL_PROMPT -ErrorAction SilentlyContinue }
+        else { $env:GIT_TERMINAL_PROMPT = $previousPrompt }
+    }
+    if ($exitCode -ne 0) { throw ('Gitee Git operation failed: git ' + ($GitArguments -join ' ') + '. Check saved Gitee Git credentials and the remote branch; no release files were overwritten.') }
+    return $output
+}
+function Assert-RemoteAsset([object]$Asset, [long]$ReleaseId, [string]$Name, [string]$Path, [string]$ExpectedHash) {
+    if ($Asset.size -ne (Get-Item -LiteralPath $Path).Length -or $Asset.id -le 0) { throw ('Existing Gitee asset does not match local size: ' + $Name + '. Nothing was overwritten.') }
+    $tempRoot = Join-Path $ProjectRoot 'TestResults/GiteeReleaseVerification'
+    New-Item -ItemType Directory -Path $tempRoot -Force | Out-Null
+    $temp = Join-Path $tempRoot ([guid]::NewGuid().ToString('N') + '.download')
+    try {
+        $downloadUri = $apiRoot + '/releases/' + $ReleaseId + '/attach_files/' + $Asset.id + '/download'
+        Invoke-WebRequest -Uri $downloadUri -OutFile $temp -TimeoutSec 1800 -Headers @{ 'User-Agent' = 'WonderSoundKingdom-release' }
+        if ((Get-Item -LiteralPath $temp).Length -ne (Get-Item -LiteralPath $Path).Length -or (Get-FileHash -LiteralPath $temp -Algorithm SHA256).Hash.ToLowerInvariant() -ne $ExpectedHash) {
+            throw ('Existing Gitee asset contents do not match local file: ' + $Name + '. Nothing was overwritten.')
+        }
+    } catch {
+        if ($_.Exception.Message -like 'Existing Gitee asset contents*') { throw }
+        throw ('Could not verify the existing Gitee asset ' + $Name + '. Nothing was overwritten.')
+    } finally {
+        $rootFull = [IO.Path]::GetFullPath($tempRoot).TrimEnd([IO.Path]::DirectorySeparatorChar) + [IO.Path]::DirectorySeparatorChar
+        $tempFull = [IO.Path]::GetFullPath($temp)
+        if ($tempFull.StartsWith($rootFull, [StringComparison]::OrdinalIgnoreCase) -and (Test-Path -LiteralPath $tempFull -PathType Leaf)) { Remove-Item -LiteralPath $tempFull -Force }
+    }
+}
+
+$giteeRemote = (& git -C $ProjectRoot config --get remote.gitee.url)
+if ($LASTEXITCODE -ne 0 -or $giteeRemote.TrimEnd('/') -notin @('https://gitee.com/' + $repository + '.git', 'https://gitee.com/' + $repository)) { throw 'The gitee remote must point to https://gitee.com/zhao-yuhai/Wonder-Sound-Kingdom.git.' }
+$giteeBranch = Invoke-GiteeGit @('ls-remote', 'gitee', 'refs/heads/main')
+if ($giteeBranch) {
+    $giteeHead = (($giteeBranch | Select-Object -First 1).ToString() -split '\s+')[0]
+    Invoke-GiteeGit @('fetch', 'gitee', 'main') | Out-Null
+    & git -C $ProjectRoot merge-base --is-ancestor $giteeHead $TargetCommit
+    if ($LASTEXITCODE -ne 0) { throw 'Gitee main contains commits not present in this release. Merge gitee/main into main before publishing.' }
+}
+Invoke-GiteeGit @('push', 'gitee', ($TargetCommit + ':refs/heads/main')) | Out-Null
+
+$files = @($parts | ForEach-Object { @{ Name = $_.Name; Path = $_.Path; Size = $_.Size; Hash = $_.Hash } }) + @(@{ Name = 'SHA256SUMS.txt'; Path = $checksum; Size = $checksumItem.Length; Hash = $checksumHash })
+$releaseUri = $apiRoot + '/releases/tags/' + [uri]::EscapeDataString($tag)
+$release = Invoke-GiteeApi $releaseUri -AllowNotFound
+Assert-GiteeStorageQuota $(if ($release) { [long]$release.id } else { 0L }) $files
+if ($null -eq $release) {
+    $form = @{ access_token = $token; tag_name = $tag; name = '奇妙声音王国 ' + $Version; body = $body; target_commitish = $TargetCommit; prerelease = 'true' }
+    $release = Invoke-GiteeApi ($apiRoot + '/releases') 'POST' $form
+}
+if ($null -eq $release -or $release.id -le 0 -or $release.tag_name -ne $tag -or -not [string]$release.body -or ([string]$release.body).IndexOf($manifest, [StringComparison]::Ordinal) -lt 0) {
+    throw ('Gitee release metadata does not match ' + $tag + '. No existing release was overwritten.')
+}
+$releaseId = [long]$release.id
+$assetsUri = $apiRoot + '/releases/' + $releaseId + '/attach_files'
+$assets = Get-GiteeAttachments $releaseId
+foreach ($file in $files) {
+    $matches = @($assets | Where-Object { $_.name -eq $file.Name })
+    if ($matches.Count -gt 1) { throw ('Gitee has duplicate assets named ' + $file.Name + '. Inspect the release manually.') }
+    if ($matches.Count -eq 1) {
+        Assert-RemoteAsset $matches[0] $releaseId $file.Name $file.Path $file.Hash
+        continue
+    }
+    $upload = @{ access_token = $token; file = (Get-Item -LiteralPath $file.Path) }
+    $uploaded = Invoke-GiteeApi $assetsUri 'POST' $upload
+    if ($null -eq $uploaded -or $uploaded.id -le 0 -or $uploaded.name -ne $file.Name -or $uploaded.size -ne (Get-Item -LiteralPath $file.Path).Length) { throw ('Gitee did not confirm the uploaded asset ' + $file.Name + '.') }
+    $assets = Get-GiteeAttachments $releaseId
+    $matches = @($assets | Where-Object { $_.name -eq $file.Name })
+    if ($matches.Count -ne 1) { throw ('Gitee asset listing is inconsistent after upload: ' + $file.Name + '.') }
+    Assert-RemoteAsset $matches[0] $releaseId $file.Name $file.Path $file.Hash
+}
+if ($release.prerelease) {
+    $null = Invoke-GiteeApi ($apiRoot + '/releases/' + $releaseId) 'PATCH' @{ access_token = $token; prerelease = 'false' }
+}
+$published = Invoke-GiteeApi ($apiRoot + '/releases/' + $releaseId)
+if ($published.tag_name -ne $tag -or $published.prerelease -or ([string]$published.body).IndexOf($manifest, [StringComparison]::Ordinal) -lt 0) { throw 'Could not confirm the Gitee release is final. Inspect it before retrying.' }
+$assets = Get-GiteeAttachments $releaseId
+foreach ($file in $files) {
+    $matches = @($assets | Where-Object { $_.name -eq $file.Name })
+    if ($matches.Count -ne 1) { throw ('Could not confirm published Gitee asset: ' + $file.Name) }
+    Assert-RemoteAsset $matches[0] $releaseId $file.Name $file.Path $file.Hash
+}
+Write-Output ('Published and SHA-256 verified Gitee release ' + $tag)
+Write-Output ('https://gitee.com/' + $repository + '/releases/tag/' + $tag)

@@ -97,7 +97,7 @@ namespace WonderSound
         private void CancelUpdate() { updates.Cancel(); readyUpdateJob = null; ShowUpdates(false); voice.Say("up_cancelled"); }
         private void OpenUpdatePage()
         {
-            string page = lastUpdate != null && UpdatePolicy.IsOfficialReleaseUrl(lastUpdate.page) ? lastUpdate.page : UpdatePolicy.ReleasesPage;
+            string page = lastUpdate != null && UpdatePolicy.IsOfficialReleaseUrl(lastUpdate.page) ? lastUpdate.page : UpdatePolicy.GiteeReleasesPage;
             Application.OpenURL(page); voice.Say("update_opened");
         }
         private bool HandleUpdateCommand(GameCommand command)

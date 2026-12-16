@@ -26,7 +26,7 @@ namespace WonderSound.Tests
                 { "Music configuration is copied and validated", MusicConfiguration },
                 { "All eight notes can complete a scale", EightNotes },
                 { "Release versions compare numerically and reject malformed tags", ReleaseVersions },
-                { "Update links remain on the configured GitHub repository", ReleaseLinks },
+                { "Update links remain on configured release repositories", ReleaseLinks },
                 { "Voice preferences reject unknown providers safely", VoicePreferences },
                 { "Missing saves use defaults", MissingSave },
                 { "Atomic saves retain the previous valid version", AtomicBackup },
@@ -178,7 +178,8 @@ namespace WonderSound.Tests
         private static void ReleaseLinks()
         {
             Require(UpdatePolicy.IsOfficialReleaseUrl(UpdatePolicy.ReleasesPage + "/tag/v0.2.0"), "Official release rejected.");
-            foreach (string url in new[] { "http://github.com/" + UpdatePolicy.Repository + "/releases", "https://github.com.evil.example/" + UpdatePolicy.Repository + "/releases", "https://github.com/another/repository/releases", "file:///C:/game.exe", "https://github.com/" + UpdatePolicy.Repository + "/releases-evil", "https://user@github.com/" + UpdatePolicy.Repository + "/releases" })
+            Require(UpdatePolicy.IsOfficialReleaseUrl("https://github.com/" + UpdatePolicy.Repository + "/releases/tag/v0.4.2"), "Legacy GitHub release page rejected.");
+            foreach (string url in new[] { "http://gitee.com/" + UpdatePolicy.GiteeRepository + "/releases", "https://gitee.com.evil.example/" + UpdatePolicy.GiteeRepository + "/releases", "https://gitee.com/another/repository/releases", "file:///C:/game.exe", "https://gitee.com/" + UpdatePolicy.GiteeRepository + "/releases-evil", "https://user@gitee.com/" + UpdatePolicy.GiteeRepository + "/releases", "http://github.com/" + UpdatePolicy.Repository + "/releases", "https://github.com.evil.example/" + UpdatePolicy.Repository + "/releases", "https://github.com/another/repository/releases", "https://github.com/" + UpdatePolicy.Repository + "/releases-evil", "https://user@github.com/" + UpdatePolicy.Repository + "/releases" })
                 Require(!UpdatePolicy.IsOfficialReleaseUrl(url), "Untrusted update URL accepted: " + url);
         }
         private static void VoicePreferences()

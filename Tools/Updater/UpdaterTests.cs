@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
+using System.Linq;
 using System.Threading;
 using WonderSound.Core;
 using WonderSound.Updater;
@@ -41,6 +42,31 @@ public static class UpdaterTests
                 var evil = Asset("v0.4.2", package.name, zip, 123); evil.browser_download_url = "https://github.com.evil.example/update.zip"; Require(!UpdatePackage.ValidAsset(evil, "v0.4.2", package.name), "External asset accepted.");
                 evil = Asset("v0.4.2", package.name, zip, 123); evil.digest = "sha256:bad"; Require(!UpdatePackage.ValidAsset(evil, "v0.4.2", package.name), "Invalid digest accepted.");
                 evil = Asset("v0.4.2", package.name, zip, 123); evil.size = UpdatePackage.MaxDownloadBytes + 1; Require(!UpdatePackage.ValidAsset(evil, "v0.4.2", package.name), "Oversized package accepted.");
+                string giteeDownload = UpdatePolicy.GiteeAttachmentDownloadApi(77, 123);
+                var gitee = new ReleaseAsset { id = 123, release_id = 77, name = package.name, size = new FileInfo(zip).Length, digest = "sha256:" + UpdatePackage.Hash(zip, CancellationToken.None), state = "uploaded", provider = "gitee", url = giteeDownload, browser_download_url = giteeDownload };
+                Require(UpdatePackage.ValidAsset(gitee, "v0.4.2", package.name), "Official Gitee asset rejected.");
+                gitee.browser_download_url = "https://evil.example/download.zip";
+                Require(!UpdatePackage.ValidAsset(gitee, "v0.4.2", package.name), "Untrusted Gitee asset URL accepted.");
+            });
+            Run("Gitee parts reassemble only after per-part and full-package verification", () => {
+                byte[] packageBytes = File.ReadAllBytes(zip); int split = packageBytes.Length / 2;
+                string first = Path.Combine(workspace, UpdatePackage.PartName("v0.4.2", 1)); string second = Path.Combine(workspace, UpdatePackage.PartName("v0.4.2", 2));
+                File.WriteAllBytes(first, packageBytes.Take(split).ToArray()); File.WriteAllBytes(second, packageBytes.Skip(split).ToArray());
+                Func<string, int, long, ReleaseAsset> part = (path, index, id) => {
+                    long releaseId = 77; string name = UpdatePackage.PartName("v0.4.2", index); string url = UpdatePolicy.GiteeAttachmentDownloadApi(releaseId, id);
+                    return new ReleaseAsset { id = id, release_id = releaseId, name = name, size = new FileInfo(path).Length, digest = "sha256:" + UpdatePackage.Hash(path, CancellationToken.None), state = "uploaded", provider = "gitee", url = url, browser_download_url = url };
+                };
+                ReleaseAsset[] parts = { part(first, 1, 201), part(second, 2, 202) };
+                var metadata = new ReleaseAsset { name = UpdatePackage.ZipName("v0.4.2"), size = packageBytes.Length, digest = "sha256:" + UpdatePackage.Hash(zip, CancellationToken.None), provider = "gitee-package" };
+                long sumsReleaseId = 77; string sumsUrl = UpdatePolicy.GiteeAttachmentDownloadApi(sumsReleaseId, 203);
+                var giteeSums = new ReleaseAsset { id = 203, release_id = sumsReleaseId, name = "SHA256SUMS.txt", size = new FileInfo(sums).Length, digest = "sha256:" + UpdatePackage.Hash(sums, CancellationToken.None), state = "uploaded", provider = "gitee", url = sumsUrl, browser_download_url = sumsUrl };
+                string assembled = Path.Combine(workspace, "assembled.zip");
+                UpdatePackage.AssembleGiteeParts(new[] { first, second }, parts, assembled, "v0.4.2", metadata.size, metadata.digest, CancellationToken.None);
+                UpdatePackage.VerifyGiteeDownload(assembled, sums, "v0.4.2", metadata, giteeSums, CancellationToken.None);
+                Require(File.ReadAllBytes(assembled).SequenceEqual(packageBytes), "Reassembled bytes differ from the original ZIP.");
+                parts[1].digest = "sha256:" + new string('0', 64); string rejected = Path.Combine(workspace, "rejected.zip");
+                Reject(() => UpdatePackage.AssembleGiteeParts(new[] { first, second }, parts, rejected, "v0.4.2", metadata.size, metadata.digest, CancellationToken.None));
+                Require(!File.Exists(rejected), "Failed assembly left an installable package.");
             });
             Run("corrupt checksum and duplicate lines are rejected", () => {
                 string bad = Path.Combine(workspace, "bad-sums.txt"); File.WriteAllText(bad, new string('b', 64) + "  " + package.name + "\n");
