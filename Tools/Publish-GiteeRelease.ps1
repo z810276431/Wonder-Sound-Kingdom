@@ -88,16 +88,24 @@ function Assert-GiteeStorageQuota([long]$CurrentReleaseId, [object[]]$CurrentFil
     if ($otherBytes + $currentBytes -gt 1073741824) { throw ('Gitee repository attachment quota would exceed 1 GiB; current releases use ' + $otherBytes + ' bytes and this package needs ' + $currentBytes + ' bytes.') }
 }
 function Invoke-GiteeGit([string[]]$GitArguments) {
-    $previousPrompt = $env:GIT_TERMINAL_PROMPT
-    $env:GIT_TERMINAL_PROMPT = '0'
+    $previous = @{ Prompt = $env:GIT_TERMINAL_PROMPT; AskPass = $env:GIT_ASKPASS; Token = $env:GITEE_TOKEN; Username = $env:GITEE_GIT_USERNAME }
+    $askpass = Join-Path $env:TEMP ('wsk-gitee-askpass-' + [guid]::NewGuid().ToString('N') + '.cmd')
+    $script = "@echo off`r`necho %* | findstr /I /C:`"username`" >nul`r`nif not errorlevel 1 (echo %GITEE_GIT_USERNAME%) else (echo %GITEE_TOKEN%)`r`n"
+    [IO.File]::WriteAllText($askpass, $script, [Text.Encoding]::ASCII)
     try {
-        $output = & git -C $ProjectRoot @GitArguments 2>&1
+        $env:GIT_TERMINAL_PROMPT = '0'; $env:GIT_ASKPASS = $askpass; $env:GITEE_TOKEN = $token; $env:GITEE_GIT_USERNAME = 'zhao-yuhai'
+        $output = & git -C $ProjectRoot -c credential.helper= @GitArguments 2>&1
         $exitCode = $LASTEXITCODE
     } finally {
-        if ($null -eq $previousPrompt) { Remove-Item Env:GIT_TERMINAL_PROMPT -ErrorAction SilentlyContinue }
-        else { $env:GIT_TERMINAL_PROMPT = $previousPrompt }
+        foreach ($key in @('Prompt', 'AskPass', 'Token', 'Username')) {
+            $name = switch ($key) { Prompt { 'GIT_TERMINAL_PROMPT' } AskPass { 'GIT_ASKPASS' } Token { 'GITEE_TOKEN' } Username { 'GITEE_GIT_USERNAME' } }
+            $value = $previous[$key]
+            if ($null -eq $value) { Remove-Item ('Env:' + $name) -ErrorAction SilentlyContinue }
+            else { Set-Item ('Env:' + $name) -Value $value }
+        }
+        if (Test-Path -LiteralPath $askpass -PathType Leaf) { Remove-Item -LiteralPath $askpass -Force }
     }
-    if ($exitCode -ne 0) { throw ('Gitee Git operation failed: git ' + ($GitArguments -join ' ') + '. Check saved Gitee Git credentials and the remote branch; no release files were overwritten.') }
+    if ($exitCode -ne 0) { throw ('Gitee Git operation failed: git ' + ($GitArguments -join ' ') + '. Verify the Gitee token has project write access; no existing asset was overwritten.') }
     return $output
 }
 function Assert-RemoteAsset([object]$Asset, [long]$ReleaseId, [string]$Name, [string]$Path, [string]$ExpectedHash) {
