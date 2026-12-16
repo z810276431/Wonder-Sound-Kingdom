@@ -68,7 +68,7 @@ Invoke-Git merge-base --is-ancestor origin/main HEAD
 if ($PrepareSource) {
     Set-Content -LiteralPath (Join-Path $ProjectRoot 'VERSION') -Value $Version -Encoding utf8
     if (-not [string]::IsNullOrWhiteSpace($ReleaseNotes)) {
-        Set-Content -LiteralPath $notes -Value ("# 奇妙声音王国 $Version`n`n" + $ReleaseNotes.Trim() + "`n") -Encoding utf8
+        Set-Content -LiteralPath $notes -Value ("# 奇妙声音王国 $Version`n`n" + $ReleaseNotes.Trim()) -Encoding utf8
     }
     Write-Host 'Current project changes will be included in the release commit:' -ForegroundColor Yellow
     Invoke-Git status --short
