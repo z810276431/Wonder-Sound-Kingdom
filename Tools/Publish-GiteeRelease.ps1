@@ -33,7 +33,13 @@ if ($CheckOnly) {
     return
 }
 $token = $env:GITEE_TOKEN
-if ([string]::IsNullOrWhiteSpace($token)) { throw 'Gitee publication requires a local GITEE_TOKEN with project write access. Do not paste the token into chat.' }
+if ([string]::IsNullOrWhiteSpace($token)) {
+    $secureToken = Read-Host '请输入 Gitee 项目写入令牌（安全输入，不会显示）' -AsSecureString
+    if ($null -eq $secureToken -or $secureToken.Length -eq 0) { throw 'Gitee token was not provided. No release was published.' }
+    $tokenPointer = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secureToken)
+    try { $token = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($tokenPointer) }
+    finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($tokenPointer); $secureToken.Dispose() }
+}
 $parts = Split-GiteePackage $zip $zipName (Join-Path $ProjectRoot ('TestResults/GiteeReleaseParts/' + $Version)) $chunkLimit
 $manifest = New-GiteeUpdateManifest $zipName $zipItem.Length $zipHash $checksumItem.Length $checksumHash $parts
 $body = $notes + "`n`n" + $manifest
@@ -121,6 +127,20 @@ if ($giteeBranch) {
     if ($LASTEXITCODE -ne 0) { throw 'Gitee main contains commits not present in this release. Merge gitee/main into main before publishing.' }
 }
 Invoke-GiteeGit @('push', 'gitee', ($TargetCommit + ':refs/heads/main')) | Out-Null
+$localTagCommit = (Invoke-GiteeGit @('rev-parse', ('refs/tags/' + $tag + '^{}'))).Trim()
+if ($localTagCommit -ne $TargetCommit) { throw ('Local release tag does not resolve to source commit ' + $TargetCommit + '.') }
+$remoteTagLines = Invoke-GiteeGit @('ls-remote', 'gitee', ('refs/tags/' + $tag), ('refs/tags/' + $tag + '^{}'))
+$remoteTagCommit = $null
+foreach ($line in $remoteTagLines) {
+    $columns = ($line.ToString() -split '\s+')
+    if ($columns.Count -ge 2 -and $columns[1] -eq ('refs/tags/' + $tag + '^{}')) { $remoteTagCommit = $columns[0] }
+    elseif ($columns.Count -ge 2 -and $columns[1] -eq ('refs/tags/' + $tag) -and -not $remoteTagCommit) { $remoteTagCommit = $columns[0] }
+}
+if ($remoteTagCommit) {
+    if ($remoteTagCommit -ne $TargetCommit) { throw ('Gitee already has a different tag for ' + $tag + '. Nothing was overwritten.') }
+} else {
+    Invoke-GiteeGit @('push', 'gitee', ('refs/tags/' + $tag + ':refs/tags/' + $tag)) | Out-Null
+}
 
 $files = @($parts | ForEach-Object { @{ Name = $_.Name; Path = $_.Path; Size = $_.Size; Hash = $_.Hash } }) + @(@{ Name = 'SHA256SUMS.txt'; Path = $checksum; Size = $checksumItem.Length; Hash = $checksumHash })
 $releaseUri = $apiRoot + '/releases/tags/' + [uri]::EscapeDataString($tag)
