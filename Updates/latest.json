@@ -1,27 +1,27 @@
 {
-  "checksumSha256": "5a057e189c4570e00dc0ddec9eb668f8e36033867ed935f42047f80306f06469",
-  "packageSha256": "b7d2985c28960ee7ff3ffcb0e124f2c6a659c779564645cae520ccae07dd8697",
+  "packageSize": 114265520,
+  "prerelease": false,
+  "releaseUrl": "https://gitee.com/zhao-yuhai/Wonder-Sound-Kingdom/releases/tag/v0.4.5",
+  "checksumName": "SHA256SUMS.txt",
+  "tag_name": "v0.4.5",
+  "packageSha256": "a33202f07e48b9bd52eb95981a5b1b5859f4aff772b28dd1cdf03b7e1f8b8dd5",
+  "checksumUrl": "https://gitee.com/zhao-yuhai/Wonder-Sound-Kingdom/releases/download/v0.4.5/SHA256SUMS.txt",
+  "checksumSha256": "f34574bcfe6922a2cb6ac49e65d1d2897b25a1675def6478b0e8feab5eaf27c0",
+  "notes": "# 奇妙声音王国 0.4.5\n\n双平台发布",
   "checksumSize": 108,
-  "notes": "# 奇妙声音王国 0.4.4\n\nGitee Raw 清单避免 Release API 限流；更新包使用 Gitee 分卷直链和完整性校验；修复旧版一次性升级入口。",
-  "tag_name": "v0.4.4",
+  "packageName": "WonderSoundKingdom-0.4.5-Windows-x64.zip",
   "parts": [
     {
-      "name": "WonderSoundKingdom-0.4.4-Windows-x64.zip.part001",
+      "url": "https://gitee.com/zhao-yuhai/Wonder-Sound-Kingdom/releases/download/v0.4.5/WonderSoundKingdom-0.4.5-Windows-x64.zip.part001",
       "size": 94371840,
-      "url": "https://gitee.com/zhao-yuhai/Wonder-Sound-Kingdom/releases/download/v0.4.4/WonderSoundKingdom-0.4.4-Windows-x64.zip.part001",
-      "sha256": "01e7df28db18f8c844ae29a8fa83f9376e5ed24adbbffe086aa0328a60c95dd2"
+      "sha256": "d4371f69888e9d4b527bbe6bd718883f0b675abc23cf35305f822e7a80ca4c34",
+      "name": "WonderSoundKingdom-0.4.5-Windows-x64.zip.part001"
     },
     {
-      "name": "WonderSoundKingdom-0.4.4-Windows-x64.zip.part002",
-      "size": 19893687,
-      "url": "https://gitee.com/zhao-yuhai/Wonder-Sound-Kingdom/releases/download/v0.4.4/WonderSoundKingdom-0.4.4-Windows-x64.zip.part002",
-      "sha256": "c0554ab3bc61e35bdfd45ba0917a017975f27c1ecb3cd6cc8877ead0d132cdea"
+      "url": "https://gitee.com/zhao-yuhai/Wonder-Sound-Kingdom/releases/download/v0.4.5/WonderSoundKingdom-0.4.5-Windows-x64.zip.part002",
+      "size": 19893680,
+      "sha256": "ebcebd648c56fdf5ed72b88cf52c22fff8264af2eb25858f7ad7ef1f0d511a0c",
+      "name": "WonderSoundKingdom-0.4.5-Windows-x64.zip.part002"
     }
-  ],
-  "packageName": "WonderSoundKingdom-0.4.4-Windows-x64.zip",
-  "checksumName": "SHA256SUMS.txt",
-  "prerelease": false,
-  "releaseUrl": "https://gitee.com/zhao-yuhai/Wonder-Sound-Kingdom/releases/tag/v0.4.4",
-  "checksumUrl": "https://gitee.com/zhao-yuhai/Wonder-Sound-Kingdom/releases/download/v0.4.4/SHA256SUMS.txt",
-  "packageSize": 114265527
+  ]
 }
