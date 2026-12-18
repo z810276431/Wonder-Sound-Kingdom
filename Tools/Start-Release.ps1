@@ -58,9 +58,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw '无法读取远端版本标签。' }
     $currentRemoteTag = @($remoteTag | ConvertFrom-Json) | Where-Object { $_.ref -eq ('refs/tags/v' + $current) }
     if (-not $currentTag -and -not $currentRemoteTag) { $next = $current }
-    $releasePages = & $GitHubCli api --paginate --slurp 'repos/z810276431/Wonder-Sound-Kingdom/releases?per_page=100'
-    if ($LASTEXITCODE -ne 0) { throw '无法检查已有发布草稿。' }
-    $pending = @(foreach ($page in ($releasePages | ConvertFrom-Json)) { foreach ($release in $page) { if ($release.tag_name -eq ('v' + $current) -and $release.draft) { $release } } })
+    $currentReleases = @(Get-GitHubReleasesByTag $GitHubCli 'z810276431/Wonder-Sound-Kingdom' ('v' + $current))
+    $pending = @($currentReleases | Where-Object { $_.draft })
     if ($pending.Count -eq 1) {
         Write-Host ('继续已上传的 ' + $current + ' 草稿：校验原始附件后完成发布，不重新构建或上传。') -ForegroundColor Cyan
         & (Join-Path $PSScriptRoot 'Complete-Release.ps1') -Version $current -GitHubCli $GitHubCli -ProjectRoot $ProjectRoot -CheckOnly:$CheckOnly

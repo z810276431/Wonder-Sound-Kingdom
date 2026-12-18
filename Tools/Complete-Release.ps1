@@ -9,13 +9,13 @@ $ErrorActionPreference = 'Stop'
 if ($Version -notmatch '^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$') { throw 'Invalid release version.' }
 $repository = 'z810276431/Wonder-Sound-Kingdom'
 $tag = 'v' + $Version
+. (Join-Path $PSScriptRoot 'Release-Auth.ps1')
 function Invoke-ReleaseApi {
     & $GitHubCli api @args
     if ($LASTEXITCODE -ne 0) { throw 'GitHub release request failed. Inspect the existing release before retrying.' }
 }
 # The tags endpoint does not find draft releases. Search all pages, then use the release ID.
-$pages = (Invoke-ReleaseApi --paginate --slurp ('repos/' + $repository + '/releases?per_page=100')) | ConvertFrom-Json
-$matches = @(foreach ($page in $pages) { foreach ($release in $page) { if ($release.tag_name -eq $tag) { $release } } })
+$matches = @(Get-GitHubReleasesByTag $GitHubCli $repository $tag)
 if ($matches.Count -ne 1 -or $matches[0].id -le 0) { throw ('Expected one existing release for ' + $tag + '. No release was created or uploaded.') }
 $endpoint = 'repos/' + $repository + '/releases/' + $matches[0].id
 $draft = (Invoke-ReleaseApi $endpoint) | ConvertFrom-Json

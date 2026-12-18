@@ -3,6 +3,7 @@ $ErrorActionPreference = 'Stop'
 $root = Join-Path $ProjectRoot ('TestResults\ReleaseTests\' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $root -Force | Out-Null
 $publisher = Join-Path $ProjectRoot 'Tools\Publish-Release.ps1'
+. (Join-Path $PSScriptRoot 'Release-Auth.ps1')
 $previousFixture = $env:WSK_RELEASE_FIXTURE
 $previousFailure = $env:WSK_RELEASE_FAILURE
 function Assert-Release([bool]$Condition, [string]$Message) { if (-not $Condition) { throw $Message } }
@@ -74,6 +75,21 @@ if ($args[0] -eq 'api') {
         return
     }
     if ($args[1] -eq 'repos/z810276431/Wonder-Sound-Kingdom') { '{"permissions":{"push":true}}'; return }
+    if ($args -contains '--jq') {
+        if ($env:WSK_RELEASE_FAILURE -eq 'release-list') { $global:LASTEXITCODE = 1; '{"message":"Deliberate release-list failure."}'; return }
+        $retryMarker = Join-Path (Join-Path $env:WSK_RELEASE_FIXTURE '.git') 'release-list-failed-once'
+        if ($env:WSK_RELEASE_FAILURE -eq 'release-list-once' -and -not (Test-Path -LiteralPath $retryMarker)) {
+            Set-Content -LiteralPath $retryMarker -Value 'failed once'
+            $global:LASTEXITCODE = 1; '{"message":"Deliberate transient release-list failure."}'; return
+        }
+        if ($args -notcontains 'repos/z810276431/Wonder-Sound-Kingdom/releases?per_page=100') { $global:LASTEXITCODE = 1; '{"message":"Unexpected release-list endpoint."}'; return }
+        $filterIndex = [array]::IndexOf($args, '--jq')
+        $filter = [string]$args[$filterIndex + 1]
+        $tagMatch = [regex]::Match($filter, 'tag_name == "([^"]+)"')
+        $isDraft = -not (Test-Path -LiteralPath (Join-Path $env:WSK_RELEASE_FIXTURE 'published'))
+        if ($tagMatch.Success -and $tagMatch.Groups[1].Value -eq 'v0.4.2') { '123' + "`t" + $isDraft.ToString().ToLowerInvariant() }
+        return
+    }
     $assets = @(Get-ChildItem -LiteralPath (Join-Path $env:WSK_RELEASE_FIXTURE 'Releases\0.4.2') -File | ForEach-Object {
         @{ name = $_.Name; size = $_.Length; digest = 'sha256:' + (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant() }
     })
@@ -98,6 +114,18 @@ function Run-Fixture([string]$Work, [switch]$CheckOnly) {
 try {
     $env:WSK_RELEASE_FAILURE = ''
     $work = New-ReleaseFixture 'success'
+    $env:WSK_RELEASE_FIXTURE = $work
+    $releaseSummaries = @(Get-GitHubReleasesByTag $cli 'z810276431/Wonder-Sound-Kingdom' 'v0.4.2')
+    Assert-Release ($releaseSummaries.Count -eq 1 -and $releaseSummaries[0].id -eq 123 -and $releaseSummaries[0].draft) 'Filtered GitHub release lookup returned the wrong draft summary.'
+    Assert-Release (@(Get-GitHubReleasesByTag $cli 'z810276431/Wonder-Sound-Kingdom' 'v0.4.1').Count -eq 0) 'Filtered GitHub release lookup returned an unrelated tag.'
+    $env:WSK_RELEASE_FAILURE = 'release-list-once'
+    $retriedSummaries = @(Get-GitHubReleasesByTag $cli 'z810276431/Wonder-Sound-Kingdom' 'v0.4.2')
+    Assert-Release ($retriedSummaries.Count -eq 1 -and $retriedSummaries[0].id -eq 123) 'Transient GitHub release lookup failure was not retried.'
+    $env:WSK_RELEASE_FAILURE = 'release-list'
+    $rejected = $false
+    try { Get-GitHubReleasesByTag $cli 'z810276431/Wonder-Sound-Kingdom' 'v0.4.2' | Out-Null } catch { $rejected = $true }
+    Assert-Release $rejected 'GitHub release lookup failure was not propagated.'
+    $env:WSK_RELEASE_FAILURE = ''
     $before = Fixture-Git $work @('rev-parse', 'HEAD')
     Run-Fixture $work -CheckOnly
     Assert-Release ((Fixture-Git $work @('rev-parse', 'HEAD')) -eq $before) 'Preflight changed HEAD.'
