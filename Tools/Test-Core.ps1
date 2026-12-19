@@ -8,6 +8,7 @@ $files = @(Get-ChildItem -LiteralPath (Join-Path $ProjectRoot 'Assets\_Project\S
 $files += Join-Path $ProjectRoot 'Assets\_Project\Tests\EditMode\CoreScenarios.cs'
 $files += Join-Path $ProjectRoot 'Assets\_Project\Tests\EditMode\RegionScenarios.cs'
 $files += Join-Path $ProjectRoot 'Assets\_Project\Tests\EditMode\LearningScenarios.cs'
+$files += Join-Path $ProjectRoot 'Assets\_Project\Tests\EditMode\StoryWorkshopScenarios.cs'
 $files += Join-Path $ProjectRoot 'Tools\CoreTestRunner.cs'
 $exe = Join-Path $output 'CoreTests.exe'
 & $compiler /nologo /warnaserror /target:exe /r:System.Runtime.Serialization.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll "/out:$exe" $files

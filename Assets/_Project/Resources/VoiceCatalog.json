@@ -1449,6 +1449,42 @@
       "text": "回车或手柄下方按钮听下一段故事，R 或左侧按钮重听这一段。退出键或右侧按钮跳过。主菜单可以重新听故事。"
     },
     {
+      "id": "story_workshop_menu",
+      "text": "声音故事工坊。挑选一个故事地点、一位动物朋友和一种特别声音，组合出自己的声音小故事。"
+    },
+    {
+      "id": "story_workshop_intro",
+      "text": "欢迎来到声音故事工坊。先选故事地点，再选一位动物朋友，最后挑一种特别声音。选好后，选择播放我的故事。按 L 重听完整故事，R 重复当前语音，H 听帮助，退出键返回王国。可以反复换组合，没有倒计时和分数。"
+    },
+    {
+      "id": "story_workshop_opening",
+      "text": "今天，声音王国的朋友们要去冒险啦！"
+    },
+    {
+      "id": "story_workshop_ending",
+      "text": "朋友们听见了特别的声音，开心地一起回家啦！"
+    },
+    {
+      "id": "story_workshop_companion_prompt",
+      "text": "故事地点选好了。再邀请一位动物朋友。"
+    },
+    {
+      "id": "story_workshop_sound_prompt",
+      "text": "动物朋友准备好了。再挑一种特别声音。"
+    },
+    {
+      "id": "story_workshop_play",
+      "text": "播放我的故事。"
+    },
+    {
+      "id": "story_workshop_remix",
+      "text": "重新搭一个故事。"
+    },
+    {
+      "id": "story_workshop_help",
+      "text": "用上下选择故事地点、动物朋友和特别声音，回车或手柄下方按钮确认。最后选择播放我的故事，就能听到你组合的故事。按 L 重听完整故事，R 重复当前语音，退出键返回王国。没有倒计时或分数。"
+    },
+    {
       "id": "voice_choices",
       "text": "选择讲故事的声音"
     },

@@ -237,6 +237,70 @@
       ]
     }
   ],
+  "storyWorkshop": {
+    "openingKey": "story_workshop_opening",
+    "endingKey": "story_workshop_ending",
+    "scenes": [
+      {
+        "id": "forest",
+        "label": "奇妙森林",
+        "speechKey": "forest_region",
+        "narrationKey": "forest_region"
+      },
+      {
+        "id": "ocean",
+        "label": "神秘海洋",
+        "speechKey": "ocean_title",
+        "narrationKey": "ocean_title"
+      },
+      {
+        "id": "castle",
+        "label": "记忆城堡",
+        "speechKey": "castle_title",
+        "narrationKey": "castle_title"
+      }
+    ],
+    "companions": [
+      {
+        "id": "bird",
+        "label": "小鸟",
+        "speechKey": "bird",
+        "cue": "bird"
+      },
+      {
+        "id": "frog",
+        "label": "青蛙",
+        "speechKey": "frog",
+        "cue": "frog"
+      },
+      {
+        "id": "owl",
+        "label": "猫头鹰",
+        "speechKey": "owl",
+        "cue": "owl"
+      }
+    ],
+    "sounds": [
+      {
+        "id": "rain",
+        "label": "雨点",
+        "speechKey": "sound_rain",
+        "cue": "rain"
+      },
+      {
+        "id": "bell",
+        "label": "铃铛",
+        "speechKey": "sound_bell",
+        "cue": "bell"
+      },
+      {
+        "id": "drum",
+        "label": "小鼓",
+        "speechKey": "sound_drum",
+        "cue": "drum"
+      }
+    ]
+  },
   "regions": [
     {
       "id": "ocean",

@@ -16,6 +16,7 @@
 | `ForestSession` | 网格位置、受状态约束的移动、聆听、暂停、恢复与一次性领奖 |
 | `MusicSession` | 示范/演奏状态，顺序匹配、出错重试、分段保存 |
 | `AnimalSession` | 当前问题、正确答案、重试与完成状态 |
+| `StoryWorkshopSession` | 校验故事地点、动物朋友和声音卡片选择；自由组合，不进入奖励或存档 |
 | `GameView` | 仅界面绘制、焦点和指针事件，不读键盘/手柄，不写存档 |
 | `GameFlowManager` | 接收统一行为，调用玩法和服务，决定何时存档/切页/播放提示 |
 
@@ -36,6 +37,8 @@ UpdatePolicy 限制稳定版本格式和仓库地址，UpdateService 负责超�
 ## 0.3.0 区域接入
 
 GameFlowManager 拆为原流程与 RegionFlow 两个 partial 文件，界面增加 RegionView。Core 的 RegionSession 处理三种区域共十一类明确任务状态；RegionDefinition/RegionLevel 存在 GameContent 中，Content.json 是内容源，编辑器 Prepare 同步 ScriptableObject。
+
+声音故事工坊使用独立的 StoryWorkshopSession 与 StoryWorkshopDefinition；地点、动物和音效卡片存于 Content.json，由 Prepare 同步到 GameContent.asset。会话不写入 PlayerSaveData；播放协程按顺序调用已有离线语音和音效，切页时停止旧播放。
 
 RegionProgress 为每区保存关卡、介绍状态与 RegionCheckpoint。检查点包含目标/步骤、坐标、配对、对话分支、线索位标志和完成标志；临时输入、未配对翻卡与未完成旋律不进入检查点。旧三种玩法新增各自进行中标志和区域继续入口。activeGame 只决定首页继续跳向哪里。
 

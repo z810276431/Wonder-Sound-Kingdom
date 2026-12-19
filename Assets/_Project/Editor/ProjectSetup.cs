@@ -6,6 +6,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
+using WonderSound.Core;
 
 namespace WonderSound.Editor
 {
@@ -73,9 +74,16 @@ namespace WonderSound.Editor
             foreach (var level in content.forestLevels) level.Validate();
             if (content.regions == null || content.regions.Length != 3) throw new InvalidOperationException("Three new regions are required.");
             foreach (var region in content.regions) region.Validate();
+            if (content.storyWorkshop == null) throw new InvalidOperationException("Story workshop content missing.");
+            content.storyWorkshop.Validate();
             if (content.lessons == null || content.lessons.Length != 15 || content.lexicon == null || content.lexicon.Length < 40) throw new InvalidOperationException("Advanced learning content missing.");
             foreach (var lesson in content.lessons) lesson.Validate(content.lexicon);
             var catalog = JsonUtility.FromJson<VoiceCatalog>(Resources.Load<TextAsset>("VoiceCatalog").text);
+            ValidateWorkshopScenes(content.storyWorkshop.scenes);
+            ValidateWorkshopCards(content.storyWorkshop.companions);
+            ValidateWorkshopCards(content.storyWorkshop.sounds);
+            foreach (string key in new[] { content.storyWorkshop.openingKey, content.storyWorkshop.endingKey })
+                if (Resources.Load<AudioClip>("Voice/" + key) == null) throw new InvalidOperationException("Missing story workshop narration: " + key);
             foreach (var entry in catalog.entries)
                 if (Resources.Load<AudioClip>("Voice/" + entry.id) == null) throw new InvalidOperationException("Missing voice asset: " + entry.id);
             foreach (string voice in new[] { "xiaoxiao", "xiaoyi", "yunxi" })
@@ -85,6 +93,24 @@ namespace WonderSound.Editor
             foreach (string bus in new[] { "Voice", "Effects", "Music" })
                 if (mixer == null || mixer.FindMatchingGroups(bus).Length != 1) throw new InvalidOperationException("Missing mixer group: " + bus);
             if (Resources.Load<Font>("Fonts/NotoSansSC-Regular") == null) throw new InvalidOperationException("Chinese font missing.");
+        }
+        private static void ValidateWorkshopScenes(StoryWorkshopSceneChoice[] choices)
+        {
+            foreach (StoryWorkshopSceneChoice choice in choices)
+            {
+                if (Resources.Load<AudioClip>("Voice/" + choice.speechKey) == null) throw new InvalidOperationException("Missing story workshop choice speech: " + choice.speechKey);
+                if (Resources.Load<AudioClip>("Voice/" + choice.narrationKey) == null)
+                    throw new InvalidOperationException("Missing story workshop scene narration: " + choice.narrationKey);
+            }
+        }
+        private static void ValidateWorkshopCards(StoryWorkshopCardChoice[] choices)
+        {
+            foreach (StoryWorkshopCardChoice choice in choices)
+            {
+                if (Resources.Load<AudioClip>("Voice/" + choice.speechKey) == null) throw new InvalidOperationException("Missing story workshop choice speech: " + choice.speechKey);
+                if (Resources.Load<AudioClip>("Sounds/" + choice.cue) == null)
+                    throw new InvalidOperationException("Missing story workshop sound: " + choice.cue);
+            }
         }
         [MenuItem("Wonder Sound/Build Windows")]
         public static void BuildWindows()

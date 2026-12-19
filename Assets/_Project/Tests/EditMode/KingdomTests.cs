@@ -22,6 +22,13 @@ namespace WonderSound.Tests
             RegionScenarios.RewardAndRegionIsolation(content.regions);
         }
         [Test]
+        public void StoryWorkshopBuildsAllConfiguredCombinations()
+        {
+            var content = Resources.Load<GameContent>("GameContent");
+            Assert.That(content.storyWorkshop, Is.Not.Null);
+            StoryWorkshopScenarios.Combinations(content.storyWorkshop);
+        }
+        [Test]
         public void EveryConfiguredForestTileHasAPathToItsTreasure()
         {
             var content = Resources.Load<GameContent>("GameContent"); Assert.That(content, Is.Not.Null);

@@ -13,6 +13,7 @@ namespace WonderSound
         public LearningWord[] lexicon;
         public string[] animalAnswers;
         public Melody[] melodies;
+        public StoryWorkshopDefinition storyWorkshop;
     }
     [Serializable]
     public sealed class Melody { public int[] notes; }

@@ -1,6 +1,19 @@
 # 验证记录
 
-更新日期：2026-12-05（Asia/Shanghai）；首轮离线检查于 2026-12-03 完成。工作目录：`E:/personal_file/study/Wonder-Sound-Kingdom`。
+更新日期：2026-12-19（Asia/Shanghai）；首轮离线检查于 2026-12-03 完成。工作目录：`E:/personal_file/study/Wonder-Sound-Kingdom`。
+
+## 声音故事工坊首版验证（2026-12-19）
+
+首页新增自由创作玩法：选择地点、动物朋友与特别声音，组成 27 种故事。新生成 9 段短语，每段有 3 套自然语音 MP3 和 1 份 Huihui WAV；所有声音在游戏运行时离线加载，不改存档、冒险进度或星星。第一次 Windows 构建因同一工程已有 Unity 实例而退出；确认锁释放后重试成功。
+
+| 检查 | 实际结果 |
+| --- | --- |
+| `Tools/Test-Core.ps1` | 49 组通过，0 失败；包括 27 种卡片组合状态与选择重置 |
+| `python Tools/validate_assets.py` | 27,287 项内容/资源约束通过；1,197 段离线文案，1,233 个音频资源 |
+| `Tools/Unity.ps1 -Mode Test` | EditMode 46 项通过；PlayMode 25 项通过，含键盘/手柄操作、完整播放、退出、存档与星星隔离 |
+| `Tools/Unity.ps1 -Mode Build -OutputDirectory Builds/Windows-story-workshop` | Windows 构建成功；游戏、版本标记与 WonderSoundUpdater 均存在；版本 0.4.5 |
+
+构建不是正式发布；尚未进行真实儿童试玩、实体键盘/手柄、实际扬声器与耳机、发音听审及不同屏幕尺寸验收。
 
 ## 草稿查询修复及 0.4.2 正式发布（2026-12-13）
 

@@ -75,6 +75,18 @@ for region in regions:
    from collections import Counter
    check(all(n==2 for n in Counter(level['cards']).values()),'Unpaired memory cards')
 check(len(region_ids)==len(set(region_ids))==15,'Expected 15 distinct regional rewards')
+workshop=content.get('storyWorkshop',{})
+check(workshop.get('openingKey') in ids and workshop.get('endingKey') in ids,'Missing story workshop opening/ending speech')
+for group,needs_narration,needs_cue in [('scenes',True,False),('companions',False,True),('sounds',False,True)]:
+ choices=workshop.get(group,[])
+ check(len(choices)==3,'Expected three story workshop '+group)
+ check(len({choice.get('id') for choice in choices})==len(choices),'Duplicate story workshop '+group)
+ for choice in choices:
+  check(bool(choice.get('label')) and choice.get('speechKey') in ids,'Missing story workshop choice speech '+str(choice.get('id')))
+  if needs_narration:check(choice.get('narrationKey') in ids,'Missing story workshop narration '+str(choice.get('id')))
+  elif choice.get('narrationKey'):check(False,'Unexpected story workshop narration '+str(choice.get('id')))
+  if needs_cue:check((RES/'Sounds'/(choice.get('cue','')+'.wav')).is_file(),'Missing story workshop sound '+str(choice.get('id')))
+  elif choice.get('cue'):check(False,'Unexpected story workshop cue '+str(choice.get('id')))
 for path in (ROOT/'Assets/_Project/Scripts/Runtime').rglob('*.cs'):
  for key in re.findall(r'"((?:reg_|ocean_|castle_|friendship_|sound_)[a-z0-9_]+)"',path.read_text(encoding='utf-8-sig')):
   if key.endswith('_'):continue

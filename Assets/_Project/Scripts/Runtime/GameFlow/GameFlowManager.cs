@@ -6,7 +6,7 @@ using WonderSound.Core;
 
 namespace WonderSound
 {
-    public enum KingdomScreen { Home, Story, ForestRegion, MusicVillage, Levels, Tutorial, Forest, Animal, Concert, Pause, Settings, VoiceChoices, Controls, Updates, Collection, Reward, Exit, RegionIntro, RegionLevels, RegionTutorial, RegionPlay, RegionMusic, RegionHelp, Ending, LearningIntro, LearningHub, LearningList, LearningLesson, LearningSettings, LearningPlay, LearningCandidates, LearningPad, LearningHelp, LearningFeedback, LearningReward, LearningRecords, LearningEnding, UpdateConfirm, UpdateDownload, UpdateInstalling }
+    public enum KingdomScreen { Home, Story, StoryWorkshop, ForestRegion, MusicVillage, Levels, Tutorial, Forest, Animal, Concert, Pause, Settings, VoiceChoices, Controls, Updates, Collection, Reward, Exit, RegionIntro, RegionLevels, RegionTutorial, RegionPlay, RegionMusic, RegionHelp, Ending, LearningIntro, LearningHub, LearningList, LearningLesson, LearningSettings, LearningPlay, LearningCandidates, LearningPad, LearningHelp, LearningFeedback, LearningReward, LearningRecords, LearningEnding, UpdateConfirm, UpdateDownload, UpdateInstalling }
 
     public sealed partial class GameFlowManager : MonoBehaviour
     {
@@ -56,6 +56,7 @@ namespace WonderSound
             foreach (ForestLevelData level in content.forestLevels) level.Validate();
             foreach (RegionDefinition value in content.regions) value.Validate();
             foreach (LearningLesson lesson in content.lessons) lesson.Validate(content.lexicon);
+            content.storyWorkshop.Validate();
             if (save.ProgressReadOnly || save.StartupSaveFailed) SaveFailed();
             if (!save.Progress.storyCompleted) { ShowStory(true); return; }
             ShowHome(false);
@@ -72,6 +73,7 @@ namespace WonderSound
         {
             if (guidance != null) { StopCoroutine(guidance); guidance = null; }
             audioService.StopCues();
+            storyWorkshopPlaying = false;
             regionBusy = false;
             animalSoundPlaying = false;
             if (forest != null) forest.EndListening();
@@ -107,6 +109,7 @@ namespace WonderSound
                 entries.Add(Entry(voice.Text(value.title).TrimEnd('。'), value.title, () => ShowRegion(id)));
             }
             entries.Add(Spoken("learn_enter", () => ShowLearningHub()));
+            entries.Add(Entry("声音故事工坊", "story_workshop_menu", StartStoryWorkshop));
             entries.Add(Entry("声音与无障碍设置", "settings", () => OpenSettings(() => ShowHome())));
             entries.Add(Entry("我的声音星星与伙伴", "collection", ShowCollection));
             entries.Add(Entry("再听王国的故事", "story_menu", () => ShowStory(false)));
@@ -573,6 +576,7 @@ namespace WonderSound
         private void PointerMenu(int index, bool activate)
         {
             if (input.IsRebinding) return;
+            if (storyWorkshopPlaying) return;
             if (regionBusy || screen == KingdomScreen.RegionMusic || (screen == KingdomScreen.RegionPlay && regional.Level.task == RegionTask.Map)) return;
             if (index < 0 || index >= choices.Count) return;
             focus = index; view.Focus(focus);
@@ -581,6 +585,7 @@ namespace WonderSound
         private void Navigate(Vector2 direction)
         {
             if (input.IsRebinding) return;
+            if (storyWorkshopPlaying) return;
             if (NavigateLearning(direction)) return;
             if (screen == KingdomScreen.RegionMusic || (RegionalScreen && regionBusy)) return;
             if (screen == KingdomScreen.RegionPlay && regional.Level.task == RegionTask.Map) { MoveRegion(direction); return; }
@@ -597,7 +602,7 @@ namespace WonderSound
         }
         private void Activate()
         {
-            if (choices.Count == 0 || regionBusy) return;
+            if (choices.Count == 0 || regionBusy || storyWorkshopPlaying) return;
             MenuEntry entry = choices[focus];
             if (entry.disabled) { audioService.Effect("blocked"); voice.Say(entry.speech); return; }
             audioService.Effect("confirm"); entry.activate();
@@ -622,6 +627,7 @@ namespace WonderSound
             {
                 StopGuidance();
                 if (screen == KingdomScreen.Story) { voice.Say("story_help"); return; }
+                if (screen == KingdomScreen.StoryWorkshop) { voice.Say("story_workshop_help"); return; }
                 if (screen == KingdomScreen.Updates) { voice.Say("update_help"); return; }
                 if (screen == KingdomScreen.Concert) { concert.BeginListening(); voice.SayThen(PlayMelody, "help_concert"); }
                 else if (screen == KingdomScreen.Animal) { animalReady = false; voice.SayThen(AnimalSound, "help_animal"); }
@@ -632,6 +638,7 @@ namespace WonderSound
             {
                 if (screen == KingdomScreen.Story) FinishStory();
                 else if (screen == KingdomScreen.VoiceChoices) SettingsPage(1, true);
+                else if (screen == KingdomScreen.StoryWorkshop) ShowHome();
                 else if (screen == KingdomScreen.Forest || screen == KingdomScreen.Animal || screen == KingdomScreen.Concert) Pause();
                 else if (screen == KingdomScreen.Pause) ResumeGame();
                 else if (screen == KingdomScreen.Settings) settingsBack();
@@ -646,6 +653,11 @@ namespace WonderSound
                 if (screen == KingdomScreen.Forest) ListenForest();
                 else if (screen == KingdomScreen.Animal) AnimalSound();
                 else if (screen == KingdomScreen.Concert) PlayMelody();
+                else if (screen == KingdomScreen.StoryWorkshop)
+                {
+                    if (storyWorkshop != null && storyWorkshop.Ready) PlayStoryWorkshop();
+                    else voice.Say("story_workshop_intro");
+                }
                 return;
             }
             if (command == GameCommand.Confirm || command == GameCommand.Interact)
@@ -685,7 +697,12 @@ namespace WonderSound
                 voice.Enqueue(true, null, save.ProgressReadOnly ? "reg_readonly" : "save_failed");
             }
         }
-        private void OnApplicationFocus(bool focused) { if (!focused && input != null) Pause(); }
+        private void OnApplicationFocus(bool focused)
+        {
+            if (focused || input == null) return;
+            if (screen == KingdomScreen.StoryWorkshop) { StopGuidance(); voice.Clear(); }
+            else Pause();
+        }
         private void OnApplicationQuit() { if (save != null) { save.SaveProgress(); save.SaveSettings(); } }
         private void OnDestroy()
         {

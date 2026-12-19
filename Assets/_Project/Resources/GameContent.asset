@@ -6059,3 +6059,45 @@ MonoBehaviour:
   - notes: 000000000100000002000000
   - notes: 030000000400000005000000
   - notes: 04000000050000000600000007000000
+  storyWorkshop:
+    openingKey: story_workshop_opening
+    endingKey: story_workshop_ending
+    scenes:
+    - id: forest
+      label: "\u5947\u5999\u68EE\u6797"
+      speechKey: forest_region
+      narrationKey: forest_region
+    - id: ocean
+      label: "\u795E\u79D8\u6D77\u6D0B"
+      speechKey: ocean_title
+      narrationKey: ocean_title
+    - id: castle
+      label: "\u8BB0\u5FC6\u57CE\u5821"
+      speechKey: castle_title
+      narrationKey: castle_title
+    companions:
+    - id: bird
+      label: "\u5C0F\u9E1F"
+      speechKey: bird
+      cue: bird
+    - id: frog
+      label: "\u9752\u86D9"
+      speechKey: frog
+      cue: frog
+    - id: owl
+      label: "\u732B\u5934\u9E70"
+      speechKey: owl
+      cue: owl
+    sounds:
+    - id: rain
+      label: "\u96E8\u70B9"
+      speechKey: sound_rain
+      cue: rain
+    - id: bell
+      label: "\u94C3\u94DB"
+      speechKey: sound_bell
+      cue: bell
+    - id: drum
+      label: "\u5C0F\u9F13"
+      speechKey: sound_drum
+      cue: drum
